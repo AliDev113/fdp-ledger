@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Fazal Deen Pharmacy — Financial & Ledger Suite</title>
+<title>S.A. Medicine Inventory System — Fazal Deen Pharmacy</title>
 <style>
   :root, [data-theme="light"] {
     --bg: #f4f6f9;
@@ -13,7 +13,6 @@
     --sidebar-bg: #0f172a;
     --sidebar-text: #e2e8f0;
     --sidebar-muted: #94a3b8;
-    --sidebar-active: #1e293b;
     --border: #e2e8f0;
     --border-strong: #cbd5e1;
     --text: #0f172a;
@@ -41,7 +40,6 @@
     --sidebar-bg: #090d14;
     --sidebar-text: #f1f5f9;
     --sidebar-muted: #94a3b8;
-    --sidebar-active: #1e293b;
     --border: rgba(148, 163, 184, 0.14);
     --border-strong: rgba(148, 163, 184, 0.28);
     --text: #f1f5f9;
@@ -88,12 +86,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Role Gate Overlay */
+  /* Login Gate Overlay */
   .login-gate {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: linear-gradient(145deg, #090d14 0%, #0f172a 55%, #0c4a6e 100%);
+    background: radial-gradient(circle at top, #162033 0%, #090d14 75%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -102,9 +100,9 @@
 
   .login-card {
     width: 100%;
-    max-width: 400px;
+    max-width: 410px;
     background: #131b2b;
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 18px;
     padding: 28px 24px;
     color: #f1f5f9;
@@ -112,21 +110,22 @@
     text-align: center;
   }
 
-  .login-logo {
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 14px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #0ea5e9, #10b981);
-    color: #fff;
-    font-weight: 800;
-    font-size: 20px;
-    display: grid;
-    place-items: center;
+  .login-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
   }
 
   .login-card h1 {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     margin-bottom: 4px;
   }
@@ -137,24 +136,41 @@
     margin-bottom: 18px;
   }
 
+  .pin-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
   .login-input {
     width: 100%;
-    min-height: 46px;
-    padding: 10px 14px;
+    min-height: 48px;
+    padding: 10px 44px 10px 14px;
     border-radius: 11px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.3);
     background: #0b0f17;
     color: #fff;
     font-family: var(--mono);
-    font-size: 16px;
+    font-size: 17px;
     text-align: center;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     outline: none;
-    margin-bottom: 12px;
   }
 
   .login-input:focus {
     border-color: #38bdf8;
+  }
+
+  .pin-eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px;
   }
 
   .login-err {
@@ -172,7 +188,6 @@
     width: 100%;
   }
 
-  /* Desktop Sidebar */
   .sidebar {
     width: var(--sidebar-w);
     background: var(--sidebar-bg);
@@ -222,14 +237,14 @@
     background: linear-gradient(135deg, #0ea5e9, #10b981);
     color: #fff;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 15px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
   }
 
   .sb-title {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: #fff;
     line-height: 1.25;
@@ -394,7 +409,6 @@
     }
   }
 
-  /* Top Header Bar */
   .topbar {
     position: sticky;
     top: 0;
@@ -469,7 +483,6 @@
     flex-shrink: 0;
   }
 
-  /* Content Container */
   .content {
     width: 100%;
     max-width: 1140px;
@@ -515,6 +528,18 @@
 
   .btn-primary:hover {
     filter: brightness(1.08);
+  }
+
+  .btn-green {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: rgba(5, 150, 105, 0.25);
+  }
+
+  .btn-amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-color: rgba(217, 119, 6, 0.25);
   }
 
   .btn-danger {
@@ -751,7 +776,7 @@
     font-size: 14.5px;
   }
 
-  /* Account Rows inside Dedicated Sections */
+  /* Account Rows */
   .acc-list {
     display: flex;
     flex-direction: column;
@@ -854,7 +879,7 @@
     font-weight: 700;
   }
 
-  /* Daily Closings: Table on Desktop, Clean Cards on Mobile */
+  /* Daily Closings Table & Mobile Cards */
   .desktop-table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -1003,7 +1028,7 @@
     font-size: 17px;
   }
 
-  /* Overlays: Backdrop, Drawer, Modals */
+  /* Overlays */
   .backdrop {
     position: fixed;
     inset: 0;
@@ -1023,7 +1048,7 @@
     right: 0;
     bottom: 0;
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     background: var(--surface);
     border-left: 1px solid var(--border-strong);
     z-index: 90;
@@ -1075,7 +1100,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: calc(100% - 24px);
-    max-width: 520px;
+    max-width: 580px;
     max-height: 90dvh;
     overflow-y: auto;
     background: var(--surface);
@@ -1134,6 +1159,19 @@
     margin-top: 2px;
   }
 
+  .audit-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12px;
+  }
+
+  .audit-line:last-child {
+    border-bottom: none;
+  }
+
   .toast {
     position: fixed;
     bottom: 82px;
@@ -1175,14 +1213,19 @@
 <!-- Role-Based Login Gate -->
 <div class="login-gate" id="loginGate">
   <div class="login-card">
-    <div class="login-logo">FD</div>
-    <h1>Fazal Deen Pharmacy</h1>
-    <p>Zarrar Shaheed Road • S.A. Medicines<br/>Enter access code to open financial suite</p>
-    <input type="password" id="passInput" class="login-input" placeholder="Enter PIN / Password" onkeydown="if(event.key==='Enter') unlockApp()" autofocus />
-    <div class="login-err" id="loginError">Incorrect password. Try again.</div>
-    <button class="btn btn-primary" style="width:100%; min-height:46px; font-size:15px;" onclick="unlockApp()">Unlock Ledger Suite</button>
-    <div style="margin-top:14px; font-size:11.5px; color:#64748b;">
-      Admin: full editing & Drive sync • Viewer: read-only access
+    <div class="login-badge">Zarrar Shaheed Road Branch</div>
+    <h1>S.A. Medicine Inventory System</h1>
+    <p>Fazal Deen Pharmacy — Enter your access PIN to continue.</p>
+    <form id="loginForm" onsubmit="return handleLoginSubmit(event)" autocomplete="off">
+      <div class="pin-wrap">
+        <input type="password" id="passInput" class="login-input" placeholder="Enter PIN" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus />
+        <button type="button" class="pin-eye-btn" onclick="togglePinVisibility()" title="Show / Hide PIN" aria-label="Show or hide PIN">👁</button>
+      </div>
+      <div class="login-err" id="loginError">Incorrect PIN. Try again.</div>
+      <button type="submit" class="btn btn-primary" style="width:100%; min-height:46px; font-size:15px;">Unlock Ledger</button>
+    </form>
+    <div id="jsReadyHint" style="margin-top:14px; font-size:11.5px; color:#f59e0b;">
+      If tapping Unlock does nothing, open this file in Chrome/Edge or via your GitHub Pages link (built-in file viewers disable scripts).
     </div>
   </div>
 </div>
@@ -1192,10 +1235,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sb-header">
       <div class="sb-brand">
-        <div class="sb-logo">FD</div>
+        <div class="sb-logo">SA</div>
         <div>
-          <div class="sb-title">Fazal Deen Pharmacy</div>
-          <div class="sb-sub">Zarrar Shaheed Road</div>
+          <div class="sb-title">S.A. Medicine System</div>
+          <div class="sb-sub">Fazal Deen Pharmacy • Zarrar Shaheed Rd</div>
         </div>
       </div>
       <button class="sb-close-mobile" onclick="closeSidebar()" aria-label="Close Menu">✕</button>
@@ -1232,7 +1275,7 @@
       <div class="sb-section-label">Register</div>
       <button class="nav-item" data-view="closings" onclick="goView('closings')">
         <span class="nav-item-left"><span class="nav-icon">🗓️</span><span>Daily Closings</span></span>
-        <span class="nav-val" id="navValClosings">12d</span>
+        <span class="nav-val" id="navValClosings">14d</span>
       </button>
     </nav>
 
@@ -1250,7 +1293,7 @@
         <button class="sb-btn admin-only" onclick="openSettingsModal()">⚙ Settings</button>
         <button class="sb-btn" onclick="lockApp()">🔒 Lock</button>
       </div>
-      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to 15-12-026 Baseline</button>
+      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to 15-12-2026 Baseline</button>
     </div>
   </aside>
 
@@ -1265,8 +1308,9 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="badge badge-amber" id="viewerBadge" style="display:none;">👁️ Read-Only (Haji Sahab)</span>
-        <button class="btn btn-sm admin-only" onclick="openSlipImportModal()" title="Import Daily Closing Slip JSON">📥 Slip</button>
+        <span class="badge badge-green" id="viewerBadge" style="display:none;">👁️ Read-Only (Haji Sahab)</span>
+        <button class="btn btn-green btn-sm" onclick="pullFromCloud(false)" title="Sync Latest Data from Drive">↻ Latest</button>
+        <button class="btn btn-amber btn-sm admin-only" onclick="openSlipImportModal()" title="Import Daily Closing Slip JSON">📥 Slip</button>
         <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Daylight / Dark Mode">🌙</button>
         <button class="btn btn-primary admin-only" onclick="openQuickEntry()">+ New Entry</button>
       </div>
@@ -1278,8 +1322,8 @@
         <div class="hero-banner">
           <div>
             <div class="hero-kicker">Net Capital Position (Assets − Capital & Liabilities)</div>
-            <div class="hero-number" id="heroNetVal">Rs. 4,002,968</div>
-            <div class="hero-sub" id="heroNetSub">Includes Rs. 7,487,987 Stock in Hand • Tap any category below to inspect</div>
+            <div class="hero-number" id="heroNetVal">Rs. 4,003,046</div>
+            <div class="hero-sub" id="heroNetSub">Includes Rs. 7,407,935 Stock in Hand • Tap any category below to inspect</div>
           </div>
 
           <div class="stock-card-inline">
@@ -1352,7 +1396,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Haji Sahab — Owner Capital Ledger</div>
-              <div class="card-desc">Tap the card below to view the full 29-Nov to 12-Dec statement or add entries</div>
+              <div class="card-desc">Tap the card below to view the full statement or add entries</div>
             </div>
           </div>
           <div class="acc-list" id="list-owner"></div>
@@ -1365,7 +1409,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Credit Suppliers (Payable)</div>
-              <div class="card-desc">Risen (Milk), Sadaan Traders, Wasi Bhai & Syed & Sons Surgical (Matches Rs. 829,520)</div>
+              <div class="card-desc">Risen (Milk), Sadaan Traders, Wasi Bhai & Syed & Sons Surgical (Matches Rs. 851,283)</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('credit')">+ Add Supplier</button>
           </div>
@@ -1499,7 +1543,7 @@
         <h3 id="drawerTitle" style="font-size:17px; font-weight:800;">Account Name</h3>
         <span class="badge badge-blue" id="drawerBadge">Badge</span>
       </div>
-      <div id="drawerNote" style="font-size:12.5px; color:var(--text-muted); margin-top:4px;"></div>
+      <div id="drawerNote" class="admin-only" style="font-size:12.5px; color:var(--text-muted); margin-top:4px;"></div>
       <div style="margin-top:8px; font-family:var(--mono); font-size:20px; font-weight:800;" id="drawerBalance">Rs. 0</div>
     </div>
     <button class="btn btn-sm" onclick="closeAllOverlays()">✕</button>
@@ -1638,26 +1682,27 @@
   <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitClosing()">Save Daily Closing</button>
 </div>
 
-<!-- Smart JSON Slip & Backup Importer Modal -->
+<!-- Smart Universal JSON Slip & Backup Importer Modal -->
 <div class="modal" id="slipImportModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h3 style="font-size:17px; font-weight:800;">Smart JSON Slip & Backup Importer</h3>
+    <h3 style="font-size:17px; font-weight:800;">Universal Nightly Slip & Backup Importer</h3>
     <button class="btn btn-sm" onclick="closeAllOverlays()">✕</button>
   </div>
   <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-    Paste a nightly closing JSON slip or upload a <code>.json</code> backup file. Markdown fences are stripped automatically.
+    Paste the combined JSON from your Daily Sales Closing + Purchase Summary slips (or upload a <code>.json</code> backup). Re-importing the same <code>date</code> cleanly replaces that date without duplicating balances.
   </p>
-  <div style="margin-bottom:10px;">
+  <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
     <label class="btn btn-sm" style="cursor:pointer;">
       📁 Choose .json File
       <input type="file" accept=".json" style="display:none" onchange="handleSlipFileUpload(event)" />
     </label>
+    <button type="button" class="btn btn-sm" onclick="insertSampleSlipTemplate()">📋 Load Nightly Template</button>
   </div>
-  <textarea id="slipImportText" class="input input-mono" rows="7" style="font-size:12px; min-height:135px;" placeholder='Paste JSON here, e.g. {"date":"2026-12-13","sale":320000,"hbl_add":45000,"jazzcash_delta":35000,"chaman_add":600,"evening_physical_cash":110000}' oninput="previewSlipImport()"></textarea>
+  <textarea id="slipImportText" class="input input-mono" rows="8" style="font-size:12px; min-height:150px;" placeholder='Paste nightly slip JSON here...' oninput="previewSlipImport()"></textarea>
   <div id="slipImportPreview" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:12.5px; color:var(--text-muted);">
     Waiting for JSON input...
   </div>
-  <button class="btn btn-primary" id="applySlipImportBtn" style="width:100%; margin-top:12px;" disabled onclick="applySlipImport()">Apply & Sync to Google Drive</button>
+  <button class="btn btn-primary" id="applySlipImportBtn" style="width:100%; margin-top:12px;" disabled onclick="applySlipImport()">Confirm, Post & Sync to Google Drive</button>
 </div>
 
 <!-- Cloud & Security Settings Modal -->
@@ -1676,18 +1721,18 @@
   </div>
 
   <div style="border-top:1px solid var(--border); padding-top:14px;">
-    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Change Access Passwords (This Device)</div>
+    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Change Access PINs (This Device)</div>
     <div class="form-grid">
       <div class="field">
-        <label>New Admin Password</label>
-        <input type="password" id="newAdminPass" class="input" placeholder="Default: fdp2026" />
+        <label>New Admin PIN</label>
+        <input type="text" id="newAdminPass" class="input" placeholder="Default: fdp2026" />
       </div>
       <div class="field">
-        <label>New Viewer Password</label>
-        <input type="password" id="newViewerPass" class="input" placeholder="Default: haji2026" />
+        <label>New Viewer PIN</label>
+        <input type="text" id="newViewerPass" class="input" placeholder="Default: haji2026" />
       </div>
     </div>
-    <button class="btn btn-sm" style="width:100%; margin-top:10px;" onclick="updatePasswords()">Update Passwords</button>
+    <button class="btn btn-sm" style="width:100%; margin-top:10px;" onclick="updatePasswords()">Update PINs</button>
   </div>
 </div>
 
@@ -1697,16 +1742,15 @@
 const STORAGE_KEY = "fdp_ledger_v11_3_merged";
 const THEME_KEY = "fdp_theme_v11";
 const GAS_URL_KEY = "fdp_gas_url";
+const ROLE_SESSION_KEY = "fdp_role_session";
 const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxkd1cHeUKYlgtZQbOJUk4DW9zoy6PWiNSc65Tnz8a70hGbbulWb_FeFcJ0hAqpvn6cZw/exec";
-const DEFAULT_ADMIN_HASH = "db6f915c919151b8592ca785cf642e98fa67d5b06e55b1334c61db16602d8a47"; // fdp2026
-const DEFAULT_VIEWER_HASH = "9c486db8bf6af2cdf2923ba3f806ec8c2a99e2c1230514e7c437b4fa1c216350"; // haji2026
 
 const INITIAL_DATA = {
   "meta": {
     "pharmacyName": "Fazal Deen Pharmacy",
     "branch": "Zarrar Shaheed Road Branch",
     "company": "S.A. Medicines",
-    "version": "V11.3-Merged",
+    "version": "V12-Reconciled",
     "lastReconciled": "15-12-026 (Through 14-Dec-2026 Closing)"
   },
   "stockInHand": 7407935,
@@ -1719,141 +1763,21 @@ const INITIAL_DATA = {
       "badge": "Bank (Gross & -2%)",
       "note": "Reconciled through 14-Dec (15-12-026 sheet: Rs. 1,464,398 Gross)",
       "txs": [
-        {
-          "id": "h0",
-          "date": "2026-11-30",
-          "desc": "Opening Reconciled Balance (Pre-Dec-01)",
-          "type": "in",
-          "amount": 736156,
-          "netAmount": 736156,
-          "tag": "Opening"
-        },
-        {
-          "id": "h1",
-          "date": "2026-12-01",
-          "desc": "Daily Closing HBL (Gross: 61,667 | After 2% Fee: 60,434 | Fee: -1,233)",
-          "type": "in",
-          "amount": 61667,
-          "netAmount": 60434,
-          "tag": "Closing"
-        },
-        {
-          "id": "h2",
-          "date": "2026-12-02",
-          "desc": "Daily Closing HBL (Gross: 48,350 | After 2% Fee: 47,383 | Fee: -967)",
-          "type": "in",
-          "amount": 48350,
-          "netAmount": 47383,
-          "tag": "Closing"
-        },
-        {
-          "id": "h3",
-          "date": "2026-12-03",
-          "desc": "Daily Closing HBL (Gross: 67,199 | After 2% Fee: 65,855 | Fee: -1,344)",
-          "type": "in",
-          "amount": 67199,
-          "netAmount": 65855,
-          "tag": "Closing"
-        },
-        {
-          "id": "h4",
-          "date": "2026-12-04",
-          "desc": "Daily Closing HBL (Gross: 64,621 | After 2% Fee: 63,329 | Fee: -1,292)",
-          "type": "in",
-          "amount": 64621,
-          "netAmount": 63329,
-          "tag": "Closing"
-        },
-        {
-          "id": "h5",
-          "date": "2026-12-05",
-          "desc": "Daily Closing HBL (Gross: 82,617 | After 2% Fee: 80,965 | Fee: -1,652)",
-          "type": "in",
-          "amount": 82617,
-          "netAmount": 80965,
-          "tag": "Closing"
-        },
-        {
-          "id": "h6",
-          "date": "2026-12-06",
-          "desc": "Daily Closing HBL (Gross: 21,653 | After 2% Fee: 21,220 | Fee: -433)",
-          "type": "in",
-          "amount": 21653,
-          "netAmount": 21220,
-          "tag": "Closing"
-        },
-        {
-          "id": "h7",
-          "date": "2026-12-07",
-          "desc": "Daily Closing HBL (Gross: 68,522 | After 2% Fee: 67,152 | Fee: -1,370)",
-          "type": "in",
-          "amount": 68522,
-          "netAmount": 67152,
-          "tag": "Closing"
-        },
-        {
-          "id": "h8",
-          "date": "2026-12-08",
-          "desc": "Daily Closing HBL (Gross: 62,911 | After 2% Fee: 61,653 | Fee: -1,258)",
-          "type": "in",
-          "amount": 62911,
-          "netAmount": 61653,
-          "tag": "Closing"
-        },
-        {
-          "id": "h9",
-          "date": "2026-12-09",
-          "desc": "Daily Closing HBL (Gross: 46,885 [24,437 + 22,448] | After 2% Fee: 45,947 | Fee: -938)",
-          "type": "in",
-          "amount": 46885,
-          "netAmount": 45947,
-          "tag": "Closing"
-        },
-        {
-          "id": "h10",
-          "date": "2026-12-10",
-          "desc": "Daily Closing HBL (Gross: 51,443 [28,097 + 23,346] | After 2% Fee: 50,414 | Fee: -1,029)",
-          "type": "in",
-          "amount": 51443,
-          "netAmount": 50414,
-          "tag": "Closing"
-        },
-        {
-          "id": "h11",
-          "date": "2026-12-11",
-          "desc": "Daily Closing HBL (Gross: 26,108 [13,338 + 12,770] | After 2% Fee: 25,586 | Fee: -522)",
-          "type": "in",
-          "amount": 26108,
-          "netAmount": 25586,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_12dec_hbl",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing HBL (31,080 + 17,967 = 49,047 Gross | Net: 48,066 | Fee: -981)",
-          "type": "in",
-          "amount": 49047,
-          "netAmount": 48066,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_1797243652675_hbl",
-          "date": "2026-12-13",
-          "desc": "Slip Import HBL (2026-12-13)",
-          "type": "in",
-          "amount": 47569,
-          "tag": "Slip Import",
-          "netAmount": 46618
-        },
-        {
-          "id": "tx_1797328974919_hbl",
-          "date": "2026-12-14",
-          "desc": "Slip Import HBL (2026-12-14)",
-          "type": "in",
-          "amount": 29650,
-          "tag": "Slip Import",
-          "netAmount": 29057
-        }
+        { "id": "h0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 736156, "netAmount": 736156, "tag": "Opening" },
+        { "id": "h1", "date": "2026-12-01", "desc": "Daily Closing HBL (Gross: 61,667 | After 2% Fee: 60,434 | Fee: -1,233)", "type": "in", "amount": 61667, "netAmount": 60434, "tag": "Closing" },
+        { "id": "h2", "date": "2026-12-02", "desc": "Daily Closing HBL (Gross: 48,350 | After 2% Fee: 47,383 | Fee: -967)", "type": "in", "amount": 48350, "netAmount": 47383, "tag": "Closing" },
+        { "id": "h3", "date": "2026-12-03", "desc": "Daily Closing HBL (Gross: 67,199 | After 2% Fee: 65,855 | Fee: -1,344)", "type": "in", "amount": 67199, "netAmount": 65855, "tag": "Closing" },
+        { "id": "h4", "date": "2026-12-04", "desc": "Daily Closing HBL (Gross: 64,621 | After 2% Fee: 63,329 | Fee: -1,292)", "type": "in", "amount": 64621, "netAmount": 63329, "tag": "Closing" },
+        { "id": "h5", "date": "2026-12-05", "desc": "Daily Closing HBL (Gross: 82,617 | After 2% Fee: 80,965 | Fee: -1,652)", "type": "in", "amount": 82617, "netAmount": 80965, "tag": "Closing" },
+        { "id": "h6", "date": "2026-12-06", "desc": "Daily Closing HBL (Gross: 21,653 | After 2% Fee: 21,220 | Fee: -433)", "type": "in", "amount": 21653, "netAmount": 21220, "tag": "Closing" },
+        { "id": "h7", "date": "2026-12-07", "desc": "Daily Closing HBL (Gross: 68,522 | After 2% Fee: 67,152 | Fee: -1,370)", "type": "in", "amount": 68522, "netAmount": 67152, "tag": "Closing" },
+        { "id": "h8", "date": "2026-12-08", "desc": "Daily Closing HBL (Gross: 62,911 | After 2% Fee: 61,653 | Fee: -1,258)", "type": "in", "amount": 62911, "netAmount": 61653, "tag": "Closing" },
+        { "id": "h9", "date": "2026-12-09", "desc": "Daily Closing HBL (Gross: 46,885 [24,437 + 22,448] | After 2% Fee: 45,947 | Fee: -938)", "type": "in", "amount": 46885, "netAmount": 45947, "tag": "Closing" },
+        { "id": "h10", "date": "2026-12-10", "desc": "Daily Closing HBL (Gross: 51,443 [28,097 + 23,346] | After 2% Fee: 50,414 | Fee: -1,029)", "type": "in", "amount": 51443, "netAmount": 50414, "tag": "Closing" },
+        { "id": "h11", "date": "2026-12-11", "desc": "Daily Closing HBL (Gross: 26,108 [13,338 + 12,770] | After 2% Fee: 25,586 | Fee: -522)", "type": "in", "amount": 26108, "netAmount": 25586, "tag": "Closing" },
+        { "id": "tx_12dec_hbl", "date": "2026-12-12", "desc": "12-Dec Closing HBL (31,080 + 17,967 = 49,047 Gross | Net: 48,066 | Fee: -981)", "type": "in", "amount": 49047, "netAmount": 48066, "tag": "Closing" },
+        { "id": "tx_1797243652675_hbl", "date": "2026-12-13", "desc": "Slip Import HBL (2026-12-13)", "type": "in", "amount": 47569, "tag": "Slip Import", "netAmount": 46618 },
+        { "id": "tx_1797328974919_hbl", "date": "2026-12-14", "desc": "Slip Import HBL (2026-12-14)", "type": "in", "amount": 29650, "tag": "Slip Import", "netAmount": 29057 }
       ]
     },
     {
@@ -1864,190 +1788,29 @@ const INITIAL_DATA = {
       "badge": "Mobile Wallet",
       "note": "Matches 15-12-026 sheet balance (Rs. 68,013)",
       "txs": [
-        {
-          "id": "j0",
-          "date": "2026-11-30",
-          "desc": "Opening Reconciled Balance (Pre-Dec-01)",
-          "type": "in",
-          "amount": 128555,
-          "tag": "Opening"
-        },
-        {
-          "id": "j1",
-          "date": "2026-12-01",
-          "desc": "Daily Closing JazzCash POS (01-12-26)",
-          "type": "in",
-          "amount": 51631,
-          "tag": "Closing"
-        },
-        {
-          "id": "j1p",
-          "date": "2026-12-01",
-          "desc": "Purchase Summary Cash Outflow (01/12/26 Slip)",
-          "type": "out",
-          "amount": 50000,
-          "tag": "Purchase"
-        },
-        {
-          "id": "j2",
-          "date": "2026-12-02",
-          "desc": "Daily Closing JazzCash POS (02-12-26)",
-          "type": "in",
-          "amount": 39410,
-          "tag": "Closing"
-        },
-        {
-          "id": "j2p",
-          "date": "2026-12-02",
-          "desc": "Purchase Summary Cash Outflow (02/12/26 Slip)",
-          "type": "out",
-          "amount": 127531,
-          "tag": "Purchase"
-        },
-        {
-          "id": "j3",
-          "date": "2026-12-03",
-          "desc": "Daily Closing JazzCash POS (03-12-26)",
-          "type": "in",
-          "amount": 30383,
-          "tag": "Closing"
-        },
-        {
-          "id": "j4",
-          "date": "2026-12-04",
-          "desc": "Daily Closing JazzCash POS (04-12-26)",
-          "type": "in",
-          "amount": 57598,
-          "tag": "Closing"
-        },
-        {
-          "id": "j5",
-          "date": "2026-12-05",
-          "desc": "Daily Closing JazzCash POS (05-12-26)",
-          "type": "in",
-          "amount": 53550,
-          "tag": "Closing"
-        },
-        {
-          "id": "j6",
-          "date": "2026-12-06",
-          "desc": "Daily Closing JazzCash POS (06-12-26)",
-          "type": "in",
-          "amount": 24260,
-          "tag": "Closing"
-        },
-        {
-          "id": "j7",
-          "date": "2026-12-07",
-          "desc": "Daily Closing JazzCash POS (07-12-26)",
-          "type": "in",
-          "amount": 46519,
-          "tag": "Closing"
-        },
-        {
-          "id": "j7p",
-          "date": "2026-12-07",
-          "desc": "Purchase Summary Cash Outflow (07/12/26 Slip)",
-          "type": "out",
-          "amount": 120439,
-          "tag": "Purchase"
-        },
-        {
-          "id": "j8",
-          "date": "2026-12-08",
-          "desc": "Daily Closing JazzCash POS (08-12-26 Slip)",
-          "type": "in",
-          "amount": 34674,
-          "tag": "Closing"
-        },
-        {
-          "id": "j9",
-          "date": "2026-12-09",
-          "desc": "Daily Closing JazzCash POS (09-12-26 Slip)",
-          "type": "in",
-          "amount": 27360,
-          "tag": "Closing"
-        },
-        {
-          "id": "j9p",
-          "date": "2026-12-09",
-          "desc": "Purchase Summary Cash Outflow (09/12/26 Slip: 143,403 + 300 diff)",
-          "type": "out",
-          "amount": 143703,
-          "tag": "Purchase"
-        },
-        {
-          "id": "j10",
-          "date": "2026-12-10",
-          "desc": "Daily Closing JazzCash POS (10-12-26 Slip)",
-          "type": "in",
-          "amount": 22880,
-          "tag": "Closing"
-        },
-        {
-          "id": "j10p",
-          "date": "2026-12-10",
-          "desc": "Purchase Summary Cash Outflow (10/12/26 Slip)",
-          "type": "out",
-          "amount": 50164,
-          "tag": "Purchase"
-        },
-        {
-          "id": "j11",
-          "date": "2026-12-11",
-          "desc": "Daily Closing JazzCash POS (11-12-26 Slip)",
-          "type": "in",
-          "amount": 21530,
-          "tag": "Closing"
-        },
-        {
-          "id": "j11p",
-          "date": "2026-12-11",
-          "desc": "Purchase Summary Cash Outflow (11/12/26 Slip)",
-          "type": "out",
-          "amount": 24694,
-          "tag": "Purchase"
-        },
-        {
-          "id": "tx_12dec_jc_in",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing JazzCash Sales Inflow",
-          "type": "in",
-          "amount": 67870,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_12dec_jc_fee",
-          "date": "2026-12-12",
-          "desc": "12-Dec JazzCash Transfer / Service Adjustment",
-          "type": "out",
-          "amount": 289,
-          "tag": "Fee"
-        },
-        {
-          "id": "tx_1797243652676_jazzcash",
-          "date": "2026-12-13",
-          "desc": "Slip Import JazzCash (2026-12-13)",
-          "type": "in",
-          "amount": 30759,
-          "tag": "Slip Import"
-        },
-        {
-          "id": "tx_1797328974919_jazzcash",
-          "date": "2026-12-14",
-          "desc": "Slip Import JazzCash (2026-12-14)",
-          "type": "in",
-          "amount": 45624,
-          "tag": "Slip Import"
-        },
-        {
-          "id": "tx_14dec_jc_purch",
-          "date": "2026-12-14",
-          "desc": "14-Dec Purchase Summary JazzCash Cash Received Outflow",
-          "type": "out",
-          "amount": 97770,
-          "tag": "Purchase"
-        }
+        { "id": "j0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 128555, "tag": "Opening" },
+        { "id": "j1", "date": "2026-12-01", "desc": "Daily Closing JazzCash POS (01-12-26)", "type": "in", "amount": 51631, "tag": "Closing" },
+        { "id": "j1p", "date": "2026-12-01", "desc": "Purchase Summary Cash Outflow (01/12/26 Slip)", "type": "out", "amount": 50000, "tag": "Purchase" },
+        { "id": "j2", "date": "2026-12-02", "desc": "Daily Closing JazzCash POS (02-12-26)", "type": "in", "amount": 39410, "tag": "Closing" },
+        { "id": "j2p", "date": "2026-12-02", "desc": "Purchase Summary Cash Outflow (02/12/26 Slip)", "type": "out", "amount": 127531, "tag": "Purchase" },
+        { "id": "j3", "date": "2026-12-03", "desc": "Daily Closing JazzCash POS (03-12-26)", "type": "in", "amount": 30383, "tag": "Closing" },
+        { "id": "j4", "date": "2026-12-04", "desc": "Daily Closing JazzCash POS (04-12-26)", "type": "in", "amount": 57598, "tag": "Closing" },
+        { "id": "j5", "date": "2026-12-05", "desc": "Daily Closing JazzCash POS (05-12-26)", "type": "in", "amount": 53550, "tag": "Closing" },
+        { "id": "j6", "date": "2026-12-06", "desc": "Daily Closing JazzCash POS (06-12-26)", "type": "in", "amount": 24260, "tag": "Closing" },
+        { "id": "j7", "date": "2026-12-07", "desc": "Daily Closing JazzCash POS (07-12-26)", "type": "in", "amount": 46519, "tag": "Closing" },
+        { "id": "j7p", "date": "2026-12-07", "desc": "Purchase Summary Cash Outflow (07/12/26 Slip)", "type": "out", "amount": 120439, "tag": "Purchase" },
+        { "id": "j8", "date": "2026-12-08", "desc": "Daily Closing JazzCash POS (08-12-26 Slip)", "type": "in", "amount": 34674, "tag": "Closing" },
+        { "id": "j9", "date": "2026-12-09", "desc": "Daily Closing JazzCash POS (09-12-26 Slip)", "type": "in", "amount": 27360, "tag": "Closing" },
+        { "id": "j9p", "date": "2026-12-09", "desc": "Purchase Summary Cash Outflow (09/12/26 Slip: 143,403 + 300 diff)", "type": "out", "amount": 143703, "tag": "Purchase" },
+        { "id": "j10", "date": "2026-12-10", "desc": "Daily Closing JazzCash POS (10-12-26 Slip)", "type": "in", "amount": 22880, "tag": "Closing" },
+        { "id": "j10p", "date": "2026-12-10", "desc": "Purchase Summary Cash Outflow (10/12/26 Slip)", "type": "out", "amount": 50164, "tag": "Purchase" },
+        { "id": "j11", "date": "2026-12-11", "desc": "Daily Closing JazzCash POS (11-12-26 Slip)", "type": "in", "amount": 21530, "tag": "Closing" },
+        { "id": "j11p", "date": "2026-12-11", "desc": "Purchase Summary Cash Outflow (11/12/26 Slip)", "type": "out", "amount": 24694, "tag": "Purchase" },
+        { "id": "tx_12dec_jc_in", "date": "2026-12-12", "desc": "12-Dec Closing JazzCash Sales Inflow", "type": "in", "amount": 67870, "tag": "Closing" },
+        { "id": "tx_12dec_jc_fee", "date": "2026-12-12", "desc": "12-Dec JazzCash Transfer / Service Adjustment", "type": "out", "amount": 289, "tag": "Fee" },
+        { "id": "tx_1797243652676_jazzcash", "date": "2026-12-13", "desc": "Slip Import JazzCash (2026-12-13)", "type": "in", "amount": 30759, "tag": "Slip Import" },
+        { "id": "tx_1797328974919_jazzcash", "date": "2026-12-14", "desc": "Slip Import JazzCash (2026-12-14)", "type": "in", "amount": 45624, "tag": "Slip Import" },
+        { "id": "tx_14dec_jc_purch", "date": "2026-12-14", "desc": "14-Dec Purchase Summary JazzCash Cash Received Outflow", "type": "out", "amount": 97770, "tag": "Purchase" }
       ]
     },
     {
@@ -2058,126 +1821,21 @@ const INITIAL_DATA = {
       "badge": "Cash",
       "note": "14-Dec Purchase Closing Bal (19,101) + Evening Cash Till (140,257) = Rs. 159,358",
       "txs": [
-        {
-          "id": "pc08",
-          "date": "2026-12-08",
-          "desc": "08-Dec Closing Cash Pool (110,829 + 42,450)",
-          "type": "in",
-          "amount": 153279,
-          "tag": "Sales Cash"
-        },
-        {
-          "id": "pc09u",
-          "date": "2026-12-09",
-          "desc": "08-Dec Cash Pool Used in 09/12/26 Purchase Summary",
-          "type": "out",
-          "amount": 153279,
-          "tag": "Purchase"
-        },
-        {
-          "id": "pc09",
-          "date": "2026-12-09",
-          "desc": "09-Dec Sales Till (149,165) + Purchase Closing Bal (374)",
-          "type": "in",
-          "amount": 149539,
-          "tag": "Sales Cash"
-        },
-        {
-          "id": "pc10u",
-          "date": "2026-12-10",
-          "desc": "09-Dec Cash Pool Used in 10/12/26 Purchase Summary (149,165 + 374)",
-          "type": "out",
-          "amount": 149539,
-          "tag": "Purchase"
-        },
-        {
-          "id": "pc10",
-          "date": "2026-12-10",
-          "desc": "10-Dec Daily Sales Closing Cash Till (89,579 + 59,874)",
-          "type": "in",
-          "amount": 149453,
-          "tag": "Sales Cash"
-        },
-        {
-          "id": "pc11u",
-          "date": "2026-12-11",
-          "desc": "10-Dec Cash Used in 11/12/26 Purchase Summary",
-          "type": "out",
-          "amount": 149453,
-          "tag": "Purchase"
-        },
-        {
-          "id": "pc11a",
-          "date": "2026-12-11",
-          "desc": "11-Dec Daily Sales Closing Cash Till (95,080 + 46,572)",
-          "type": "in",
-          "amount": 141652,
-          "tag": "Sales Cash"
-        },
-        {
-          "id": "pc11b",
-          "date": "2026-12-11",
-          "desc": "11-Dec Purchase Drawer Closing Balance (174,147 − 171,873)",
-          "type": "in",
-          "amount": 2274,
-          "tag": "Drawer Bal"
-        },
-        {
-          "id": "tx_12dec_cash_deploy",
-          "date": "2026-12-12",
-          "desc": "11-Dec Cash Pool Deployed into 12-Dec Cash Purchases (Rs. 301,939 total cash purch)",
-          "type": "out",
-          "amount": 143926,
-          "tag": "Purchase Pool"
-        },
-        {
-          "id": "tx_12dec_cash_till",
-          "date": "2026-12-12",
-          "desc": "12-Dec Evening Physical Cash Till",
-          "type": "in",
-          "amount": 92731,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_12dec_cash_cp",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing Balance (C.P.)",
-          "type": "in",
-          "amount": 26827,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_13dec_cash_till",
-          "date": "2026-12-13",
-          "desc": "13-Dec Evening Physical Cash Till",
-          "type": "in",
-          "amount": 148227,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_14dec_cash_deploy",
-          "date": "2026-12-14",
-          "desc": "12-Dec (119,558) + 13-Dec (148,227) Cash Pool Used in 14-Dec Purchases",
-          "type": "out",
-          "amount": 267785,
-          "tag": "Purchase Pool"
-        },
-        {
-          "id": "tx_14dec_cash_till",
-          "date": "2026-12-14",
-          "desc": "14-Dec Evening Cash Till (77,410 + 62,847)",
-          "type": "in",
-          "amount": 140257,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_14dec_cash_cp",
-          "date": "2026-12-14",
-          "desc": "14-Dec Purchase Summary Closing Balance (365,555 − 346,454)",
-          "type": "in",
-          "amount": 19101,
-          "tag": "Drawer Bal"
-        }
+        { "id": "pc08", "date": "2026-12-08", "desc": "08-Dec Closing Cash Pool (110,829 + 42,450)", "type": "in", "amount": 153279, "tag": "Sales Cash" },
+        { "id": "pc09u", "date": "2026-12-09", "desc": "08-Dec Cash Pool Used in 09/12/26 Purchase Summary", "type": "out", "amount": 153279, "tag": "Purchase" },
+        { "id": "pc09", "date": "2026-12-09", "desc": "09-Dec Sales Till (149,165) + Purchase Closing Bal (374)", "type": "in", "amount": 149539, "tag": "Sales Cash" },
+        { "id": "pc10u", "date": "2026-12-10", "desc": "09-Dec Cash Pool Used in 10/12/26 Purchase Summary (149,165 + 374)", "type": "out", "amount": 149539, "tag": "Purchase" },
+        { "id": "pc10", "date": "2026-12-10", "desc": "10-Dec Daily Sales Closing Cash Till (89,579 + 59,874)", "type": "in", "amount": 149453, "tag": "Sales Cash" },
+        { "id": "pc11u", "date": "2026-12-11", "desc": "10-Dec Cash Used in 11/12/26 Purchase Summary", "type": "out", "amount": 149453, "tag": "Purchase" },
+        { "id": "pc11a", "date": "2026-12-11", "desc": "11-Dec Daily Sales Closing Cash Till (95,080 + 46,572)", "type": "in", "amount": 141652, "tag": "Sales Cash" },
+        { "id": "pc11b", "date": "2026-12-11", "desc": "11-Dec Purchase Drawer Closing Balance (174,147 − 171,873)", "type": "in", "amount": 2274, "tag": "Drawer Bal" },
+        { "id": "tx_12dec_cash_deploy", "date": "2026-12-12", "desc": "11-Dec Cash Pool Deployed into 12-Dec Cash Purchases (Rs. 301,939 total cash purch)", "type": "out", "amount": 143926, "tag": "Purchase Pool" },
+        { "id": "tx_12dec_cash_till", "date": "2026-12-12", "desc": "12-Dec Evening Physical Cash Till", "type": "in", "amount": 92731, "tag": "Closing" },
+        { "id": "tx_12dec_cash_cp", "date": "2026-12-12", "desc": "12-Dec Closing Balance (C.P.)", "type": "in", "amount": 26827, "tag": "Closing" },
+        { "id": "tx_13dec_cash_till", "date": "2026-12-13", "desc": "13-Dec Evening Physical Cash Till", "type": "in", "amount": 148227, "tag": "Closing" },
+        { "id": "tx_14dec_cash_deploy", "date": "2026-12-14", "desc": "12-Dec (119,558) + 13-Dec (148,227) Cash Pool Used in 14-Dec Purchases", "type": "out", "amount": 267785, "tag": "Purchase Pool" },
+        { "id": "tx_14dec_cash_till", "date": "2026-12-14", "desc": "14-Dec Evening Cash Till (77,410 + 62,847)", "type": "in", "amount": 140257, "tag": "Closing" },
+        { "id": "tx_14dec_cash_cp", "date": "2026-12-14", "desc": "14-Dec Purchase Summary Closing Balance (365,555 − 346,454)", "type": "in", "amount": 19101, "tag": "Drawer Bal" }
       ]
     },
     {
@@ -2188,46 +1846,11 @@ const INITIAL_DATA = {
       "badge": "Expense",
       "note": "Exact match to 12-12-026 sheet (Rs. 3,817); Rs. 105,720 prior expenses settled with Haji Sahab",
       "txs": [
-        {
-          "id": "ex1",
-          "date": "2026-12-01",
-          "desc": "Printer Repairing (01-12-26 Daily Slip)",
-          "type": "in",
-          "amount": 1700,
-          "tag": "Repair"
-        },
-        {
-          "id": "ex2",
-          "date": "2026-12-06",
-          "desc": "Shopping Bags Expense (06-12-26 Daily Slip)",
-          "type": "in",
-          "amount": 700,
-          "tag": "Supplies"
-        },
-        {
-          "id": "ex3",
-          "date": "2026-12-08",
-          "desc": "Cloth Dusting / Cleaning (08-12-26 Daily Slip)",
-          "type": "in",
-          "amount": 350,
-          "tag": "Cleaning"
-        },
-        {
-          "id": "ex4",
-          "date": "2026-12-08",
-          "desc": "Masjid Contribution (08-12-26 Daily Slip)",
-          "type": "in",
-          "amount": 500,
-          "tag": "Masjid"
-        },
-        {
-          "id": "ex5",
-          "date": "2026-12-11",
-          "desc": "Zakaat Expense (11-12-26 Daily Slip)",
-          "type": "in",
-          "amount": 567,
-          "tag": "Zakaat"
-        }
+        { "id": "ex1", "date": "2026-12-01", "desc": "Printer Repairing (01-12-26 Daily Slip)", "type": "in", "amount": 1700, "tag": "Repair" },
+        { "id": "ex2", "date": "2026-12-06", "desc": "Shopping Bags Expense (06-12-26 Daily Slip)", "type": "in", "amount": 700, "tag": "Supplies" },
+        { "id": "ex3", "date": "2026-12-08", "desc": "Cloth Dusting / Cleaning (08-12-26 Daily Slip)", "type": "in", "amount": 350, "tag": "Cleaning" },
+        { "id": "ex4", "date": "2026-12-08", "desc": "Masjid Contribution (08-12-26 Daily Slip)", "type": "in", "amount": 500, "tag": "Masjid" },
+        { "id": "ex5", "date": "2026-12-11", "desc": "Zakaat Expense (11-12-26 Daily Slip)", "type": "in", "amount": 567, "tag": "Zakaat" }
       ]
     },
     {
@@ -2238,134 +1861,22 @@ const INITIAL_DATA = {
       "badge": "Recoverable",
       "note": "Auto-linked with Daily Closings (Matches 15-12-026 sheet: Rs. 6,971)",
       "txs": [
-        {
-          "id": "ch0",
-          "date": "2026-11-30",
-          "desc": "Opening Reconciled Balance (Pre-Dec-01)",
-          "type": "in",
-          "amount": 24183,
-          "tag": "Opening"
-        },
-        {
-          "id": "ch1",
-          "date": "2026-12-01",
-          "desc": "Daily Closing Chaman (01-12-26)",
-          "type": "in",
-          "amount": 1008,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch2",
-          "date": "2026-12-02",
-          "desc": "Daily Closing Chaman (02-12-26)",
-          "type": "in",
-          "amount": 270,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch3",
-          "date": "2026-12-03",
-          "desc": "Daily Closing Chaman (03-12-26)",
-          "type": "in",
-          "amount": 770,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch4",
-          "date": "2026-12-04",
-          "desc": "Daily Closing Chaman (04-12-26)",
-          "type": "in",
-          "amount": 29,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch5",
-          "date": "2026-12-05",
-          "desc": "Daily Closing Chaman (05-12-26)",
-          "type": "in",
-          "amount": 220,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch6",
-          "date": "2026-12-06",
-          "desc": "Daily Closing Chaman (06-12-26)",
-          "type": "in",
-          "amount": 1209,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch7",
-          "date": "2026-12-07",
-          "desc": "Daily Closing Chaman (07-12-26)",
-          "type": "in",
-          "amount": 659,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch8",
-          "date": "2026-12-07",
-          "desc": "Payment Settled by Chaman (Verified Net Rem: Rs. 2,088)",
-          "type": "out",
-          "amount": 26260,
-          "tag": "Settled"
-        },
-        {
-          "id": "ch9",
-          "date": "2026-12-08",
-          "desc": "Daily Closing Chaman (08-12-26 Slip)",
-          "type": "in",
-          "amount": 380,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch10",
-          "date": "2026-12-09",
-          "desc": "Daily Closing Chaman (09-12-26 Slip)",
-          "type": "in",
-          "amount": 588,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch11",
-          "date": "2026-12-10",
-          "desc": "Daily Closing Chaman (10-12-26 Slip)",
-          "type": "in",
-          "amount": 640,
-          "tag": "Closing"
-        },
-        {
-          "id": "ch12",
-          "date": "2026-12-11",
-          "desc": "Daily Closing Chaman (11-12-26 Slip)",
-          "type": "in",
-          "amount": 690,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_12dec_chaman",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing Chaman",
-          "type": "in",
-          "amount": 595,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_1797243652676_chaman",
-          "date": "2026-12-13",
-          "desc": "Slip Import Chaman (2026-12-13)",
-          "type": "in",
-          "amount": 1040,
-          "tag": "Slip Import"
-        },
-        {
-          "id": "tx_1797328974919_chaman",
-          "date": "2026-12-14",
-          "desc": "Slip Import Chaman (2026-12-14)",
-          "type": "in",
-          "amount": 950,
-          "tag": "Slip Import"
-        }
+        { "id": "ch0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 24183, "tag": "Opening" },
+        { "id": "ch1", "date": "2026-12-01", "desc": "Daily Closing Chaman (01-12-26)", "type": "in", "amount": 1008, "tag": "Closing" },
+        { "id": "ch2", "date": "2026-12-02", "desc": "Daily Closing Chaman (02-12-26)", "type": "in", "amount": 270, "tag": "Closing" },
+        { "id": "ch3", "date": "2026-12-03", "desc": "Daily Closing Chaman (03-12-26)", "type": "in", "amount": 770, "tag": "Closing" },
+        { "id": "ch4", "date": "2026-12-04", "desc": "Daily Closing Chaman (04-12-26)", "type": "in", "amount": 29, "tag": "Closing" },
+        { "id": "ch5", "date": "2026-12-05", "desc": "Daily Closing Chaman (05-12-26)", "type": "in", "amount": 220, "tag": "Closing" },
+        { "id": "ch6", "date": "2026-12-06", "desc": "Daily Closing Chaman (06-12-26)", "type": "in", "amount": 1209, "tag": "Closing" },
+        { "id": "ch7", "date": "2026-12-07", "desc": "Daily Closing Chaman (07-12-26)", "type": "in", "amount": 659, "tag": "Closing" },
+        { "id": "ch8", "date": "2026-12-07", "desc": "Payment Settled by Chaman (Verified Net Rem: Rs. 2,088)", "type": "out", "amount": 26260, "tag": "Settled" },
+        { "id": "ch9", "date": "2026-12-08", "desc": "Daily Closing Chaman (08-12-26 Slip)", "type": "in", "amount": 380, "tag": "Closing" },
+        { "id": "ch10", "date": "2026-12-09", "desc": "Daily Closing Chaman (09-12-26 Slip)", "type": "in", "amount": 588, "tag": "Closing" },
+        { "id": "ch11", "date": "2026-12-10", "desc": "Daily Closing Chaman (10-12-26 Slip)", "type": "in", "amount": 640, "tag": "Closing" },
+        { "id": "ch12", "date": "2026-12-11", "desc": "Daily Closing Chaman (11-12-26 Slip)", "type": "in", "amount": 690, "tag": "Closing" },
+        { "id": "tx_12dec_chaman", "date": "2026-12-12", "desc": "12-Dec Closing Chaman", "type": "in", "amount": 595, "tag": "Closing" },
+        { "id": "tx_1797243652676_chaman", "date": "2026-12-13", "desc": "Slip Import Chaman (2026-12-13)", "type": "in", "amount": 1040, "tag": "Slip Import" },
+        { "id": "tx_1797328974919_chaman", "date": "2026-12-14", "desc": "Slip Import Chaman (2026-12-14)", "type": "in", "amount": 950, "tag": "Slip Import" }
       ]
     },
     {
@@ -2374,72 +1885,16 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 02, 03, 04, 07, 08, 09 & 11-Dec daily slips (Rs. 20,944)",
+      "note": "Itemized across 02, 03, 04, 07, 08, 09, 11 & 12-Dec daily slips (Rs. 21,034)",
       "txs": [
-        {
-          "id": "az1",
-          "date": "2026-12-02",
-          "desc": "Daily Slip Advance (02-12-26)",
-          "type": "in",
-          "amount": 1774,
-          "tag": "Advance"
-        },
-        {
-          "id": "az2",
-          "date": "2026-12-03",
-          "desc": "Daily Slip Advance (03-12-26)",
-          "type": "in",
-          "amount": 930,
-          "tag": "Advance"
-        },
-        {
-          "id": "az3",
-          "date": "2026-12-04",
-          "desc": "Daily Slip Advance (04-12-26)",
-          "type": "in",
-          "amount": 2500,
-          "tag": "Advance"
-        },
-        {
-          "id": "az4",
-          "date": "2026-12-07",
-          "desc": "Daily Slip Advance (07-12-26)",
-          "type": "in",
-          "amount": 1350,
-          "tag": "Advance"
-        },
-        {
-          "id": "az5",
-          "date": "2026-12-08",
-          "desc": "Daily Slip Advance (08-12-26)",
-          "type": "in",
-          "amount": 2400,
-          "tag": "Advance"
-        },
-        {
-          "id": "az6",
-          "date": "2026-12-09",
-          "desc": "Daily Slip Advance (09-12-26)",
-          "type": "in",
-          "amount": 6250,
-          "tag": "Advance"
-        },
-        {
-          "id": "az7",
-          "date": "2026-12-11",
-          "desc": "Daily Slip Advance (11-12-26)",
-          "type": "in",
-          "amount": 5740,
-          "tag": "Advance"
-        },
-        {
-          "id": "tx_12dec_azhar",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing Slip Advance",
-          "type": "in",
-          "amount": 90,
-          "tag": "Closing"
-        }
+        { "id": "az1", "date": "2026-12-02", "desc": "Daily Slip Advance (02-12-26)", "type": "in", "amount": 1774, "tag": "Advance" },
+        { "id": "az2", "date": "2026-12-03", "desc": "Daily Slip Advance (03-12-26)", "type": "in", "amount": 930, "tag": "Advance" },
+        { "id": "az3", "date": "2026-12-04", "desc": "Daily Slip Advance (04-12-26)", "type": "in", "amount": 2500, "tag": "Advance" },
+        { "id": "az4", "date": "2026-12-07", "desc": "Daily Slip Advance (07-12-26)", "type": "in", "amount": 1350, "tag": "Advance" },
+        { "id": "az5", "date": "2026-12-08", "desc": "Daily Slip Advance (08-12-26)", "type": "in", "amount": 2400, "tag": "Advance" },
+        { "id": "az6", "date": "2026-12-09", "desc": "Daily Slip Advance (09-12-26)", "type": "in", "amount": 6250, "tag": "Advance" },
+        { "id": "az7", "date": "2026-12-11", "desc": "Daily Slip Advance (11-12-26)", "type": "in", "amount": 5740, "tag": "Advance" },
+        { "id": "tx_12dec_azhar", "date": "2026-12-12", "desc": "12-Dec Closing Slip Advance", "type": "in", "amount": 90, "tag": "Closing" }
       ]
     },
     {
@@ -2450,14 +1905,7 @@ const INITIAL_DATA = {
       "badge": "Staff",
       "note": "07-Dec daily slip advance",
       "txs": [
-        {
-          "id": "zn1",
-          "date": "2026-12-07",
-          "desc": "Daily Slip Advance (07-12-26)",
-          "type": "in",
-          "amount": 3000,
-          "tag": "Advance"
-        }
+        { "id": "zn1", "date": "2026-12-07", "desc": "Daily Slip Advance (07-12-26)", "type": "in", "amount": 3000, "tag": "Advance" }
       ]
     },
     {
@@ -2466,64 +1914,15 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 02, 04, 06, 07, 09 & 10-Dec daily slips (Rs. 3,367)",
+      "note": "Itemized across 02, 04, 06, 07, 09, 10 & 12-Dec daily slips (Rs. 3,825)",
       "txs": [
-        {
-          "id": "ab1",
-          "date": "2026-12-02",
-          "desc": "Daily Slip Advance (02-12-26)",
-          "type": "in",
-          "amount": 220,
-          "tag": "Advance"
-        },
-        {
-          "id": "ab2",
-          "date": "2026-12-04",
-          "desc": "Daily Slip Advance (04-12-26)",
-          "type": "in",
-          "amount": 2000,
-          "tag": "Advance"
-        },
-        {
-          "id": "ab3",
-          "date": "2026-12-06",
-          "desc": "Daily Slip Advance (06-12-26)",
-          "type": "in",
-          "amount": 390,
-          "tag": "Advance"
-        },
-        {
-          "id": "ab4",
-          "date": "2026-12-07",
-          "desc": "Daily Slip Advance (07-12-26)",
-          "type": "in",
-          "amount": 100,
-          "tag": "Advance"
-        },
-        {
-          "id": "ab5",
-          "date": "2026-12-09",
-          "desc": "Daily Slip Advance (09-12-26)",
-          "type": "in",
-          "amount": 157,
-          "tag": "Advance"
-        },
-        {
-          "id": "ab6",
-          "date": "2026-12-10",
-          "desc": "Daily Slip Advance (10-12-26)",
-          "type": "in",
-          "amount": 500,
-          "tag": "Advance"
-        },
-        {
-          "id": "tx_12dec_abr",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing Slip Advance",
-          "type": "in",
-          "amount": 458,
-          "tag": "Closing"
-        }
+        { "id": "ab1", "date": "2026-12-02", "desc": "Daily Slip Advance (02-12-26)", "type": "in", "amount": 220, "tag": "Advance" },
+        { "id": "ab2", "date": "2026-12-04", "desc": "Daily Slip Advance (04-12-26)", "type": "in", "amount": 2000, "tag": "Advance" },
+        { "id": "ab3", "date": "2026-12-06", "desc": "Daily Slip Advance (06-12-26)", "type": "in", "amount": 390, "tag": "Advance" },
+        { "id": "ab4", "date": "2026-12-07", "desc": "Daily Slip Advance (07-12-26)", "type": "in", "amount": 100, "tag": "Advance" },
+        { "id": "ab5", "date": "2026-12-09", "desc": "Daily Slip Advance (09-12-26)", "type": "in", "amount": 157, "tag": "Advance" },
+        { "id": "ab6", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 500, "tag": "Advance" },
+        { "id": "tx_12dec_abr", "date": "2026-12-12", "desc": "12-Dec Closing Slip Advance", "type": "in", "amount": 458, "tag": "Closing" }
       ]
     },
     {
@@ -2534,22 +1933,8 @@ const INITIAL_DATA = {
       "badge": "Staff",
       "note": "Itemized across 08-Dec & 10-Dec daily slips (Rs. 1,050)",
       "txs": [
-        {
-          "id": "hs1",
-          "date": "2026-12-08",
-          "desc": "Daily Slip Advance (08-12-26)",
-          "type": "in",
-          "amount": 620,
-          "tag": "Advance"
-        },
-        {
-          "id": "hs2",
-          "date": "2026-12-10",
-          "desc": "Daily Slip Advance (10-12-26)",
-          "type": "in",
-          "amount": 430,
-          "tag": "Advance"
-        }
+        { "id": "hs1", "date": "2026-12-08", "desc": "Daily Slip Advance (08-12-26)", "type": "in", "amount": 620, "tag": "Advance" },
+        { "id": "hs2", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 430, "tag": "Advance" }
       ]
     },
     {
@@ -2558,24 +1943,10 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "05-Dec daily slip advance",
+      "note": "05-Dec (490) + 13-Dec (233) advances (Rs. 723)",
       "txs": [
-        {
-          "id": "sl1",
-          "date": "2026-12-05",
-          "desc": "Daily Slip Advance (05-12-26)",
-          "type": "in",
-          "amount": 490,
-          "tag": "Advance"
-        },
-        {
-          "id": "tx_1797243864529",
-          "date": "2026-12-13",
-          "desc": "Addition (2026-12-13)",
-          "type": "in",
-          "amount": 233,
-          "tag": "Addition"
-        }
+        { "id": "sl1", "date": "2026-12-05", "desc": "Daily Slip Advance (05-12-26)", "type": "in", "amount": 490, "tag": "Advance" },
+        { "id": "tx_1797243864529", "date": "2026-12-13", "desc": "Addition (2026-12-13)", "type": "in", "amount": 233, "tag": "Addition" }
       ]
     },
     {
@@ -2586,46 +1957,11 @@ const INITIAL_DATA = {
       "badge": "Staff",
       "note": "Itemized across 06, 08, 11, 12 & 14-Dec daily slips (Rs. 3,040)",
       "txs": [
-        {
-          "id": "bl1",
-          "date": "2026-12-06",
-          "desc": "Daily Slip Advance (06-12-26)",
-          "type": "in",
-          "amount": 190,
-          "tag": "Advance"
-        },
-        {
-          "id": "bl2",
-          "date": "2026-12-08",
-          "desc": "Daily Slip Advance (08-12-26)",
-          "type": "in",
-          "amount": 130,
-          "tag": "Advance"
-        },
-        {
-          "id": "bl3",
-          "date": "2026-12-11",
-          "desc": "Daily Slip Advance (11-12-26)",
-          "type": "in",
-          "amount": 1290,
-          "tag": "Advance"
-        },
-        {
-          "id": "tx_12dec_bilal",
-          "date": "2026-12-12",
-          "desc": "12-Dec Closing Slip Advance",
-          "type": "in",
-          "amount": 1000,
-          "tag": "Closing"
-        },
-        {
-          "id": "tx_14dec_bilal",
-          "date": "2026-12-14",
-          "desc": "14-Dec Closing Slip Advance",
-          "type": "in",
-          "amount": 430,
-          "tag": "Closing"
-        }
+        { "id": "bl1", "date": "2026-12-06", "desc": "Daily Slip Advance (06-12-26)", "type": "in", "amount": 190, "tag": "Advance" },
+        { "id": "bl2", "date": "2026-12-08", "desc": "Daily Slip Advance (08-12-26)", "type": "in", "amount": 130, "tag": "Advance" },
+        { "id": "bl3", "date": "2026-12-11", "desc": "Daily Slip Advance (11-12-26)", "type": "in", "amount": 1290, "tag": "Advance" },
+        { "id": "tx_12dec_bilal", "date": "2026-12-12", "desc": "12-Dec Closing Slip Advance", "type": "in", "amount": 1000, "tag": "Closing" },
+        { "id": "tx_14dec_bilal", "date": "2026-12-14", "desc": "14-Dec Closing Slip Advance", "type": "in", "amount": 430, "tag": "Closing" }
       ]
     },
     {
@@ -2636,14 +1972,7 @@ const INITIAL_DATA = {
       "badge": "Staff",
       "note": "10-Dec daily slip shop till advance (Rs. 660)",
       "txs": [
-        {
-          "id": "hbt1",
-          "date": "2026-12-10",
-          "desc": "Daily Slip Advance (10-12-26)",
-          "type": "in",
-          "amount": 660,
-          "tag": "Advance"
-        }
+        { "id": "hbt1", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 660, "tag": "Advance" }
       ]
     },
     {
@@ -2654,22 +1983,8 @@ const INITIAL_DATA = {
       "badge": "Staff",
       "note": "11-Dec (280) + 14-Dec (1,250) daily slip advances (13-Dec 1,060 logged under memo)",
       "txs": [
-        {
-          "id": "hsb1",
-          "date": "2026-12-11",
-          "desc": "Daily Slip Advance (11-12-26)",
-          "type": "in",
-          "amount": 280,
-          "tag": "Advance"
-        },
-        {
-          "id": "tx_14dec_hasib",
-          "date": "2026-12-14",
-          "desc": "14-Dec Closing Slip Advance",
-          "type": "in",
-          "amount": 1250,
-          "tag": "Closing"
-        }
+        { "id": "hsb1", "date": "2026-12-11", "desc": "Daily Slip Advance (11-12-26)", "type": "in", "amount": 280, "tag": "Advance" },
+        { "id": "tx_14dec_hasib", "date": "2026-12-14", "desc": "14-Dec Closing Slip Advance", "type": "in", "amount": 1250, "tag": "Closing" }
       ]
     },
     {
@@ -2680,22 +1995,8 @@ const INITIAL_DATA = {
       "badge": "Owner Memo",
       "note": "Rs. 20,000 paid directly by Haji Sahab (excluded from shop cash till)",
       "txs": [
-        {
-          "id": "hb1",
-          "date": "2026-12-07",
-          "desc": "Memo: Rs. 20,000 paid directly by Haji Sahab (excluded from shop till)",
-          "type": "in",
-          "amount": 0,
-          "tag": "Memo"
-        },
-        {
-          "id": "tx_1797243834713",
-          "date": "2026-12-13",
-          "desc": "Addition (2026-12-13)",
-          "type": "in",
-          "amount": 1060,
-          "tag": "Addition"
-        }
+        { "id": "hb1", "date": "2026-12-07", "desc": "Memo: Rs. 20,000 paid directly by Haji Sahab (excluded from shop till)", "type": "in", "amount": 0, "tag": "Memo" },
+        { "id": "tx_1797243834713", "date": "2026-12-13", "desc": "Addition (2026-12-13)", "type": "in", "amount": 1060, "tag": "Addition" }
       ]
     },
     {
@@ -2706,54 +2007,12 @@ const INITIAL_DATA = {
       "badge": "Owner",
       "note": "Reconciled through 14-Dec (Matches 15-12-026 sheet: Rs. 4,181,512)",
       "txs": [
-        {
-          "id": "ow1",
-          "date": "2026-11-29",
-          "desc": "Verified Owner Total (29-Nov-2026)",
-          "type": "in",
-          "amount": 3659981,
-          "tag": "Verified"
-        },
-        {
-          "id": "ow2",
-          "date": "2026-12-03",
-          "desc": "Cash Injected on 03/12/26 Purchase Slip",
-          "type": "in",
-          "amount": 162107,
-          "tag": "Addition"
-        },
-        {
-          "id": "ow3",
-          "date": "2026-12-05",
-          "desc": "Cash Injected on 05/12/26 Purchase Slip (Subtotal: 4,001,514)",
-          "type": "in",
-          "amount": 179426,
-          "tag": "Addition"
-        },
-        {
-          "id": "ow4",
-          "date": "2026-12-07",
-          "desc": "Settled Expenses Deduction (07-Dec-2026)",
-          "type": "out",
-          "amount": 105720,
-          "tag": "Expense Adj."
-        },
-        {
-          "id": "ow5",
-          "date": "2026-12-10",
-          "desc": "Cash Injected on 10/12/26 Purchase Slip",
-          "type": "in",
-          "amount": 151987,
-          "tag": "Addition"
-        },
-        {
-          "id": "tx_12dec_haji",
-          "date": "2026-12-12",
-          "desc": "12-Dec Cash Received from Haji Sahab (Purchase Pool Support)",
-          "type": "in",
-          "amount": 133731,
-          "tag": "Cash Injection"
-        }
+        { "id": "ow1", "date": "2026-11-29", "desc": "Verified Owner Total (29-Nov-2026)", "type": "in", "amount": 3659981, "tag": "Verified" },
+        { "id": "ow2", "date": "2026-12-03", "desc": "Cash Injected on 03/12/26 Purchase Slip", "type": "in", "amount": 162107, "tag": "Addition" },
+        { "id": "ow3", "date": "2026-12-05", "desc": "Cash Injected on 05/12/26 Purchase Slip (Subtotal: 4,001,514)", "type": "in", "amount": 179426, "tag": "Addition" },
+        { "id": "ow4", "date": "2026-12-07", "desc": "Settled Expenses Deduction (07-Dec-2026)", "type": "out", "amount": 105720, "tag": "Expense Adj." },
+        { "id": "ow5", "date": "2026-12-10", "desc": "Cash Injected on 10/12/26 Purchase Slip", "type": "in", "amount": 151987, "tag": "Addition" },
+        { "id": "tx_12dec_haji", "date": "2026-12-12", "desc": "12-Dec Cash Received from Haji Sahab (Purchase Pool Support)", "type": "in", "amount": 133731, "tag": "Cash Injection" }
       ]
     },
     {
@@ -2764,134 +2023,22 @@ const INITIAL_DATA = {
       "badge": "Credit Payable",
       "note": "Reconciled through 14-Dec incl. #10769 / #1180440 (+35,791) = Rs. 714,926",
       "txs": [
-        {
-          "id": "rs0",
-          "date": "2026-11-15",
-          "desc": "Previous Balance Settled (Rs. 690,986 closed on 15-Nov-2026)",
-          "type": "in",
-          "amount": 0,
-          "tag": "Settled"
-        },
-        {
-          "id": "rs1",
-          "date": "2026-11-17",
-          "desc": "Milk Credit Invoice (17-11-2026)",
-          "type": "in",
-          "amount": 82839,
-          "tag": "Nov Credit"
-        },
-        {
-          "id": "rs2",
-          "date": "2026-11-20",
-          "desc": "Milk Credit Invoices (20-11-2026: 45,091 + 16,525)",
-          "type": "in",
-          "amount": 61616,
-          "tag": "Nov Credit"
-        },
-        {
-          "id": "rs3",
-          "date": "2026-11-25",
-          "desc": "Milk Credit Invoice (25-11-2026)",
-          "type": "in",
-          "amount": 83668,
-          "tag": "Nov Credit"
-        },
-        {
-          "id": "rs4",
-          "date": "2026-11-27",
-          "desc": "Milk Credit Invoice (27-11-2026)",
-          "type": "in",
-          "amount": 14491,
-          "tag": "Nov Credit"
-        },
-        {
-          "id": "rs5",
-          "date": "2026-11-30",
-          "desc": "Milk Credit Invoice (30-11-2026 | Nov Subtotal: 296,700)",
-          "type": "in",
-          "amount": 54086,
-          "tag": "Nov Credit"
-        },
-        {
-          "id": "rs6",
-          "date": "2026-12-01",
-          "desc": "Milk Credit Invoice (01-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 28256,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "rs7",
-          "date": "2026-12-02",
-          "desc": "Milk Credit Invoice #1616708 (02-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 16237,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "rs8",
-          "date": "2026-12-04",
-          "desc": "Milk Credit Invoice #1165565 (04-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 42736,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "rs9",
-          "date": "2026-12-07",
-          "desc": "Milk Credit Invoice #1170279 (07-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 88562,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "rs10",
-          "date": "2026-12-08",
-          "desc": "Valuation Sheet Rounding Reconciliation (+Rs. 3)",
-          "type": "in",
-          "amount": 3,
-          "tag": "Reconciled"
-        },
-        {
-          "id": "rs11",
-          "date": "2026-12-09",
-          "desc": "Milk Credit Invoice #1172957 (09/12/26 Purchase Slip #10692)",
-          "type": "in",
-          "amount": 51946,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "rs12",
-          "date": "2026-12-10",
-          "desc": "Milk Credit Invoice #1171219 (10/12/26 Purchase Slip #10718)",
-          "type": "in",
-          "amount": 50193,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "tx_12dec_risen",
-          "date": "2026-12-12",
-          "desc": "12-Dec Credit Purchase Invoice #10740 (Shehr Risen Milk)",
-          "type": "in",
-          "amount": 14681,
-          "tag": "Invoice #10740"
-        },
-        {
-          "id": "tx_1797243652676_cred_risen",
-          "date": "2026-12-13",
-          "desc": "Slip Import Credit Purchase (2026-12-13)",
-          "type": "in",
-          "amount": 89821,
-          "tag": "Slip Import"
-        },
-        {
-          "id": "tx_1797328974919_cred_risen",
-          "date": "2026-12-14",
-          "desc": "Slip Import Credit Purchase (2026-12-14)",
-          "type": "in",
-          "amount": 35791,
-          "tag": "Slip Import"
-        }
+        { "id": "rs0", "date": "2026-11-15", "desc": "Previous Balance Settled (Rs. 690,986 closed on 15-Nov-2026)", "type": "in", "amount": 0, "tag": "Settled" },
+        { "id": "rs1", "date": "2026-11-17", "desc": "Milk Credit Invoice (17-11-2026)", "type": "in", "amount": 82839, "tag": "Nov Credit" },
+        { "id": "rs2", "date": "2026-11-20", "desc": "Milk Credit Invoices (20-11-2026: 45,091 + 16,525)", "type": "in", "amount": 61616, "tag": "Nov Credit" },
+        { "id": "rs3", "date": "2026-11-25", "desc": "Milk Credit Invoice (25-11-2026)", "type": "in", "amount": 83668, "tag": "Nov Credit" },
+        { "id": "rs4", "date": "2026-11-27", "desc": "Milk Credit Invoice (27-11-2026)", "type": "in", "amount": 14491, "tag": "Nov Credit" },
+        { "id": "rs5", "date": "2026-11-30", "desc": "Milk Credit Invoice (30-11-2026 | Nov Subtotal: 296,700)", "type": "in", "amount": 54086, "tag": "Nov Credit" },
+        { "id": "rs6", "date": "2026-12-01", "desc": "Milk Credit Invoice (01-12-2026 Purchase Slip)", "type": "in", "amount": 28256, "tag": "Dec Credit" },
+        { "id": "rs7", "date": "2026-12-02", "desc": "Milk Credit Invoice #1616708 (02-12-2026 Purchase Slip)", "type": "in", "amount": 16237, "tag": "Dec Credit" },
+        { "id": "rs8", "date": "2026-12-04", "desc": "Milk Credit Invoice #1165565 (04-12-2026 Purchase Slip)", "type": "in", "amount": 42736, "tag": "Dec Credit" },
+        { "id": "rs9", "date": "2026-12-07", "desc": "Milk Credit Invoice #1170279 (07-12-2026 Purchase Slip)", "type": "in", "amount": 88562, "tag": "Dec Credit" },
+        { "id": "rs10", "date": "2026-12-08", "desc": "Valuation Sheet Rounding Reconciliation (+Rs. 3)", "type": "in", "amount": 3, "tag": "Reconciled" },
+        { "id": "rs11", "date": "2026-12-09", "desc": "Milk Credit Invoice #1172957 (09/12/26 Purchase Slip #10692)", "type": "in", "amount": 51946, "tag": "Dec Credit" },
+        { "id": "rs12", "date": "2026-12-10", "desc": "Milk Credit Invoice #1171219 (10/12/26 Purchase Slip #10718)", "type": "in", "amount": 50193, "tag": "Dec Credit" },
+        { "id": "tx_12dec_risen", "date": "2026-12-12", "desc": "12-Dec Credit Purchase Invoice #10740 (Shehr Risen Milk)", "type": "in", "amount": 14681, "tag": "Invoice #10740" },
+        { "id": "tx_1797243652676_cred_risen", "date": "2026-12-13", "desc": "Slip Import Credit Purchase (2026-12-13)", "type": "in", "amount": 89821, "tag": "Slip Import" },
+        { "id": "tx_1797328974919_cred_risen", "date": "2026-12-14", "desc": "Slip Import Credit Purchase (2026-12-14)", "type": "in", "amount": 35791, "tag": "Slip Import" }
       ]
     },
     {
@@ -2902,46 +2049,11 @@ const INITIAL_DATA = {
       "badge": "Credit Payable",
       "note": "125,864 − 30,000 cleared (14-Dec Purchase Summary) = Rs. 95,864",
       "txs": [
-        {
-          "id": "sd1",
-          "date": "2026-11-30",
-          "desc": "Previous Credit Balance Payable",
-          "type": "in",
-          "amount": 119182,
-          "tag": "Opening"
-        },
-        {
-          "id": "sd2",
-          "date": "2026-12-01",
-          "desc": "Credit Invoice Added (01-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 22676,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "sd3",
-          "date": "2026-12-01",
-          "desc": "Cash Payment Cleared (01-12-2026 Purchase Slip)",
-          "type": "out",
-          "amount": 50000,
-          "tag": "Payment"
-        },
-        {
-          "id": "sd4",
-          "date": "2026-12-06",
-          "desc": "Credit Invoice #361226 Added (06-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 34006,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "tx_14dec_sadaan_pay",
-          "date": "2026-12-14",
-          "desc": "14-Dec Credit Payment Cleared (Purchase Summary)",
-          "type": "out",
-          "amount": 30000,
-          "tag": "Payment"
-        }
+        { "id": "sd1", "date": "2026-11-30", "desc": "Previous Credit Balance Payable", "type": "in", "amount": 119182, "tag": "Opening" },
+        { "id": "sd2", "date": "2026-12-01", "desc": "Credit Invoice Added (01-12-2026 Purchase Slip)", "type": "in", "amount": 22676, "tag": "Dec Credit" },
+        { "id": "sd3", "date": "2026-12-01", "desc": "Cash Payment Cleared (01-12-2026 Purchase Slip)", "type": "out", "amount": 50000, "tag": "Payment" },
+        { "id": "sd4", "date": "2026-12-06", "desc": "Credit Invoice #361226 Added (06-12-2026 Purchase Slip)", "type": "in", "amount": 34006, "tag": "Dec Credit" },
+        { "id": "tx_14dec_sadaan_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared (Purchase Summary)", "type": "out", "amount": 30000, "tag": "Payment" }
       ]
     },
     {
@@ -2952,62 +2064,13 @@ const INITIAL_DATA = {
       "badge": "Credit Payable",
       "note": "67,770 + 40,493 (13-Dec) − 67,770 cleared (14-Dec) = Rs. 40,493",
       "txs": [
-        {
-          "id": "ws1",
-          "date": "2026-12-03",
-          "desc": "Local Purchase Credit #2122026 (03-12-2026 Slip)",
-          "type": "in",
-          "amount": 30411,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "ws2",
-          "date": "2026-12-06",
-          "desc": "Local Purchase Credit #61226 (06-12-2026 Slip)",
-          "type": "in",
-          "amount": 35378,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "ws3",
-          "date": "2026-12-07",
-          "desc": "Credit Payment Cleared to Wasi Bhai (07-12-2026 Slip)",
-          "type": "out",
-          "amount": 65789,
-          "tag": "Payment"
-        },
-        {
-          "id": "ws4",
-          "date": "2026-12-07",
-          "desc": "Local Purchase Credit #7122026 (07-12-2026 Slip)",
-          "type": "in",
-          "amount": 1000,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "ws5",
-          "date": "2026-12-09",
-          "desc": "Local Purchase Credit #9122026 — LP Wan Bhai (09/12/26 Slip #10691)",
-          "type": "in",
-          "amount": 66770,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "tx_13dec_wasi_cred",
-          "date": "2026-12-13",
-          "desc": "13-Dec Local Purchase Credit Added",
-          "type": "in",
-          "amount": 40493,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "tx_14dec_wasi_pay",
-          "date": "2026-12-14",
-          "desc": "14-Dec Credit Payment Cleared (Purchase Summary)",
-          "type": "out",
-          "amount": 67770,
-          "tag": "Payment"
-        }
+        { "id": "ws1", "date": "2026-12-03", "desc": "Local Purchase Credit #2122026 (03-12-2026 Slip)", "type": "in", "amount": 30411, "tag": "Dec Credit" },
+        { "id": "ws2", "date": "2026-12-06", "desc": "Local Purchase Credit #61226 (06-12-2026 Slip)", "type": "in", "amount": 35378, "tag": "Dec Credit" },
+        { "id": "ws3", "date": "2026-12-07", "desc": "Credit Payment Cleared to Wasi Bhai (07-12-2026 Slip)", "type": "out", "amount": 65789, "tag": "Payment" },
+        { "id": "ws4", "date": "2026-12-07", "desc": "Local Purchase Credit #7122026 (07-12-2026 Slip)", "type": "in", "amount": 1000, "tag": "Dec Credit" },
+        { "id": "ws5", "date": "2026-12-09", "desc": "Local Purchase Credit #9122026 — LP Wan Bhai (09/12/26 Slip #10691)", "type": "in", "amount": 66770, "tag": "Dec Credit" },
+        { "id": "tx_13dec_wasi_cred", "date": "2026-12-13", "desc": "13-Dec Local Purchase Credit Added", "type": "in", "amount": 40493, "tag": "Dec Credit" },
+        { "id": "tx_14dec_wasi_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared (Purchase Summary)", "type": "out", "amount": 67770, "tag": "Payment" }
       ]
     },
     {
@@ -3018,38 +2081,10 @@ const INITIAL_DATA = {
       "badge": "Credit Payable",
       "note": "46,572 cleared in full on 14-Dec Purchase Summary = Rs. 0",
       "txs": [
-        {
-          "id": "ssg1",
-          "date": "2026-12-04",
-          "desc": "Credit Invoice #03122026 (04-12-2026 Purchase Slip)",
-          "type": "in",
-          "amount": 34337,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "ssg2",
-          "date": "2026-12-06",
-          "desc": "Credit Payment Cleared (06-12-2026 Purchase Slip)",
-          "type": "out",
-          "amount": 34337,
-          "tag": "Payment"
-        },
-        {
-          "id": "ssg3",
-          "date": "2026-12-10",
-          "desc": "Credit Invoice #10122026 (10/12/26 Purchase Slip #10714)",
-          "type": "in",
-          "amount": 46572,
-          "tag": "Dec Credit"
-        },
-        {
-          "id": "tx_14dec_syed_surg_pay",
-          "date": "2026-12-14",
-          "desc": "14-Dec Credit Payment Cleared in Full (Purchase Summary)",
-          "type": "out",
-          "amount": 46572,
-          "tag": "Payment"
-        }
+        { "id": "ssg1", "date": "2026-12-04", "desc": "Credit Invoice #03122026 (04-12-2026 Purchase Slip)", "type": "in", "amount": 34337, "tag": "Dec Credit" },
+        { "id": "ssg2", "date": "2026-12-06", "desc": "Credit Payment Cleared (06-12-2026 Purchase Slip)", "type": "out", "amount": 34337, "tag": "Payment" },
+        { "id": "ssg3", "date": "2026-12-10", "desc": "Credit Invoice #10122026 (10/12/26 Purchase Slip #10714)", "type": "in", "amount": 46572, "tag": "Dec Credit" },
+        { "id": "tx_14dec_syed_surg_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared in Full (Purchase Summary)", "type": "out", "amount": 46572, "tag": "Payment" }
       ]
     },
     {
@@ -3060,14 +2095,7 @@ const INITIAL_DATA = {
       "badge": "Sale-Base",
       "note": "24-Nov entry (46,730) — erroneous 27-Nov 34,461 erased; exact match to 09-12-026 sheet",
       "txs": [
-        {
-          "id": "sbs1",
-          "date": "2026-11-24",
-          "desc": "Sale-Base Stock Received (24-11-2026)",
-          "type": "in",
-          "amount": 46730,
-          "tag": "Sale-Base"
-        }
+        { "id": "sbs1", "date": "2026-11-24", "desc": "Sale-Base Stock Received (24-11-2026)", "type": "in", "amount": 46730, "tag": "Sale-Base" }
       ]
     },
     {
@@ -3078,94 +2106,17 @@ const INITIAL_DATA = {
       "badge": "On Hold (Sort Tomorrow)",
       "note": "Running pool (47,564 − 1,298 Sale-Base clear on 14-Dec = Rs. 46,266)",
       "txs": [
-        {
-          "id": "sbp1",
-          "date": "2026-08-25",
-          "desc": "Brought Forward Running Pool (Mar–Aug 2026)",
-          "type": "in",
-          "amount": 125068,
-          "tag": "Day Book"
-        },
-        {
-          "id": "sbp2",
-          "date": "2026-09-09",
-          "desc": "Paid Invoice (09-09-2026)",
-          "type": "out",
-          "amount": 5130,
-          "tag": "Paid"
-        },
-        {
-          "id": "sbp3",
-          "date": "2026-09-21",
-          "desc": "Farhat Ali / Sami (863 + 222)",
-          "type": "in",
-          "amount": 1085,
-          "tag": "Receipt"
-        },
-        {
-          "id": "sbp4",
-          "date": "2026-09-24",
-          "desc": "Sirona Health",
-          "type": "in",
-          "amount": 1236,
-          "tag": "Receipt"
-        },
-        {
-          "id": "sbp5",
-          "date": "2026-09-28",
-          "desc": "M&P Payment / Deduction (Running M&P note: 91,934)",
-          "type": "out",
-          "amount": 30325,
-          "tag": "Paid"
-        },
-        {
-          "id": "sbp6",
-          "date": "2026-09-30",
-          "desc": "M&P (+261) & AB (+9,089)",
-          "type": "in",
-          "amount": 9350,
-          "tag": "Receipt"
-        },
-        {
-          "id": "sbp7",
-          "date": "2026-10-07",
-          "desc": "Ilm Din (07-10-2026)",
-          "type": "in",
-          "amount": 3000,
-          "tag": "Receipt"
-        },
-        {
-          "id": "sbp8",
-          "date": "2026-10-13",
-          "desc": "Paid (13-10-2026)",
-          "type": "out",
-          "amount": 2586,
-          "tag": "Paid"
-        },
-        {
-          "id": "sbp9",
-          "date": "2026-10-15",
-          "desc": "Day Book Deduction (-16,954)",
-          "type": "out",
-          "amount": 16954,
-          "tag": "Paid"
-        },
-        {
-          "id": "sbp10",
-          "date": "2026-10-16",
-          "desc": "Syed & Sons Settlement (-37,180 -> Pool Bal: 47,564)",
-          "type": "out",
-          "amount": 37180,
-          "tag": "Paid"
-        },
-        {
-          "id": "tx_14dec_sb_clear",
-          "date": "2026-12-14",
-          "desc": "14-Dec Sale-Base Clear (Purchase Summary)",
-          "type": "out",
-          "amount": 1298,
-          "tag": "Paid"
-        }
+        { "id": "sbp1", "date": "2026-08-25", "desc": "Brought Forward Running Pool (Mar–Aug 2026)", "type": "in", "amount": 125068, "tag": "Day Book" },
+        { "id": "sbp2", "date": "2026-09-09", "desc": "Paid Invoice (09-09-2026)", "type": "out", "amount": 5130, "tag": "Paid" },
+        { "id": "sbp3", "date": "2026-09-21", "desc": "Farhat Ali / Sami (863 + 222)", "type": "in", "amount": 1085, "tag": "Receipt" },
+        { "id": "sbp4", "date": "2026-09-24", "desc": "Sirona Health", "type": "in", "amount": 1236, "tag": "Receipt" },
+        { "id": "sbp5", "date": "2026-09-28", "desc": "M&P Payment / Deduction (Running M&P note: 91,934)", "type": "out", "amount": 30325, "tag": "Paid" },
+        { "id": "sbp6", "date": "2026-09-30", "desc": "M&P (+261) & AB (+9,089)", "type": "in", "amount": 9350, "tag": "Receipt" },
+        { "id": "sbp7", "date": "2026-10-07", "desc": "Ilm Din (07-10-2026)", "type": "in", "amount": 3000, "tag": "Receipt" },
+        { "id": "sbp8", "date": "2026-10-13", "desc": "Paid (13-10-2026)", "type": "out", "amount": 2586, "tag": "Paid" },
+        { "id": "sbp9", "date": "2026-10-15", "desc": "Day Book Deduction (-16,954)", "type": "out", "amount": 16954, "tag": "Paid" },
+        { "id": "sbp10", "date": "2026-10-16", "desc": "Syed & Sons Settlement (-37,180 -> Pool Bal: 47,564)", "type": "out", "amount": 37180, "tag": "Paid" },
+        { "id": "tx_14dec_sb_clear", "date": "2026-12-14", "desc": "14-Dec Sale-Base Clear (Purchase Summary)", "type": "out", "amount": 1298, "tag": "Paid" }
       ]
     },
     {
@@ -3176,14 +2127,7 @@ const INITIAL_DATA = {
       "badge": "Sale-Base",
       "note": "19-Nov-2026 entry (9,226)",
       "txs": [
-        {
-          "id": "sbmp1",
-          "date": "2026-11-19",
-          "desc": "Sale-Base Stock Received (19-11-2026)",
-          "type": "in",
-          "amount": 9226,
-          "tag": "Sale-Base"
-        }
+        { "id": "sbmp1", "date": "2026-11-19", "desc": "Sale-Base Stock Received (19-11-2026)", "type": "in", "amount": 9226, "tag": "Sale-Base" }
       ]
     },
     {
@@ -3194,14 +2138,7 @@ const INITIAL_DATA = {
       "badge": "Sale-Base",
       "note": "24-Oct-2026 entry (3,600)",
       "txs": [
-        {
-          "id": "sbsp1",
-          "date": "2026-10-24",
-          "desc": "Sale-Base Stock Received (24-10-2026)",
-          "type": "in",
-          "amount": 3600,
-          "tag": "Sale-Base"
-        }
+        { "id": "sbsp1", "date": "2026-10-24", "desc": "Sale-Base Stock Received (24-10-2026)", "type": "in", "amount": 3600, "tag": "Sale-Base" }
       ]
     },
     {
@@ -3212,14 +2149,7 @@ const INITIAL_DATA = {
       "badge": "Sale-Base",
       "note": "18-Nov-2026 entry (3,000)",
       "txs": [
-        {
-          "id": "sbid1",
-          "date": "2026-11-18",
-          "desc": "Sale-Base Stock Received (18-11-2026)",
-          "type": "in",
-          "amount": 3000,
-          "tag": "Sale-Base"
-        }
+        { "id": "sbid1", "date": "2026-11-18", "desc": "Sale-Base Stock Received (18-11-2026)", "type": "in", "amount": 3000, "tag": "Sale-Base" }
       ]
     },
     {
@@ -3230,220 +2160,25 @@ const INITIAL_DATA = {
       "badge": "Sale-Base",
       "note": "19-Oct-2026 entry (1,751)",
       "txs": [
-        {
-          "id": "sbbp1",
-          "date": "2026-10-19",
-          "desc": "Sale-Base Stock Received (19-10-2026)",
-          "type": "in",
-          "amount": 1751,
-          "tag": "Sale-Base"
-        }
+        { "id": "sbbp1", "date": "2026-10-19", "desc": "Sale-Base Stock Received (19-10-2026)", "type": "in", "amount": 1751, "tag": "Sale-Base" }
       ]
     }
   ],
   "dailyClosings": [
-    {
-      "id": "dc1",
-      "date": "2026-12-01",
-      "sale": 348386,
-      "hbl1": 39368,
-      "hbl2": 22299,
-      "jc": 51631,
-      "chaman": 1008,
-      "staff": 0,
-      "exp": 1700,
-      "cp": 59957,
-      "purch": 1155,
-      "synced": true
-    },
-    {
-      "id": "dc2",
-      "date": "2026-12-02",
-      "sale": 317397,
-      "hbl1": 25777,
-      "hbl2": 22573,
-      "jc": 39410,
-      "chaman": 270,
-      "staff": 1994,
-      "exp": 0,
-      "cp": 58322,
-      "purch": 213,
-      "synced": true
-    },
-    {
-      "id": "dc3",
-      "date": "2026-12-03",
-      "sale": 321106,
-      "hbl1": 37591,
-      "hbl2": 29608,
-      "jc": 30383,
-      "chaman": 770,
-      "staff": 930,
-      "exp": 0,
-      "cp": 54733,
-      "purch": 17639,
-      "synced": true
-    },
-    {
-      "id": "dc4",
-      "date": "2026-12-04",
-      "sale": 305414,
-      "hbl1": 38395,
-      "hbl2": 26226,
-      "jc": 57598,
-      "chaman": 29,
-      "staff": 4500,
-      "exp": 0,
-      "cp": 51892,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc5",
-      "date": "2026-12-05",
-      "sale": 275652,
-      "hbl1": 65107,
-      "hbl2": 17510,
-      "jc": 53550,
-      "chaman": 220,
-      "staff": 490,
-      "exp": 0,
-      "cp": 38572,
-      "purch": 14138,
-      "synced": true
-    },
-    {
-      "id": "dc6",
-      "date": "2026-12-06",
-      "sale": 231676,
-      "hbl1": 11100,
-      "hbl2": 10553,
-      "jc": 24260,
-      "chaman": 1209,
-      "staff": 580,
-      "exp": 700,
-      "cp": 43018,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc7",
-      "date": "2026-12-07",
-      "sale": 300490,
-      "hbl1": 50158,
-      "hbl2": 18364,
-      "jc": 46519,
-      "chaman": 659,
-      "staff": 4450,
-      "exp": 0,
-      "cp": 48209,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc8",
-      "date": "2026-12-08",
-      "sale": 329222,
-      "hbl1": 36107,
-      "hbl2": 26804,
-      "jc": 34674,
-      "chaman": 380,
-      "staff": 3150,
-      "exp": 850,
-      "cp": 53764,
-      "purch": 20214,
-      "synced": true
-    },
-    {
-      "id": "dc9",
-      "date": "2026-12-09",
-      "sale": 277018,
-      "hbl1": 24437,
-      "hbl2": 22448,
-      "jc": 27360,
-      "chaman": 588,
-      "staff": 6407,
-      "exp": 0,
-      "cp": 46613,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc10",
-      "date": "2026-12-10",
-      "sale": 288196,
-      "hbl1": 28097,
-      "hbl2": 23346,
-      "jc": 22880,
-      "chaman": 640,
-      "staff": 1590,
-      "exp": 0,
-      "cp": 49560,
-      "purch": 12630,
-      "synced": true
-    },
-    {
-      "id": "dc11",
-      "date": "2026-12-11",
-      "sale": 237089,
-      "hbl1": 13338,
-      "hbl2": 12770,
-      "jc": 21530,
-      "chaman": 690,
-      "staff": 7310,
-      "exp": 567,
-      "cp": 39232,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc12",
-      "date": "2026-12-12",
-      "sale": 313359,
-      "hbl1": 31080,
-      "hbl2": 17967,
-      "jc": 67870,
-      "chaman": 595,
-      "staff": 1548,
-      "exp": 0,
-      "cp": 26827,
-      "purch": 74741,
-      "totalPurch": 316620,
-      "creditPurch": 14681,
-      "hajiCash": 133731,
-      "gp": 50459,
-      "synced": true
-    },
-    {
-      "id": "dc_1797243652675",
-      "date": "2026-12-13",
-      "sale": 270381,
-      "hbl1": 27594,
-      "hbl2": 19975,
-      "jc": 30759,
-      "chaman": 1040,
-      "staff": 1293,
-      "exp": 0,
-      "cp": 41493,
-      "purch": 0,
-      "synced": true
-    },
-    {
-      "id": "dc_1797328974919",
-      "date": "2026-12-14",
-      "sale": 262832,
-      "hbl1": 22151,
-      "hbl2": 7499,
-      "jc": 45624,
-      "chaman": 950,
-      "staff": 1680,
-      "exp": 0,
-      "cp": 44671,
-      "purch": 0,
-      "synced": true,
-      "totalPurch": 236605,
-      "creditPurch": 35791
-    }
+    { "id": "dc1", "date": "2026-12-01", "sale": 348386, "hbl1": 39368, "hbl2": 22299, "jc": 51631, "chaman": 1008, "staff": 0, "exp": 1700, "cp": 59957, "purch": 1155, "synced": true },
+    { "id": "dc2", "date": "2026-12-02", "sale": 317397, "hbl1": 25777, "hbl2": 22573, "jc": 39410, "chaman": 270, "staff": 1994, "exp": 0, "cp": 58322, "purch": 213, "synced": true },
+    { "id": "dc3", "date": "2026-12-03", "sale": 321106, "hbl1": 37591, "hbl2": 29608, "jc": 30383, "chaman": 770, "staff": 930, "exp": 0, "cp": 54733, "purch": 17639, "synced": true },
+    { "id": "dc4", "date": "2026-12-04", "sale": 305414, "hbl1": 38395, "hbl2": 26226, "jc": 57598, "chaman": 29, "staff": 4500, "exp": 0, "cp": 51892, "purch": 0, "synced": true },
+    { "id": "dc5", "date": "2026-12-05", "sale": 275652, "hbl1": 65107, "hbl2": 17510, "jc": 53550, "chaman": 220, "staff": 490, "exp": 0, "cp": 38572, "purch": 14138, "synced": true },
+    { "id": "dc6", "date": "2026-12-06", "sale": 231676, "hbl1": 11100, "hbl2": 10553, "jc": 24260, "chaman": 1209, "staff": 580, "exp": 700, "cp": 43018, "purch": 0, "synced": true },
+    { "id": "dc7", "date": "2026-12-07", "sale": 300490, "hbl1": 50158, "hbl2": 18364, "jc": 46519, "chaman": 659, "staff": 4450, "exp": 0, "cp": 48209, "purch": 0, "synced": true },
+    { "id": "dc8", "date": "2026-12-08", "sale": 329222, "hbl1": 36107, "hbl2": 26804, "jc": 34674, "chaman": 380, "staff": 3150, "exp": 850, "cp": 53764, "purch": 20214, "synced": true },
+    { "id": "dc9", "date": "2026-12-09", "sale": 277018, "hbl1": 24437, "hbl2": 22448, "jc": 27360, "chaman": 588, "staff": 6407, "exp": 0, "cp": 46613, "purch": 0, "synced": true },
+    { "id": "dc10", "date": "2026-12-10", "sale": 288196, "hbl1": 28097, "hbl2": 23346, "jc": 22880, "chaman": 640, "staff": 1590, "exp": 0, "cp": 49560, "purch": 12630, "synced": true },
+    { "id": "dc11", "date": "2026-12-11", "sale": 237089, "hbl1": 13338, "hbl2": 12770, "jc": 21530, "chaman": 690, "staff": 7310, "exp": 567, "cp": 39232, "purch": 0, "synced": true },
+    { "id": "dc12", "date": "2026-12-12", "sale": 313359, "hbl1": 31080, "hbl2": 17967, "jc": 67870, "chaman": 595, "staff": 1548, "exp": 0, "cp": 26827, "purch": 74741, "totalPurch": 316620, "creditPurch": 14681, "hajiCash": 133731, "gp": 50459, "synced": true },
+    { "id": "dc_1797243652675", "date": "2026-12-13", "sale": 270381, "hbl1": 27594, "hbl2": 19975, "jc": 30759, "chaman": 1040, "staff": 1293, "exp": 0, "cp": 41493, "purch": 0, "synced": true },
+    { "id": "dc_1797328974919", "date": "2026-12-14", "sale": 262832, "hbl1": 22151, "hbl2": 7499, "jc": 45624, "chaman": 950, "staff": 1680, "exp": 0, "cp": 44671, "purch": 0, "synced": true, "totalPurch": 236605, "creditPurch": 35791 }
   ]
 };
 
@@ -3462,58 +2197,105 @@ const VIEW_TITLES = {
   closings: "Daily Closing Register"
 };
 
+function safeStorageGet(k) {
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+function safeStorageSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+function safeStorageRemove(k) {
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+function safeSessionGet(k) {
+  try { return sessionStorage.getItem(k); } catch (e) { return null; }
+}
+function safeSessionSet(k, v) {
+  try { sessionStorage.setItem(k, v); } catch (e) {}
+}
+function safeSessionRemove(k) {
+  try { sessionStorage.removeItem(k); } catch (e) {}
+}
+
 function getGasUrl() {
-  return localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL;
+  return safeStorageGet(GAS_URL_KEY) || DEFAULT_GAS_URL;
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = safeStorageGet(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.accounts)) return parsed;
+      if (parsed && Array.isArray(parsed.accounts) && parsed.accounts.length > 0) return parsed;
     }
   } catch (e) {}
   return JSON.parse(JSON.stringify(INITIAL_DATA));
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  safeStorageSet(STORAGE_KEY, JSON.stringify(state));
   if (currentRole === "admin") {
     pushToCloud(true);
   }
 }
 
-async function sha256(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+/* Synchronous + Hash-compatible PIN unlock (works over HTTPS, HTTP, and local file://) */
+function togglePinVisibility() {
+  const inp = document.getElementById("passInput");
+  inp.type = inp.type === "password" ? "text" : "password";
+  inp.focus();
 }
 
-async function unlockApp() {
-  const val = document.getElementById("passInput").value.trim();
-  const h = await sha256(val);
-  const adminH = localStorage.getItem("fdp_admin_hash") || DEFAULT_ADMIN_HASH;
-  const viewerH = localStorage.getItem("fdp_viewer_hash") || DEFAULT_VIEWER_HASH;
+async function verifyPinRole(rawInput) {
+  const clean = String(rawInput || "").trim().toLowerCase();
+  if (!clean) return null;
 
-  if (h === adminH) {
-    currentRole = "admin";
-  } else if (h === viewerH) {
-    currentRole = "viewer";
-  } else {
-    document.getElementById("loginError").style.display = "block";
-    return;
+  const customAdmin = (safeStorageGet("fdp_admin_pin") || "fdp2026").toLowerCase();
+  const customViewer = (safeStorageGet("fdp_viewer_pin") || "haji2026").toLowerCase();
+
+  if (clean === customAdmin) return "admin";
+  if (clean === customViewer) return "viewer";
+
+  // Backward compatibility if user previously saved a custom SHA-256 hash in localStorage
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(rawInput || "").trim()));
+      const h = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const adminH = safeStorageGet("fdp_admin_hash");
+      const viewerH = safeStorageGet("fdp_viewer_hash");
+      if (adminH && h === adminH) return "admin";
+      if (viewerH && h === viewerH) return "viewer";
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function handleLoginSubmit(e) {
+  if (e) e.preventDefault();
+  const val = document.getElementById("passInput").value;
+  const role = await verifyPinRole(val);
+
+  if (!role) {
+    const err = document.getElementById("loginError");
+    err.textContent = "Incorrect PIN. Use Admin PIN (fdp2026) or Viewer PIN (haji2026).";
+    err.style.display = "block";
+    return false;
   }
 
+  currentRole = role;
+  safeSessionSet(ROLE_SESSION_KEY, role);
   document.getElementById("loginError").style.display = "none";
   document.getElementById("loginGate").style.display = "none";
   document.getElementById("passInput").value = "";
+  document.getElementById("passInput").type = "password";
   applyRoleUI();
   renderAll();
   pullFromCloud(true);
+  return false;
 }
 
 function lockApp() {
   currentRole = null;
+  safeSessionRemove(ROLE_SESSION_KEY);
   closeAllOverlays();
   document.getElementById("loginGate").style.display = "flex";
   setTimeout(() => document.getElementById("passInput").focus(), 60);
@@ -3527,7 +2309,7 @@ function applyRoleUI() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY) || "light";
+  const saved = safeStorageGet(THEME_KEY) || "light";
   document.documentElement.setAttribute("data-theme", saved);
   document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️" : "🌙";
 }
@@ -3536,17 +2318,17 @@ function toggleTheme() {
   const cur = document.documentElement.getAttribute("data-theme");
   const next = cur === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem(THEME_KEY, next);
+  safeStorageSet(THEME_KEY, next);
   document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
 }
 
 function resetDefaultData() {
   if (currentRole !== "admin") return;
-  if (!confirm("Reset all ledgers to the 15-12-026 reconciled baseline?")) return;
+  if (!confirm("Reset all ledgers to the 15-12-2026 reconciled baseline?")) return;
   state = JSON.parse(JSON.stringify(INITIAL_DATA));
   saveState();
   renderAll();
-  showToast("Reset to 15-12-026 baseline");
+  showToast("Reset to 15-12-2026 reconciled baseline");
 }
 
 function fmt(n) {
@@ -3586,7 +2368,15 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 /* Google Drive Cloud Sync */
@@ -3627,25 +2417,35 @@ async function pullFromCloud(silent = false) {
   if (!url) return;
   setSyncStatus("⏳ Checking Drive...", false);
   try {
-    const res = await fetch(url + "?t=" + Date.now());
-    const data = await res.json();
+    const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+    const rawData = await res.json();
+    const data = rawData && rawData.payload ? rawData.payload : (rawData && rawData.data ? rawData.data : rawData);
     if (data && Array.isArray(data.accounts) && data.accounts.length > 0) {
       state = data;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       setSyncStatus("☁ Synced with Drive", true);
       if (!silent) showToast("Loaded latest ledger from Google Drive");
     } else {
-      setSyncStatus("☁ Drive Ready (Local Active)", true);
+      setSyncStatus("☁ Drive Ready (15-12-2026 Baseline)", true);
       if (!silent && currentRole === "admin") {
         pushToCloud(false);
+      } else if (!silent) {
+        showToast("Connected to Drive (15-12-2026 baseline active)");
       }
     }
   } catch (e) {
-    setSyncStatus("⚠ Offline Mode", false);
-    if (!silent) showToast("Could not reach Drive: " + e.message);
+    setSyncStatus("⚠ Offline Mode (Local Active)", false);
+    if (!silent) showToast("Offline — showing local reconciled baseline");
   }
 }
+
+/* Auto-refresh when returning to browser tab */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && currentRole) {
+    pullFromCloud(true);
+  }
+});
 
 /* Navigation */
 function openSidebar() {
@@ -3680,7 +2480,10 @@ function goView(viewId) {
 }
 
 function makeAccountRow(acc) {
+  const isViewer = currentRole === "viewer";
   const bal = getBalance(acc);
+  const txs = acc.txs || [];
+  const latestDate = txs.length ? txs[txs.length - 1].date : "2026-12-14";
   const valClass = acc.category === "asset" ? "c-green" : (acc.group === "owner" ? "c-blue" : "c-red");
   const badgeClass = acc.badge.includes("Memo") ? "badge-purple"
     : acc.category === "asset" ? "badge-green"
@@ -3694,14 +2497,18 @@ function makeAccountRow(acc) {
     return `<div style="font-size:11.5px; font-weight:700; color:var(--accent); margin-top:2px;">After 2% Fee: ${fmt(netBal)} <span style="color:var(--text-muted); font-weight:600;">(−${fmt(feeTot)})</span></div>`;
   })() : "";
 
+  const noteHtml = isViewer
+    ? `<div class="acc-note">${txs.length} entries • Latest activity: ${escapeHtml(latestDate)}</div>`
+    : `<div class="acc-note">${escapeHtml(acc.note || "")}</div>`;
+
   return `
     <div class="acc-row" onclick="openAccountDrawer('${acc.id}')">
       <div class="acc-info">
         <div class="acc-name-line">
-          <span class="acc-name">${acc.name}</span>
-          <span class="badge ${badgeClass}">${acc.badge}</span>
+          <span class="acc-name">${escapeHtml(acc.name)}</span>
+          <span class="badge ${badgeClass}">${escapeHtml(acc.badge)}</span>
         </div>
-        <div class="acc-note">${acc.note || ""}</div>
+        ${noteHtml}
       </div>
       <div class="acc-right">
         <div>
@@ -3875,7 +2682,7 @@ function renderClosings() {
 
     return `
       <tr>
-        <td>${r.date}</td>
+        <td>${escapeHtml(r.date)}</td>
         <td>${(Number(r.sale) || 0).toLocaleString()}</td>
         <td>${hblGross.toLocaleString()}</td>
         <td class="c-blue">${hblNet.toLocaleString()}</td>
@@ -3913,7 +2720,7 @@ function renderClosings() {
     return `
       <div class="closing-m-card">
         <div class="closing-m-top">
-          <strong style="font-size:14px;">${r.date}</strong>
+          <strong style="font-size:14px;">${escapeHtml(r.date)}</strong>
           <span class="badge badge-green">Cash Till: ${fmt(till)}</span>
         </div>
         <div class="closing-m-grid">
@@ -3964,8 +2771,8 @@ function openAccountDrawer(accId) {
   document.getElementById("drawerTxList").innerHTML = txs.map(t => `
     <div class="tx-item">
       <div style="min-width:0; flex:1;">
-        <div class="tx-desc">${t.desc}</div>
-        <div class="tx-date">${t.date} ${t.tag ? "• " + t.tag : ""}</div>
+        <div class="tx-desc">${escapeHtml(t.desc)}</div>
+        <div class="tx-date">${escapeHtml(t.date)} ${t.tag ? "• " + escapeHtml(t.tag) : ""}</div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-family:var(--mono); font-weight:800; font-size:13.5px;" class="${t.type === "in" ? "c-green" : "c-red"}">
@@ -4014,7 +2821,7 @@ function deleteTx(accId, txId) {
 function openQuickEntry(preselectId) {
   if (currentRole !== "admin") return;
   const sel = document.getElementById("qeAccount");
-  sel.innerHTML = state.accounts.map(a => `<option value="${a.id}">${a.name} (${fmt(getBalance(a))})</option>`).join("");
+  sel.innerHTML = state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${fmt(getBalance(a))})</option>`).join("");
   if (preselectId) sel.value = preselectId;
   document.getElementById("qeDate").value = todayISO();
   document.getElementById("qeAmount").value = "";
@@ -4149,7 +2956,7 @@ function submitClosing() {
   showToast(autoSync ? "Closing saved & synced" : "Daily closing logged");
 }
 
-/* Smart JSON Slip & Backup Importer */
+/* Universal Nightly Slip & Backup Importer */
 function openSlipImportModal() {
   if (currentRole !== "admin") return;
   pendingSlipObj = null;
@@ -4159,6 +2966,34 @@ function openSlipImportModal() {
   closeSidebar();
   document.getElementById("backdrop").classList.add("open");
   document.getElementById("slipImportModal").classList.add("open");
+}
+
+function insertSampleSlipTemplate() {
+  const sample = {
+    date: todayISO(),
+    sale: 310000,
+    hbl1: 32000,
+    hbl2: 21000,
+    jc_in: 42000,
+    jc_out: 85000,
+    chaman_in: 650,
+    chaman_paid: 0,
+    cp: 48000,
+    purch_drawer: 0,
+    prev_cash_used: 0,
+    evening_cash: 159358,
+    purchase_closing_bal: 0,
+    staff_advances: [],
+    expenses: [],
+    credit_in: [],
+    credit_out: [],
+    salebase_in: [],
+    salebase_out: [],
+    haji_in: 0,
+    haji_out: 0
+  };
+  document.getElementById("slipImportText").value = JSON.stringify(sample, null, 2);
+  previewSlipImport();
 }
 
 function handleSlipFileUpload(evt) {
@@ -4184,6 +3019,37 @@ function cleanAndParseJSON(raw) {
   return JSON.parse(s);
 }
 
+function findAccountByNameOrId(nameOrId) {
+  const key = String(nameOrId || "").trim().toLowerCase();
+  if (!key) return null;
+  return state.accounts.find(a =>
+    a.id.toLowerCase() === key ||
+    a.name.toLowerCase() === key ||
+    a.name.toLowerCase().startsWith(key + " ") ||
+    a.name.toLowerCase().includes(key)
+  ) || null;
+}
+
+function getOrCreateSlipAccount(nameOrId, group) {
+  let acc = findAccountByNameOrId(nameOrId);
+  if (!acc) {
+    const cleanName = String(nameOrId).trim();
+    const isAsset = group === "staff";
+    const badge = group === "credit" ? "Credit Payable" : (group === "salebase" ? "Sale-Base" : "Staff");
+    acc = {
+      id: group + "_" + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString(36),
+      name: group === "staff" && !cleanName.includes("(Staff)") ? `${cleanName} (Staff)` : cleanName,
+      category: isAsset ? "asset" : "liability",
+      group,
+      badge,
+      note: `Auto-created from Nightly Slip Import`,
+      txs: []
+    };
+    state.accounts.push(acc);
+  }
+  return acc;
+}
+
 function previewSlipImport() {
   const raw = document.getElementById("slipImportText").value;
   const box = document.getElementById("slipImportPreview");
@@ -4196,16 +3062,43 @@ function previewSlipImport() {
       box.innerHTML = `<span class="c-green"><strong>✓ Full Ledger Backup Detected</strong></span><br/>Accounts: ${obj.accounts.length} • Closings: ${(obj.dailyClosings || []).length}d • Stock: ${fmt(obj.stockInHand || 0)}`;
     } else if (obj.date) {
       const hbl = Number(obj.hbl_add ?? obj.hblAdd ?? ((Number(obj.hbl1)||0)+(Number(obj.hbl2)||0)));
-      const jc = Number(obj.jazzcash_delta ?? obj.jc ?? 0);
-      const cash = Number(obj.evening_physical_cash ?? obj.cashClosing ?? 0);
-      box.innerHTML = `<span class="c-green"><strong>✓ Nightly Closing Slip Detected</strong></span><br/>Date: <strong>${obj.date}</strong> • Sale: ${fmt(obj.sale || 0)} • HBL: ${fmt(hbl)} • JC: ${fmt(jc)} • Cash: ${fmt(cash)}`;
+      const jcIn = Number(obj.jc_in ?? obj.jazzcash_delta ?? obj.jc ?? 0);
+      const jcOut = Number(obj.jc_out ?? 0);
+      const jcNet = jcIn - jcOut;
+      const isReplace = (state.dailyClosings || []).some(d => d.date === obj.date);
+      const lines = [];
+      if (isReplace) {
+        lines.push(`<div class="audit-line"><span class="c-amber"><strong>Idempotent Replace</strong></span><span>Existing slip entries for <strong>${escapeHtml(obj.date)}</strong> will be cleanly replaced</span></div>`);
+      }
+      lines.push(`<div class="audit-line"><span>Date / Total Sale</span><span><strong>${escapeHtml(obj.date)}</strong> • ${fmt(obj.sale || 0)}</span></div>`);
+      lines.push(`<div class="audit-line"><span>HBL (Gross / Net -2%)</span><span>${fmt(hbl)} / ${fmt(Math.round(hbl * 0.98))}</span></div>`);
+      lines.push(`<div class="audit-line"><span>JazzCash Net</span><span>${jcNet >= 0 ? "+" : ""}${fmt(jcNet)}</span></div>`);
+      if (obj.evening_cash !== undefined || obj.evening_physical_cash !== undefined) {
+        const ec = Number(obj.evening_cash ?? obj.evening_physical_cash ?? 0);
+        lines.push(`<div class="audit-line"><span>Evening Cash Pool</span><span>${fmt(ec)}</span></div>`);
+      }
+      (obj.staff_advances || []).forEach(s => {
+        const nm = s.name || s.staff || "Staff";
+        const badge = findAccountByNameOrId(nm) ? "" : ` <span class="badge badge-amber">AUTO-CREATE</span>`;
+        lines.push(`<div class="audit-line"><span>Staff: ${escapeHtml(nm)}${badge}</span><span>+${fmt(s.amount || 0)}</span></div>`);
+      });
+      (obj.credit_in || []).forEach(c => {
+        const nm = c.supplier || c.name || "Supplier";
+        const badge = findAccountByNameOrId(nm) ? "" : ` <span class="badge badge-amber">AUTO-CREATE</span>`;
+        lines.push(`<div class="audit-line"><span>Credit (+): ${escapeHtml(nm)}${badge}</span><span>+${fmt(c.amount || 0)}</span></div>`);
+      });
+      (obj.credit_out || []).forEach(c => {
+        const nm = c.supplier || c.name || "Supplier";
+        lines.push(`<div class="audit-line"><span>Supplier Paid (−): ${escapeHtml(nm)}</span><span>−${fmt(c.amount || 0)}</span></div>`);
+      });
+      box.innerHTML = lines.join("");
     } else {
       throw new Error("Missing required fields (accounts[] or date).");
     }
   } catch (err) {
     pendingSlipObj = null;
     btn.disabled = true;
-    box.innerHTML = `<span class="c-red">Invalid JSON: ${err.message}</span>`;
+    box.innerHTML = `<span class="c-red">Invalid JSON: ${escapeHtml(err.message)}</span>`;
   }
 }
 
@@ -4216,16 +3109,29 @@ function applySlipImport() {
   } else {
     const o = pendingSlipObj;
     const date = o.date;
+
+    // 1. Idempotent same-date protection: remove prior slip-imported entries for this exact date
+    state.accounts.forEach(acc => {
+      acc.txs = (acc.txs || []).filter(t => !(t.date === date && t.tag === "Slip Import"));
+    });
+    state.dailyClosings = (state.dailyClosings || []).filter(d => d.date !== date);
+
     const hblAdd = Number(o.hbl_add ?? o.hblAdd ?? ((Number(o.hbl1)||0)+(Number(o.hbl2)||0)));
     const hbl1 = Number(o.hbl1 ?? hblAdd);
     const hbl2 = Number(o.hbl2 ?? 0);
-    const jcDelta = Number(o.jazzcash_delta ?? o.jc ?? 0);
-    const chamanAdd = Number(o.chaman_add ?? o.chaman ?? 0);
-    const staffAdd = Number(o.staff_add ?? o.staff ?? 0);
-    const expAdd = Number(o.exp_add ?? o.exp ?? 0);
+    const jcIn = Number(o.jc_in ?? o.jazzcash_delta ?? o.jc ?? 0);
+    const jcOut = Number(o.jc_out ?? 0);
+    const jcNet = jcIn - jcOut;
+    const chamanIn = Number(o.chaman_in ?? o.chaman_add ?? o.chaman ?? 0);
+    const chamanPaid = Number(o.chaman_paid ?? 0);
+    const staffArrTotal = (o.staff_advances || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const staffAdd = Number(o.staff_add ?? o.staff ?? staffArrTotal);
+    const expArrTotal = (o.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const expAdd = Number(o.exp_add ?? o.exp ?? expArrTotal);
     const cpVal = Number(o.cp ?? 0);
-    const purchVal = Number(o.purch ?? 0);
-    const hajiAdd = Number(o.haji_add ?? o.hajiAdd ?? 0);
+    const purchVal = Number(o.purch_drawer ?? o.purch ?? 0);
+    const hajiIn = Number(o.haji_in ?? o.haji_add ?? o.hajiAdd ?? 0);
+    const hajiOut = Number(o.haji_out ?? 0);
     const creditAdd = Number(o.credit_add ?? o.creditAdd ?? 0);
 
     state.dailyClosings.push({
@@ -4234,8 +3140,8 @@ function applySlipImport() {
       sale: Number(o.sale) || 0,
       hbl1,
       hbl2,
-      jc: jcDelta,
-      chaman: chamanAdd,
+      jc: jcNet,
+      chaman: chamanIn - chamanPaid,
       staff: staffAdd,
       exp: expAdd,
       cp: cpVal,
@@ -4247,7 +3153,7 @@ function applySlipImport() {
       if (amt !== 0) {
         const acc = state.accounts.find(a => a.id === id);
         if (acc) {
-          const tx = { id: "tx_" + Date.now() + "_" + id, date, desc, type: amt > 0 ? type : "out", amount: Math.abs(amt), tag: "Slip Import" };
+          const tx = { id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc, type: amt > 0 ? type : "out", amount: Math.abs(amt), tag: "Slip Import" };
           if (id === "hbl") tx.netAmount = Math.round(Math.abs(amt) * 0.98);
           acc.txs.push(tx);
         }
@@ -4255,13 +3161,86 @@ function applySlipImport() {
     };
 
     postTo("hbl", hblAdd, `Slip Import HBL (${date})`);
-    postTo("jazzcash", jcDelta, `Slip Import JazzCash (${date})`);
-    postTo("chaman", chamanAdd, `Slip Import Chaman (${date})`);
-    postTo("expenses", expAdd, `Slip Import Expenses (${date})`);
-    postTo("owner_haji", hajiAdd, `Slip Import Haji Sahab (${date})`);
+    if (jcIn !== 0) postTo("jazzcash", jcIn, `Slip Import JazzCash In (${date})`, "in");
+    if (jcOut !== 0) postTo("jazzcash", jcOut, `Slip Import JazzCash Out (${date})`, "out");
+    if (chamanIn !== 0) postTo("chaman", chamanIn, `Slip Import Chaman (${date})`, "in");
+    if (chamanPaid !== 0) postTo("chaman", chamanPaid, `Slip Import Chaman Settled (${date})`, "out");
+
+    // Reconcile Cash in Hand Pool if evening_cash is provided
+    const eveningCash = o.evening_cash ?? o.evening_physical_cash ?? o.cashClosing;
+    if (eveningCash !== undefined) {
+      const cashAcc = state.accounts.find(a => a.id === "prev_cash");
+      if (cashAcc) {
+        const targetCash = Math.round(Number(eveningCash) || 0) + Math.round(Number(o.purchase_closing_bal) || 0);
+        const curCash = getBalance(cashAcc);
+        const diff = targetCash - curCash;
+        if (diff !== 0) {
+          postTo("prev_cash", diff, `Slip Import Cash Pool Reconciliation (${date})`);
+        }
+      }
+    }
+
+    // Staff advances
+    (o.staff_advances || []).forEach(st => {
+      const nm = st.name || st.staff;
+      const amt = Number(st.amount) || 0;
+      if (nm && amt !== 0) {
+        const acc = getOrCreateSlipAccount(nm, "staff");
+        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: st.note || `Slip Import Advance (${date})`, type: amt > 0 ? "in" : "out", amount: Math.abs(amt), tag: "Slip Import" });
+      }
+    });
+
+    // Shop expenses
+    if ((o.expenses || []).length > 0) {
+      (o.expenses || []).forEach(ex => {
+        const amt = Number(ex.amount) || 0;
+        if (amt !== 0) {
+          postTo("expenses", amt, `${ex.category || "Expense"}: ${ex.note || date}`);
+        }
+      });
+    } else if (expAdd !== 0) {
+      postTo("expenses", expAdd, `Slip Import Expenses (${date})`);
+    }
+
+    // Credit suppliers in/out
+    (o.credit_in || []).forEach(ci => {
+      const nm = ci.supplier || ci.name;
+      const amt = Number(ci.amount) || 0;
+      if (nm && amt !== 0) {
+        const acc = getOrCreateSlipAccount(nm, "credit");
+        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: ci.note || `Credit Invoice ${ci.invoice || date}`, type: "in", amount: Math.abs(amt), tag: "Slip Import" });
+      }
+    });
+    (o.credit_out || []).forEach(co => {
+      const nm = co.supplier || co.name;
+      const amt = Number(co.amount) || 0;
+      if (nm && amt !== 0) {
+        const acc = getOrCreateSlipAccount(nm, "credit");
+        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: co.note || `Credit Payment (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" });
+      }
+    });
     if (creditAdd > 0) postTo("cred_risen", creditAdd, `Slip Import Credit Purchase (${date})`);
-    if (o.stock_in_hand !== undefined || o.stockInHand !== undefined) {
-      state.stockInHand = Number(o.stock_in_hand ?? o.stockInHand) || state.stockInHand;
+
+    // Sale-Base in/out
+    (o.salebase_in || []).forEach(si => {
+      const acc = getOrCreateSlipAccount(si.account || "sb_older_pool", "salebase");
+      const amt = Number(si.amount) || 0;
+      if (amt !== 0) acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: si.note || `Sale-Base In (${date})`, type: "in", amount: Math.abs(amt), tag: "Slip Import" });
+    });
+    (o.salebase_out || []).forEach(so => {
+      const acc = getOrCreateSlipAccount(so.account || "sb_older_pool", "salebase");
+      const amt = Number(so.amount) || 0;
+      if (amt !== 0) acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: so.note || `Sale-Base Out (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" });
+    });
+
+    // Haji Sahab Capital
+    if (hajiIn !== 0) postTo("owner_haji", hajiIn, `Slip Import Haji Sahab Addition (${date})`, "in");
+    if (hajiOut !== 0) postTo("owner_haji", hajiOut, `Slip Import Haji Sahab Deduction (${date})`, "out");
+
+    // Stock in hand
+    const newStock = o.stock ?? o.stock_in_hand ?? o.stockInHand;
+    if (newStock !== undefined && Number(newStock) >= 0) {
+      state.stockInHand = Math.round(Number(newStock));
     }
   }
 
@@ -4284,26 +3263,32 @@ function openSettingsModal() {
 
 function saveGasUrl() {
   const url = document.getElementById("gasUrlInput").value.trim();
-  if (url) localStorage.setItem(GAS_URL_KEY, url);
-  else localStorage.removeItem(GAS_URL_KEY);
+  if (url) safeStorageSet(GAS_URL_KEY, url);
+  else safeStorageRemove(GAS_URL_KEY);
   showToast("Google Drive Web App URL saved");
 }
 
-async function updatePasswords() {
+function updatePasswords() {
   const a = document.getElementById("newAdminPass").value.trim();
   const v = document.getElementById("newViewerPass").value.trim();
-  if (a) localStorage.setItem("fdp_admin_hash", await sha256(a));
-  if (v) localStorage.setItem("fdp_viewer_hash", await sha256(v));
+  if (a) {
+    safeStorageSet("fdp_admin_pin", a);
+    safeStorageRemove("fdp_admin_hash");
+  }
+  if (v) {
+    safeStorageSet("fdp_viewer_pin", v);
+    safeStorageRemove("fdp_viewer_hash");
+  }
   document.getElementById("newAdminPass").value = "";
   document.getElementById("newViewerPass").value = "";
-  showToast("Access passwords updated");
+  showToast("Access PINs updated");
 }
 
 function exportJSON() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `Fazal_Deen_Pharmacy_${todayISO()}.json`;
+  a.download = `SA_Medicine_Fazal_Deen_${todayISO()}.json`;
   a.click();
   showToast("JSON Backup exported");
 }
@@ -4319,8 +3304,25 @@ function renderAll() {
   renderClosings();
 }
 
-initTheme();
-renderAll();
+// Initialize on load
+(function init() {
+  const hint = document.getElementById("jsReadyHint");
+  if (hint) {
+    hint.style.color = "#94a3b8";
+    hint.textContent = "System ready • Enter Admin or Viewer PIN to unlock";
+  }
+  initTheme();
+  renderAll();
+
+  const savedSessionRole = safeSessionGet(ROLE_SESSION_KEY);
+  if (savedSessionRole === "admin" || savedSessionRole === "viewer") {
+    currentRole = savedSessionRole;
+    document.getElementById("loginGate").style.display = "none";
+    applyRoleUI();
+    renderAll();
+    pullFromCloud(true);
+  }
+})();
 </script>
 </body>
 </html>

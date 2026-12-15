@@ -1250,7 +1250,7 @@
         <button class="sb-btn admin-only" onclick="openSettingsModal()">⚙ Settings</button>
         <button class="sb-btn" onclick="lockApp()">🔒 Lock</button>
       </div>
-      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to 13-12-026 Baseline</button>
+      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to 15-12-026 Baseline</button>
     </div>
   </aside>
 
@@ -1261,7 +1261,7 @@
         <button class="menu-trigger" onclick="openSidebar()" aria-label="Open Menu">☰</button>
         <div class="page-heading">
           <div class="page-title" id="headerTitle">Overview & Valuation</div>
-          <div class="page-subtitle" id="headerSub">Reconciled through 12-Dec-2026 • Matches 13-12-026 sheet & 12-day register</div>
+          <div class="page-subtitle" id="headerSub">Reconciled through 14-Dec-2026 • Matches 15-12-026 sheet & 14-day register</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -1383,7 +1383,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Sale-Base Accounts (Payable)</div>
-              <div class="card-desc">Matches 13-12-026 sheet (Rs. 111,871)</div>
+              <div class="card-desc">Matches 15-12-026 sheet (Rs. 110,573)</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('salebase')">+ Add Company</button>
           </div>
@@ -1405,7 +1405,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">Chaman Account</div>
-                <div class="card-desc">Auto-linked with Daily Closings (Matches Rs. 4,981)</div>
+                <div class="card-desc">Auto-linked with Daily Closings (Matches Rs. 6,971)</div>
               </div>
             </div>
             <div class="acc-list" id="list-chaman"></div>
@@ -1415,7 +1415,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">Staff Advances & Memos</div>
-                <div class="card-desc">Tap any person to view or record advances (Matches Rs. 32,949)</div>
+                <div class="card-desc">Tap any person to view or record advances (Matches Rs. 35,922)</div>
               </div>
               <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('staff')">+ Add Staff</button>
             </div>
@@ -1433,7 +1433,7 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Daily Closing Register (01-Dec to 12-Dec-2026)</div>
+              <div class="card-title">Daily Closing Register (01-Dec to 14-Dec-2026)</div>
               <div class="card-desc">Cash Till = Total Sale − HBL Gross − JazzCash − Chaman − Staff − Exp − C.P. − Drawer Purch</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openClosingModal()">+ Log Closing</button>
@@ -1707,9 +1707,9 @@ const INITIAL_DATA = {
     "branch": "Zarrar Shaheed Road Branch",
     "company": "S.A. Medicines",
     "version": "V11.3-Merged",
-    "lastReconciled": "13-12-026 (Through 12-Dec-2026 Closing)"
+    "lastReconciled": "15-12-026 (Through 14-Dec-2026 Closing)"
   },
-  "stockInHand": 7487987,
+  "stockInHand": 7407935,
   "accounts": [
     {
       "id": "hbl",
@@ -1717,7 +1717,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Bank (Gross & -2%)",
-      "note": "Reconciled through 12-Dec (13-12-026 sheet: Rs. 1,387,179 Gross)",
+      "note": "Reconciled through 14-Dec (15-12-026 sheet: Rs. 1,464,398 Gross)",
       "txs": [
         {
           "id": "h0",
@@ -1835,6 +1835,24 @@ const INITIAL_DATA = {
           "amount": 49047,
           "netAmount": 48066,
           "tag": "Closing"
+        },
+        {
+          "id": "tx_1797243652675_hbl",
+          "date": "2026-12-13",
+          "desc": "Slip Import HBL (2026-12-13)",
+          "type": "in",
+          "amount": 47569,
+          "tag": "Slip Import",
+          "netAmount": 46618
+        },
+        {
+          "id": "tx_1797328974919_hbl",
+          "date": "2026-12-14",
+          "desc": "Slip Import HBL (2026-12-14)",
+          "type": "in",
+          "amount": 29650,
+          "tag": "Slip Import",
+          "netAmount": 29057
         }
       ]
     },
@@ -1844,7 +1862,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Mobile Wallet",
-      "note": "Matches 13-12-026 sheet balance (Rs. 89,400)",
+      "note": "Matches 15-12-026 sheet balance (Rs. 68,013)",
       "txs": [
         {
           "id": "j0",
@@ -2005,6 +2023,30 @@ const INITIAL_DATA = {
           "type": "out",
           "amount": 289,
           "tag": "Fee"
+        },
+        {
+          "id": "tx_1797243652676_jazzcash",
+          "date": "2026-12-13",
+          "desc": "Slip Import JazzCash (2026-12-13)",
+          "type": "in",
+          "amount": 30759,
+          "tag": "Slip Import"
+        },
+        {
+          "id": "tx_1797328974919_jazzcash",
+          "date": "2026-12-14",
+          "desc": "Slip Import JazzCash (2026-12-14)",
+          "type": "in",
+          "amount": 45624,
+          "tag": "Slip Import"
+        },
+        {
+          "id": "tx_14dec_jc_purch",
+          "date": "2026-12-14",
+          "desc": "14-Dec Purchase Summary JazzCash Cash Received Outflow",
+          "type": "out",
+          "amount": 97770,
+          "tag": "Purchase"
         }
       ]
     },
@@ -2014,7 +2056,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Cash",
-      "note": "12-Dec Evening Cash (92,731) + Closing Bal (26,827) = Rs. 119,558",
+      "note": "14-Dec Purchase Closing Bal (19,101) + Evening Cash Till (140,257) = Rs. 159,358",
       "txs": [
         {
           "id": "pc08",
@@ -2103,6 +2145,38 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 26827,
           "tag": "Closing"
+        },
+        {
+          "id": "tx_13dec_cash_till",
+          "date": "2026-12-13",
+          "desc": "13-Dec Evening Physical Cash Till",
+          "type": "in",
+          "amount": 148227,
+          "tag": "Closing"
+        },
+        {
+          "id": "tx_14dec_cash_deploy",
+          "date": "2026-12-14",
+          "desc": "12-Dec (119,558) + 13-Dec (148,227) Cash Pool Used in 14-Dec Purchases",
+          "type": "out",
+          "amount": 267785,
+          "tag": "Purchase Pool"
+        },
+        {
+          "id": "tx_14dec_cash_till",
+          "date": "2026-12-14",
+          "desc": "14-Dec Evening Cash Till (77,410 + 62,847)",
+          "type": "in",
+          "amount": 140257,
+          "tag": "Closing"
+        },
+        {
+          "id": "tx_14dec_cash_cp",
+          "date": "2026-12-14",
+          "desc": "14-Dec Purchase Summary Closing Balance (365,555 − 346,454)",
+          "type": "in",
+          "amount": 19101,
+          "tag": "Drawer Bal"
         }
       ]
     },
@@ -2162,7 +2236,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "chaman",
       "badge": "Recoverable",
-      "note": "Auto-linked with Daily Closings (Matches 13-12-026 sheet: Rs. 4,981)",
+      "note": "Auto-linked with Daily Closings (Matches 15-12-026 sheet: Rs. 6,971)",
       "txs": [
         {
           "id": "ch0",
@@ -2275,6 +2349,22 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 595,
           "tag": "Closing"
+        },
+        {
+          "id": "tx_1797243652676_chaman",
+          "date": "2026-12-13",
+          "desc": "Slip Import Chaman (2026-12-13)",
+          "type": "in",
+          "amount": 1040,
+          "tag": "Slip Import"
+        },
+        {
+          "id": "tx_1797328974919_chaman",
+          "date": "2026-12-14",
+          "desc": "Slip Import Chaman (2026-12-14)",
+          "type": "in",
+          "amount": 950,
+          "tag": "Slip Import"
         }
       ]
     },
@@ -2477,6 +2567,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 490,
           "tag": "Advance"
+        },
+        {
+          "id": "tx_1797243864529",
+          "date": "2026-12-13",
+          "desc": "Addition (2026-12-13)",
+          "type": "in",
+          "amount": 233,
+          "tag": "Addition"
         }
       ]
     },
@@ -2486,7 +2584,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 06, 08 & 11-Dec daily slips (Rs. 1,610)",
+      "note": "Itemized across 06, 08, 11, 12 & 14-Dec daily slips (Rs. 3,040)",
       "txs": [
         {
           "id": "bl1",
@@ -2519,6 +2617,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 1000,
           "tag": "Closing"
+        },
+        {
+          "id": "tx_14dec_bilal",
+          "date": "2026-12-14",
+          "desc": "14-Dec Closing Slip Advance",
+          "type": "in",
+          "amount": 430,
+          "tag": "Closing"
         }
       ]
     },
@@ -2546,7 +2652,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "11-Dec daily slip advance (Rs. 280)",
+      "note": "11-Dec (280) + 14-Dec (1,250) daily slip advances (13-Dec 1,060 logged under memo)",
       "txs": [
         {
           "id": "hsb1",
@@ -2555,6 +2661,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 280,
           "tag": "Advance"
+        },
+        {
+          "id": "tx_14dec_hasib",
+          "date": "2026-12-14",
+          "desc": "14-Dec Closing Slip Advance",
+          "type": "in",
+          "amount": 1250,
+          "tag": "Closing"
         }
       ]
     },
@@ -2573,6 +2687,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 0,
           "tag": "Memo"
+        },
+        {
+          "id": "tx_1797243834713",
+          "date": "2026-12-13",
+          "desc": "Addition (2026-12-13)",
+          "type": "in",
+          "amount": 1060,
+          "tag": "Addition"
         }
       ]
     },
@@ -2582,7 +2704,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "owner",
       "badge": "Owner",
-      "note": "Reconciled through 12-Dec (Matches 13-12-026 sheet: Rs. 4,181,512)",
+      "note": "Reconciled through 14-Dec (Matches 15-12-026 sheet: Rs. 4,181,512)",
       "txs": [
         {
           "id": "ow1",
@@ -2640,7 +2762,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "Nov = 296,700; Dec 01–10 = 277,930 + Rs. 3 rounding = 574,633",
+      "note": "Reconciled through 14-Dec incl. #10769 / #1180440 (+35,791) = Rs. 714,926",
       "txs": [
         {
           "id": "rs0",
@@ -2753,6 +2875,22 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 14681,
           "tag": "Invoice #10740"
+        },
+        {
+          "id": "tx_1797243652676_cred_risen",
+          "date": "2026-12-13",
+          "desc": "Slip Import Credit Purchase (2026-12-13)",
+          "type": "in",
+          "amount": 89821,
+          "tag": "Slip Import"
+        },
+        {
+          "id": "tx_1797328974919_cred_risen",
+          "date": "2026-12-14",
+          "desc": "Slip Import Credit Purchase (2026-12-14)",
+          "type": "in",
+          "amount": 35791,
+          "tag": "Slip Import"
         }
       ]
     },
@@ -2762,7 +2900,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "Opening 119,182 − 50,000 paid (01-Dec) + 22,676 (01-Dec) + 34,006 (06-Dec) = 125,864",
+      "note": "125,864 − 30,000 cleared (14-Dec Purchase Summary) = Rs. 95,864",
       "txs": [
         {
           "id": "sd1",
@@ -2795,6 +2933,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 34006,
           "tag": "Dec Credit"
+        },
+        {
+          "id": "tx_14dec_sadaan_pay",
+          "date": "2026-12-14",
+          "desc": "14-Dec Credit Payment Cleared (Purchase Summary)",
+          "type": "out",
+          "amount": 30000,
+          "tag": "Payment"
         }
       ]
     },
@@ -2804,7 +2950,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "Prior 1,000 + 66,770 LP Wan Bhai Credit #9122026 (09/12/26 Slip #10691) = 67,770",
+      "note": "67,770 + 40,493 (13-Dec) − 67,770 cleared (14-Dec) = Rs. 40,493",
       "txs": [
         {
           "id": "ws1",
@@ -2845,6 +2991,22 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 66770,
           "tag": "Dec Credit"
+        },
+        {
+          "id": "tx_13dec_wasi_cred",
+          "date": "2026-12-13",
+          "desc": "13-Dec Local Purchase Credit Added",
+          "type": "in",
+          "amount": 40493,
+          "tag": "Dec Credit"
+        },
+        {
+          "id": "tx_14dec_wasi_pay",
+          "date": "2026-12-14",
+          "desc": "14-Dec Credit Payment Cleared (Purchase Summary)",
+          "type": "out",
+          "amount": 67770,
+          "tag": "Payment"
         }
       ]
     },
@@ -2854,7 +3016,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "04-Dec 34,337 cleared (06-Dec); New Credit Invoice #10122026 (10/12/26 Slip #10714) = 46,572",
+      "note": "46,572 cleared in full on 14-Dec Purchase Summary = Rs. 0",
       "txs": [
         {
           "id": "ssg1",
@@ -2879,6 +3041,14 @@ const INITIAL_DATA = {
           "type": "in",
           "amount": 46572,
           "tag": "Dec Credit"
+        },
+        {
+          "id": "tx_14dec_syed_surg_pay",
+          "date": "2026-12-14",
+          "desc": "14-Dec Credit Payment Cleared in Full (Purchase Summary)",
+          "type": "out",
+          "amount": 46572,
+          "tag": "Payment"
         }
       ]
     },
@@ -2906,7 +3076,7 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "On Hold (Sort Tomorrow)",
-      "note": "Running balance at 16-Oct-2026 after Syed & Sons -37,180 (kept on hold until earlier page review)",
+      "note": "Running pool (47,564 − 1,298 Sale-Base clear on 14-Dec = Rs. 46,266)",
       "txs": [
         {
           "id": "sbp1",
@@ -2986,6 +3156,14 @@ const INITIAL_DATA = {
           "desc": "Syed & Sons Settlement (-37,180 -> Pool Bal: 47,564)",
           "type": "out",
           "amount": 37180,
+          "tag": "Paid"
+        },
+        {
+          "id": "tx_14dec_sb_clear",
+          "date": "2026-12-14",
+          "desc": "14-Dec Sale-Base Clear (Purchase Summary)",
+          "type": "out",
+          "amount": 1298,
           "tag": "Paid"
         }
       ]
@@ -3235,6 +3413,36 @@ const INITIAL_DATA = {
       "hajiCash": 133731,
       "gp": 50459,
       "synced": true
+    },
+    {
+      "id": "dc_1797243652675",
+      "date": "2026-12-13",
+      "sale": 270381,
+      "hbl1": 27594,
+      "hbl2": 19975,
+      "jc": 30759,
+      "chaman": 1040,
+      "staff": 1293,
+      "exp": 0,
+      "cp": 41493,
+      "purch": 0,
+      "synced": true
+    },
+    {
+      "id": "dc_1797328974919",
+      "date": "2026-12-14",
+      "sale": 262832,
+      "hbl1": 22151,
+      "hbl2": 7499,
+      "jc": 45624,
+      "chaman": 950,
+      "staff": 1680,
+      "exp": 0,
+      "cp": 44671,
+      "purch": 0,
+      "synced": true,
+      "totalPurch": 236605,
+      "creditPurch": 35791
     }
   ]
 };
@@ -3334,11 +3542,11 @@ function toggleTheme() {
 
 function resetDefaultData() {
   if (currentRole !== "admin") return;
-  if (!confirm("Reset all ledgers to the 13-12-026 reconciled baseline?")) return;
+  if (!confirm("Reset all ledgers to the 15-12-026 reconciled baseline?")) return;
   state = JSON.parse(JSON.stringify(INITIAL_DATA));
   saveState();
   renderAll();
-  showToast("Reset to 13-12-026 baseline");
+  showToast("Reset to 15-12-026 baseline");
 }
 
 function fmt(n) {
@@ -3594,7 +3802,7 @@ function renderOverview() {
         <div class="group-amt c-blue">${fmt(ownerTot)} ›</div>
       </div>
       <div class="group-chips">
-        <span class="mini-chip">29-Nov Base + Dec Additions (Incl. 12-Dec +Rs. 133,731)</span>
+        <span class="mini-chip">29-Nov Base + Dec Additions (Reconciled Rs. 4,181,512)</span>
       </div>
     </div>
 

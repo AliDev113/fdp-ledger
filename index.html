@@ -2210,6 +2210,7 @@
     let activeAccountId = null;
     let currentRole = null;
     let pendingSlipObj = null;
+    let sessionPassword = "";
 
     const VIEW_TITLES = {
       overview: "Overview & Valuation",
@@ -2258,51 +2259,52 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    async function verifyPinRole(rawInput) {
-      const clean = String(rawInput || "").trim();
-      if (!clean) return null;
-
-      if (clean === "admin@FDPP") return "admin";
-      if (clean === "fdpp2020") return "viewer";
-
-      const customAdminHash = safeStorageGet("fdp_admin_hash");
-      const customViewerHash = safeStorageGet("fdp_viewer_hash");
-
-      if (window.crypto && window.crypto.subtle && (customAdminHash || customViewerHash)) {
-        const h = await sha256Hex(clean);
-        if (customAdminHash && h === customAdminHash) return "admin";
-        if (customViewerHash && h === customViewerHash) return "viewer";
-      }
-
-      return null;
-    }
-
     async function handleLoginSubmit(e) {
       if (e) e.preventDefault();
-      const val = document.getElementById("passInput").value;
-      const role = await verifyPinRole(val);
+      const val = document.getElementById("passInput").value.trim();
+      const err = document.getElementById("loginError");
+      if (!val) return false;
 
-      if (!role) {
-        const err = document.getElementById("loginError");
-        err.textContent = "Incorrect password. Try again.";
+      err.style.display = "none";
+      setSyncStatus("⏳ Verifying...", false);
+
+      try {
+        const url = getGasUrl();
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}password=${encodeURIComponent(val)}&t=${Date.now()}`);
+        const data = await res.json();
+
+        if (!data || (data.status !== "ok" && data.status !== "empty") || !data.role) {
+          err.textContent = "Incorrect password. Try again.";
+          err.style.display = "block";
+          return false;
+        }
+
+        sessionPassword = val;
+        currentRole = data.role;
+
+        if (data.status === "ok" && data.payload && Array.isArray(data.payload.accounts)) {
+          state = data.payload;
+          safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+          setSyncStatus("☁ Synced with Drive", true);
+        }
+
+        document.getElementById("loginGate").style.display = "none";
+        document.getElementById("passInput").value = "";
+        document.getElementById("passInput").type = "password";
+        applyRoleUI();
+        renderAll();
+        return false;
+      } catch (ex) {
+        err.textContent = "Could not reach Google Drive. Check connection.";
         err.style.display = "block";
         return false;
       }
-
-      currentRole = role;
-      safeSessionSet(ROLE_SESSION_KEY, role);
-      document.getElementById("loginError").style.display = "none";
-      document.getElementById("loginGate").style.display = "none";
-      document.getElementById("passInput").value = "";
-      document.getElementById("passInput").type = "password";
-      applyRoleUI();
-      renderAll();
-      pullFromCloud(true);
-      return false;
     }
 
     function lockApp() {
       currentRole = null;
+      sessionPassword = "";
       safeSessionRemove(ROLE_SESSION_KEY);
       closeAllOverlays();
       document.getElementById("loginGate").style.display = "flex";
@@ -2396,7 +2398,7 @@
         const res = await fetch(url, {
           method: "POST",
           headers: {"Content-Type": "text/plain;charset=utf-8"},
-          body: JSON.stringify({action: "save", payload: state})
+          body: JSON.stringify({action: "save", password: sessionPassword, payload: state})
         });
         const data = await res.json();
         if (data && data.status === "ok") {
@@ -2418,7 +2420,8 @@
       if (!url) return;
       setSyncStatus("⏳ Checking Drive...", false);
       try {
-        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+        if (!sessionPassword) return;
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "password=" + encodeURIComponent(sessionPassword) + "&t=" + Date.now());
         const text = await res.text();
         let rawData;
         try {

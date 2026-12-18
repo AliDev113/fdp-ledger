@@ -86,7 +86,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Login Gate Overlay */
   .login-gate {
     position: fixed;
     inset: 0;
@@ -124,22 +123,10 @@
     margin-bottom: 12px;
   }
 
-  .login-card h1 {
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
+  .login-card h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .login-card p { font-size: 13px; color: #94a3b8; margin-bottom: 18px; }
 
-  .login-card p {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-bottom: 18px;
-  }
-
-  .pin-wrap {
-    position: relative;
-    margin-bottom: 12px;
-  }
+  .pin-wrap { position: relative; margin-bottom: 12px; }
 
   .login-input {
     width: 100%;
@@ -156,9 +143,7 @@
     outline: none;
   }
 
-  .login-input:focus {
-    border-color: #38bdf8;
-  }
+  .login-input:focus { border-color: #38bdf8; }
 
   .pin-eye-btn {
     position: absolute;
@@ -181,12 +166,7 @@
     display: none;
   }
 
-  /* App Layout: Sidebar + Main */
-  .layout {
-    display: flex;
-    min-height: 100dvh;
-    width: 100%;
-  }
+  .layout { display: flex; min-height: 100dvh; width: 100%; }
 
   .sidebar {
     width: var(--sidebar-w);
@@ -195,9 +175,7 @@
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
+    top: 0; left: 0; bottom: 0;
     z-index: 70;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
     transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -209,9 +187,7 @@
       width: 288px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-    .sidebar.open {
-      transform: translateX(0);
-    }
+    .sidebar.open { transform: translateX(0); }
   }
 
   .sb-header {
@@ -223,982 +199,324 @@
     gap: 10px;
   }
 
-  .sb-brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-  }
+  .sb-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
   .sb-logo {
-    width: 38px;
-    height: 38px;
+    width: 38px; height: 38px;
     border-radius: 11px;
     background: linear-gradient(135deg, #0ea5e9, #10b981);
-    color: #fff;
-    font-weight: 800;
-    font-size: 15px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+    color: #fff; font-weight: 800; font-size: 15px;
+    display: grid; place-items: center; flex-shrink: 0;
   }
 
-  .sb-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.25;
-  }
-
-  .sb-sub {
-    font-size: 11.5px;
-    color: var(--sidebar-muted);
-    margin-top: 2px;
-  }
+  .sb-title { font-size: 14.5px; font-weight: 700; color: #fff; line-height: 1.25; }
+  .sb-sub { font-size: 11.5px; color: var(--sidebar-muted); margin-top: 2px; }
 
   .sb-close-mobile {
     display: none;
     background: rgba(255, 255, 255, 0.08);
-    border: none;
-    color: #fff;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
+    border: none; color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 8px; font-size: 16px; cursor: pointer;
   }
 
-  @media (max-width: 959px) {
-    .sb-close-mobile {
-      display: grid;
-      place-items: center;
-    }
-  }
+  @media (max-width: 959px) { .sb-close-mobile { display: grid; place-items: center; } }
 
   .sb-nav {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    flex: 1; overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 4px;
   }
 
   .sb-section-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--sidebar-muted);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--sidebar-muted);
     padding: 10px 10px 4px;
   }
 
   .nav-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
-    color: var(--sidebar-text);
-    font-family: var(--font);
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: left;
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px; border-radius: 10px; border: none;
+    background: transparent; color: var(--sidebar-text);
+    font-family: var(--font); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; text-align: left;
     transition: background 0.14s, color 0.14s;
   }
 
-  .nav-item:hover {
-    background: rgba(255, 255, 255, 0.07);
-  }
-
-  .nav-item.active {
-    background: #0284c7;
-    color: #ffffff;
-  }
-
-  .nav-item-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .nav-icon {
-    font-size: 16px;
-    width: 20px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-
-  .nav-val {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--sidebar-muted);
-    white-space: nowrap;
-  }
-
-  .nav-item.active .nav-val {
-    color: rgba(255, 255, 255, 0.92);
-  }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.07); }
+  .nav-item.active { background: #0284c7; color: #ffffff; }
+  .nav-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+  .nav-val { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--sidebar-muted); white-space: nowrap; }
+  .nav-item.active .nav-val { color: rgba(255, 255, 255, 0.92); }
 
   .sb-footer {
     padding: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    display: flex; flex-direction: column; gap: 7px;
   }
 
   .sync-pill {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #6ee7b7;
+    font-size: 11.5px; font-weight: 600; color: #6ee7b7;
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(16, 185, 129, 0.25);
-    border-radius: 8px;
-    padding: 6px 10px;
-    text-align: center;
+    border-radius: 8px; padding: 6px 10px; text-align: center;
   }
 
-  .sb-tools-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
+  .sb-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
   .sb-btn {
-    padding: 8px 9px;
-    border-radius: 8px;
+    padding: 8px 9px; border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.05);
     color: var(--sidebar-text);
-    font-family: var(--font);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
+    font-family: var(--font); font-size: 12px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
 
-  .sb-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-  }
+  .sb-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
-  /* Main Area */
   .main-wrap {
-    flex: 1;
-    margin-left: var(--sidebar-w);
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+    flex: 1; margin-left: var(--sidebar-w); min-width: 0;
+    display: flex; flex-direction: column;
   }
 
   @media (max-width: 959px) {
-    .main-wrap {
-      margin-left: 0;
-      padding-bottom: 76px;
-    }
+    .main-wrap { margin-left: 0; padding-bottom: 76px; }
   }
 
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 45;
+    position: sticky; top: 0; z-index: 45;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
 
-  @media (max-width: 959px) {
-    .topbar {
-      padding: 11px 14px;
-    }
-  }
-
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
+  @media (max-width: 959px) { .topbar { padding: 11px 14px; } }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
   .menu-trigger {
-    display: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 18px;
-    cursor: pointer;
-    flex-shrink: 0;
+    display: none; width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-size: 18px; cursor: pointer; flex-shrink: 0;
   }
 
-  @media (max-width: 959px) {
-    .menu-trigger {
-      display: grid;
-      place-items: center;
-    }
-  }
+  @media (max-width: 959px) { .menu-trigger { display: grid; place-items: center; } }
+  .page-heading { min-width: 0; }
+  .page-title { font-size: 17px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .page-subtitle { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-  .page-heading {
-    min-width: 0;
-  }
+  .content { width: 100%; max-width: 1140px; margin: 0 auto; padding: 22px 24px 48px; }
+  @media (max-width: 639px) { .content { padding: 14px 12px 32px; } }
 
-  .page-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .page-subtitle {
-    font-size: 12px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .content {
-    width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 22px 24px 48px;
-  }
-
-  @media (max-width: 639px) {
-    .content {
-      padding: 14px 12px 32px;
-    }
-  }
-
-  /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.14s;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 8px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-family: var(--font); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.14s; white-space: nowrap;
   }
 
-  .btn:hover {
-    background: var(--surface-hover);
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: transparent;
-  }
-
-  .btn-primary:hover {
-    filter: brightness(1.08);
-  }
-
-  .btn-green {
-    background: var(--green-soft);
-    color: var(--green);
-    border-color: rgba(5, 150, 105, 0.25);
-  }
-
-  .btn-amber {
-    background: var(--amber-soft);
-    color: var(--amber);
-    border-color: rgba(217, 119, 6, 0.25);
-  }
-
-  .btn-danger {
-    background: var(--red-soft);
-    color: var(--red);
-    border-color: transparent;
-  }
-
-  .btn-sm {
-    min-height: 34px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-  }
+  .btn:hover { background: var(--surface-hover); }
+  .btn-primary { background: var(--accent); color: #ffffff; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(5, 150, 105, 0.25); }
+  .btn-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(217, 119, 6, 0.25); }
+  .btn-danger { background: var(--red-soft); color: var(--red); border-color: transparent; }
+  .btn-sm { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
 
   .icon-btn {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 16px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
+    width: 40px; height: 40px; padding: 0; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-size: 16px; display: grid; place-items: center; cursor: pointer;
   }
 
-  /* Sections */
-  .view-section {
-    display: none;
-  }
+  .view-section { display: none; }
+  .view-section.active { display: block; animation: fadeIn 0.16s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  .view-section.active {
-    display: block;
-    animation: fadeIn 0.16s ease-out;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Hero Valuation Card */
   .hero-banner {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 18px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 18px;
-    align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+    margin-bottom: 18px; display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 18px; align-items: center;
   }
 
-  @media (max-width: 767px) {
-    .hero-banner {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 16px;
-      gap: 14px;
-    }
-  }
+  @media (max-width: 767px) { .hero-banner { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 14px; } }
 
-  .hero-kicker {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-  }
-
-  .hero-number {
-    font-family: var(--mono);
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.6px;
-    margin: 4px 0;
-  }
-
-  @media (max-width: 639px) {
-    .hero-number {
-      font-size: 24px;
-    }
-  }
-
-  .hero-sub {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
+  .hero-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+  .hero-number { font-family: var(--mono); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin: 4px 0; }
+  @media (max-width: 639px) { .hero-number { font-size: 24px; } }
+  .hero-sub { font-size: 13px; color: var(--text-muted); }
 
   .stock-card-inline {
-    background: var(--green-soft);
-    border: 1px solid rgba(5, 150, 105, 0.25);
-    border-radius: 12px;
-    padding: 14px;
+    background: var(--green-soft); border: 1px solid rgba(5, 150, 105, 0.25);
+    border-radius: 12px; padding: 14px;
   }
+  .stock-card-inline label { display: block; font-size: 12.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .stock-input-row { display: flex; align-items: center; gap: 8px; }
 
-  .stock-card-inline label {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--green);
-    margin-bottom: 6px;
-  }
-
-  .stock-input-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Grouped Balance Sheet Grid */
-  .bs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    align-items: start;
-  }
-
-  @media (max-width: 820px) {
-    .bs-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-    }
-  }
+  .bs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .bs-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow-sm);
-    min-width: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); min-width: 0;
   }
+  @media (max-width: 639px) { .card { padding: 14px; } }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .card-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
-  @media (max-width: 639px) {
-    .card {
-      padding: 14px;
-    }
-  }
-
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-
-  .card-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
-  }
-
-  .card-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* Category Group Cards on Overview */
-  .group-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .group-stack { display: flex; flex-direction: column; gap: 12px; }
 
   .group-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 15px;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.12s, background 0.15s;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 15px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
   }
-
-  .group-box:hover {
-    border-color: var(--accent);
-    background: var(--surface-hover);
-  }
-
-  .group-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .group-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .group-amt {
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .group-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
+  .group-box:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .group-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .group-name { font-size: 15px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .group-amt { font-family: var(--mono); font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .group-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .mini-chip {
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
   }
 
   .total-strip {
-    margin-top: 14px;
-    padding: 13px 15px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 800;
-    font-size: 14.5px;
+    margin-top: 14px; padding: 13px 15px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 800; font-size: 14.5px;
   }
 
-  /* Account Rows */
-  .acc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .acc-list { display: flex; flex-direction: column; gap: 10px; }
 
   .acc-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 15px;
-    border-radius: 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.14s;
-    min-width: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 15px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.14s; min-width: 0;
   }
-
-  .acc-row:hover {
-    border-color: var(--accent);
-    background: var(--surface-hover);
-  }
-
-  .acc-info {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .acc-name-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .acc-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .acc-note {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 3px;
-  }
-
-  .acc-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .acc-bal {
-    font-family: var(--mono);
-    font-size: 15.5px;
-    font-weight: 800;
-    text-align: right;
-  }
+  .acc-row:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .acc-info { min-width: 0; flex: 1; }
+  .acc-name-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .acc-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .acc-note { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+  .acc-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .acc-bal { font-family: var(--mono); font-size: 15.5px; font-weight: 800; text-align: right; }
 
   .badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; padding: 2px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
-
   .badge-green { background: var(--green-soft); color: var(--green); }
   .badge-red { background: var(--red-soft); color: var(--red); }
   .badge-amber { background: var(--amber-soft); color: var(--amber); }
   .badge-blue { background: var(--accent-soft); color: var(--accent); }
   .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
-  /* Inputs */
   .input {
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 14px;
-    outline: none;
+    width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-family: var(--font); font-size: 14px; outline: none;
   }
+  .input:focus { border-color: var(--accent); }
+  .input-mono { font-family: var(--mono); font-weight: 700; }
 
-  .input:focus {
-    border-color: var(--accent);
-  }
+  .desktop-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  @media (max-width: 767px) { .desktop-table-wrap { display: none; } }
 
-  .input-mono {
-    font-family: var(--mono);
-    font-weight: 700;
-  }
+  .mobile-closings-list { display: none; flex-direction: column; gap: 10px; }
+  @media (max-width: 767px) { .mobile-closings-list { display: flex; } }
 
-  /* Daily Closings Table & Mobile Cards */
-  .desktop-table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-  }
+  .closing-m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+  .closing-m-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .closing-m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; }
+  .closing-m-cell span { display: block; color: var(--text-dim); font-size: 11px; }
+  .closing-m-cell strong { font-family: var(--mono); font-size: 13px; }
 
-  @media (max-width: 767px) {
-    .desktop-table-wrap {
-      display: none;
-    }
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { background: var(--surface-2); color: var(--text-muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
+  td { font-family: var(--mono); }
+  th:first-child, td:first-child { position: sticky; left: 0; text-align: left; font-family: var(--font); font-weight: 700; background: var(--surface); border-right: 1px solid var(--border); }
+  th:first-child { background: var(--surface-2); }
+  tr.total-row td { background: var(--surface-2); font-weight: 800; color: var(--accent); border-top: 2px solid var(--border-strong); }
 
-  .mobile-closings-list {
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  @media (max-width: 767px) {
-    .mobile-closings-list {
-      display: flex;
-    }
-  }
-
-  .closing-m-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px;
-  }
-
-  .closing-m-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .closing-m-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    font-size: 12px;
-  }
-
-  .closing-m-cell span {
-    display: block;
-    color: var(--text-dim);
-    font-size: 11px;
-  }
-
-  .closing-m-cell strong {
-    font-family: var(--mono);
-    font-size: 13px;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-
-  th, td {
-    padding: 10px 12px;
-    text-align: right;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-  }
-
-  th {
-    background: var(--surface-2);
-    color: var(--text-muted);
-    font-weight: 700;
-    font-size: 11.5px;
-    text-transform: uppercase;
-  }
-
-  td {
-    font-family: var(--mono);
-  }
-
-  th:first-child, td:first-child {
-    position: sticky;
-    left: 0;
-    text-align: left;
-    font-family: var(--font);
-    font-weight: 700;
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-  }
-
-  th:first-child {
-    background: var(--surface-2);
-  }
-
-  tr.total-row td {
-    background: var(--surface-2);
-    font-weight: 800;
-    color: var(--accent);
-    border-top: 2px solid var(--border-strong);
-  }
-
-  /* Mobile Bottom Nav Bar */
   .mobile-bottom-nav {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: var(--surface); border-top: 1px solid var(--border);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   }
-
-  @media (max-width: 959px) {
-    .mobile-bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
+  @media (max-width: 959px) { .mobile-bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); } }
 
   .mb-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-family: var(--font);
-    font-size: 10.5px;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 4px 2px;
-    cursor: pointer;
+    border: none; background: transparent; color: var(--text-muted);
+    font-family: var(--font); font-size: 10.5px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 4px 2px; cursor: pointer;
   }
+  .mb-btn.active { color: var(--accent); }
+  .mb-icon { font-size: 17px; }
 
-  .mb-btn.active {
-    color: var(--accent);
-  }
-
-  .mb-icon {
-    font-size: 17px;
-  }
-
-  /* Overlays */
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(3px);
-    z-index: 65;
-    display: none;
-  }
-
-  .backdrop.open {
-    display: block;
-  }
+  .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px); z-index: 65; display: none; }
+  .backdrop.open { display: block; }
 
   .drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-width: 500px;
-    background: var(--surface);
-    border-left: 1px solid var(--border-strong);
-    z-index: 90;
-    display: flex;
-    flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 500px;
+    background: var(--surface); border-left: 1px solid var(--border-strong);
+    z-index: 90; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
-
-  .drawer.open {
-    transform: translateX(0);
-  }
+  .drawer.open { transform: translateX(0); }
 
   @media (max-width: 639px) {
     .drawer {
-      max-width: 100%;
-      top: 6dvh;
-      border-left: none;
-      border-top: 1px solid var(--border-strong);
-      border-radius: 18px 18px 0 0;
+      max-width: 100%; top: 6dvh; border-left: none;
+      border-top: 1px solid var(--border-strong); border-radius: 18px 18px 0 0;
       transform: translateY(100%);
     }
-    .drawer.open {
-      transform: translateY(0);
-    }
+    .drawer.open { transform: translateY(0); }
   }
 
-  .drawer-head {
-    padding: 18px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .drawer-body {
-    padding: 18px;
-    overflow-y: auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+  .drawer-head { padding: 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .drawer-body { padding: 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
 
   .modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% - 24px);
-    max-width: 580px;
-    max-height: 90dvh;
-    overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    padding: 20px;
-    z-index: 95;
-    box-shadow: var(--shadow-md);
-    display: none;
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: calc(100% - 24px); max-width: 580px; max-height: 90dvh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: var(--radius); padding: 20px; z-index: 95;
+    box-shadow: var(--shadow-md); display: none;
   }
+  .modal.open { display: block; }
 
-  .modal.open {
-    display: block;
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  @media (max-width: 480px) {
-    .form-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 480px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 
   .tx-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 11px 12px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
   }
-
-  .tx-desc {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .tx-date {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .audit-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 5px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 12px;
-  }
-
-  .audit-line:last-child {
-    border-bottom: none;
-  }
+  .tx-desc { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .tx-date { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .audit-line { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12px; }
+  .audit-line:last-child { border-bottom: none; }
 
   .toast {
-    position: fixed;
-    bottom: 82px;
-    left: 50%;
-    transform: translateX(-50%) translateY(16px);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    z-index: 120;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.2s;
-    max-width: calc(100vw - 24px);
-    text-align: center;
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(16px);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; z-index: 120; opacity: 0; pointer-events: none;
+    transition: all 0.2s; max-width: calc(100vw - 24px); text-align: center;
   }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  body.role-viewer .admin-only {
-    display: none !important;
-  }
+  body.role-viewer .admin-only { display: none !important; }
 
   .c-green { color: var(--green); }
   .c-red { color: var(--red); }
@@ -1210,28 +528,23 @@
 </head>
 <body>
 
-<!-- Role-Based Login Gate -->
 <div class="login-gate" id="loginGate">
   <div class="login-card">
     <div class="login-badge">Zarrar Shaheed Road Branch</div>
     <h1>S.A. Medicine Inventory System</h1>
-    <p>Fazal Deen Pharmacy — Enter your access PIN to continue.</p>
+    <p>Fazal Deen Pharmacy — Enter your access password to continue.</p>
     <form id="loginForm" onsubmit="return handleLoginSubmit(event)" autocomplete="off">
       <div class="pin-wrap">
-        <input type="password" id="passInput" class="login-input" placeholder="Enter PIN" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus />
-        <button type="button" class="pin-eye-btn" onclick="togglePinVisibility()" title="Show / Hide PIN" aria-label="Show or hide PIN">👁</button>
+        <input type="password" id="passInput" class="login-input" placeholder="Enter password" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus />
+        <button type="button" class="pin-eye-btn" onclick="togglePinVisibility()" title="Show / Hide" aria-label="Show or hide password">👁</button>
       </div>
-      <div class="login-err" id="loginError">Incorrect PIN. Try again.</div>
+      <div class="login-err" id="loginError">Incorrect password. Try again.</div>
       <button type="submit" class="btn btn-primary" style="width:100%; min-height:46px; font-size:15px;">Unlock Ledger</button>
     </form>
-    <div id="jsReadyHint" style="margin-top:14px; font-size:11.5px; color:#f59e0b;">
-      If tapping Unlock does nothing, open this file in Chrome/Edge or via your GitHub Pages link (built-in file viewers disable scripts).
-    </div>
   </div>
 </div>
 
 <div class="layout">
-  <!-- Side Navigation Menu -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-header">
       <div class="sb-brand">
@@ -1285,30 +598,29 @@
         <button class="sb-btn admin-only" onclick="pushToCloud(false)">☁ Backup Now</button>
         <button class="sb-btn" onclick="pullFromCloud(false)">🔄 Pull Drive</button>
       </div>
-      <div class="sb-tools-row">
-        <button class="sb-btn admin-only" onclick="openSlipImportModal()">📥 Slip Import</button>
+      <div class="sb-tools-row admin-only">
+        <button class="sb-btn" onclick="openSlipImportModal()">📥 Slip Import</button>
         <button class="sb-btn" onclick="exportJSON()">⬇ Export JSON</button>
       </div>
       <div class="sb-tools-row">
         <button class="sb-btn admin-only" onclick="openSettingsModal()">⚙ Settings</button>
         <button class="sb-btn" onclick="lockApp()">🔒 Lock</button>
       </div>
-      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to 15-12-2026 Baseline</button>
+      <button class="sb-btn admin-only" style="color:#fda4af;" onclick="resetDefaultData()">↺ Reset to Baseline</button>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
   <div class="main-wrap">
     <header class="topbar">
       <div class="topbar-left">
         <button class="menu-trigger" onclick="openSidebar()" aria-label="Open Menu">☰</button>
         <div class="page-heading">
           <div class="page-title" id="headerTitle">Overview & Valuation</div>
-          <div class="page-subtitle" id="headerSub">Reconciled through 14-Dec-2026 • Matches 15-12-026 sheet & 14-day register</div>
+          <div class="page-subtitle" id="headerSub">Fazal Deen Pharmacy • Zarrar Shaheed Road</div>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="badge badge-green" id="viewerBadge" style="display:none;">👁️ Read-Only (Haji Sahab)</span>
+        <span class="badge badge-green" id="viewerBadge" style="display:none;">👁️ Read-Only</span>
         <button class="btn btn-green btn-sm" onclick="pullFromCloud(false)" title="Sync Latest Data from Drive">↻ Latest</button>
         <button class="btn btn-amber btn-sm admin-only" onclick="openSlipImportModal()" title="Import Daily Closing Slip JSON">📥 Slip</button>
         <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Daylight / Dark Mode">🌙</button>
@@ -1317,13 +629,12 @@
     </header>
 
     <main class="content">
-      <!-- VIEW 1: CLEAN EXECUTIVE OVERVIEW -->
       <section class="view-section active" id="view-overview">
         <div class="hero-banner">
           <div>
             <div class="hero-kicker">Net Capital Position (Assets − Capital & Liabilities)</div>
-            <div class="hero-number" id="heroNetVal">Rs. 4,003,046</div>
-            <div class="hero-sub" id="heroNetSub">Includes Rs. 7,407,935 Stock in Hand • Tap any category below to inspect</div>
+            <div class="hero-number" id="heroNetVal">Rs. 0</div>
+            <div class="hero-sub" id="heroNetSub">Tap any category below to inspect</div>
           </div>
 
           <div class="stock-card-inline">
@@ -1336,7 +647,6 @@
         </div>
 
         <div class="bs-grid">
-          <!-- Left Column: Grouped Assets -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -1344,16 +654,13 @@
                 <div class="card-desc">Tap any group below to view individual accounts</div>
               </div>
             </div>
-
             <div class="group-stack" id="overviewAssetGroups"></div>
-
             <div class="total-strip" style="background:var(--green-soft); color:var(--green);">
               <span>Total Assets</span>
               <span style="font-family:var(--mono);" id="ovTotalAssets">Rs. 0</span>
             </div>
           </div>
 
-          <!-- Right Column: Grouped Capital & Liabilities -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -1361,9 +668,7 @@
                 <div class="card-desc">Tap any group below to inspect supplier or owner ledgers</div>
               </div>
             </div>
-
             <div class="group-stack" id="overviewLiabilityGroups"></div>
-
             <div class="total-strip" style="background:var(--red-soft); color:var(--red);">
               <span>Total Capital & Liabilities</span>
               <span style="font-family:var(--mono);" id="ovTotalLiabilities">Rs. 0</span>
@@ -1372,13 +677,12 @@
         </div>
       </section>
 
-      <!-- VIEW 2: CASH & BANK WALLETS -->
       <section class="view-section" id="view-wallets">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">Cash, Bank & Active Expenses</div>
-              <div class="card-desc">HBL (showing both Gross without 2% & Net after 2%), JazzCash, Cash & Active Expenses</div>
+              <div class="card-desc">HBL (Gross & Net after 2%), JazzCash, Cash & Active Expenses</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openQuickEntry('hbl')">+ Add Wallet Entry</button>
           </div>
@@ -1390,26 +694,24 @@
         </div>
       </section>
 
-      <!-- VIEW 3: HAJI SAHAB (OWNER) -->
       <section class="view-section" id="view-owner">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">Haji Sahab — Owner Capital Ledger</div>
-              <div class="card-desc">Tap the card below to view the full statement or add entries</div>
+              <div class="card-desc">Tap the card below to view the full statement</div>
             </div>
           </div>
           <div class="acc-list" id="list-owner"></div>
         </div>
       </section>
 
-      <!-- VIEW 4: CREDIT SUPPLIERS -->
       <section class="view-section" id="view-credit">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">Credit Suppliers (Payable)</div>
-              <div class="card-desc">Risen (Milk), Sadaan Traders, Wasi Bhai & Syed & Sons Surgical (Matches Rs. 851,283)</div>
+              <div class="card-desc">Credit supplier accounts and running balances</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('credit')">+ Add Supplier</button>
           </div>
@@ -1421,13 +723,12 @@
         </div>
       </section>
 
-      <!-- VIEW 5: SALE-BASE ACCOUNTS -->
       <section class="view-section" id="view-salebase">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">Sale-Base Accounts (Payable)</div>
-              <div class="card-desc">Matches 15-12-026 sheet (Rs. 110,573)</div>
+              <div class="card-desc">Search and inspect sale-base company balances</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('salebase')">+ Add Company</button>
           </div>
@@ -1442,14 +743,13 @@
         </div>
       </section>
 
-      <!-- VIEW 6: STAFF & CHAMAN -->
       <section class="view-section" id="view-staff">
         <div class="bs-grid">
           <div class="card">
             <div class="card-head">
               <div>
                 <div class="card-title">Chaman Account</div>
-                <div class="card-desc">Auto-linked with Daily Closings (Matches Rs. 6,971)</div>
+                <div class="card-desc">Auto-linked with Daily Closings</div>
               </div>
             </div>
             <div class="acc-list" id="list-chaman"></div>
@@ -1459,7 +759,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">Staff Advances & Memos</div>
-                <div class="card-desc">Tap any person to view or record advances (Matches Rs. 35,922)</div>
+                <div class="card-desc">Tap any person to view advances</div>
               </div>
               <button class="btn btn-primary btn-sm admin-only" onclick="openNewAccountModal('staff')">+ Add Staff</button>
             </div>
@@ -1472,18 +772,16 @@
         </div>
       </section>
 
-      <!-- VIEW 7: DAILY CLOSINGS -->
       <section class="view-section" id="view-closings">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Daily Closing Register (01-Dec to 14-Dec-2026)</div>
+              <div class="card-title">Daily Closing Register</div>
               <div class="card-desc">Cash Till = Total Sale − HBL Gross − JazzCash − Chaman − Staff − Exp − C.P. − Drawer Purch</div>
             </div>
             <button class="btn btn-primary btn-sm admin-only" onclick="openClosingModal()">+ Log Closing</button>
           </div>
 
-          <!-- Desktop Table -->
           <div class="desktop-table-wrap">
             <table>
               <thead>
@@ -1505,7 +803,6 @@
             </table>
           </div>
 
-          <!-- Mobile Card Stack -->
           <div class="mobile-closings-list" id="closingsMobileList"></div>
         </div>
       </section>
@@ -1513,7 +810,6 @@
   </div>
 </div>
 
-<!-- Mobile Bottom Quick Navigation -->
 <nav class="mobile-bottom-nav">
   <button class="mb-btn active" data-view="overview" onclick="goView('overview')">
     <span class="mb-icon">📊</span><span>Overview</span>
@@ -1532,10 +828,8 @@
   </button>
 </nav>
 
-<!-- Shared Backdrop -->
 <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
 
-<!-- Account Detail Drawer -->
 <aside class="drawer" id="accountDrawer">
   <div class="drawer-head">
     <div style="min-width:0;">
@@ -1587,7 +881,6 @@
   </div>
 </aside>
 
-<!-- Quick Entry Modal -->
 <div class="modal" id="quickEntryModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
     <h3 style="font-size:17px; font-weight:800;">New Ledger Entry</h3>
@@ -1598,10 +891,7 @@
     <select id="qeAccount" class="input"></select>
   </div>
   <div class="form-grid">
-    <div class="field">
-      <label>Date</label>
-      <input type="date" id="qeDate" class="input" />
-    </div>
+    <div class="field"><label>Date</label><input type="date" id="qeDate" class="input" /></div>
     <div class="field">
       <label>Action</label>
       <select id="qeType" class="input">
@@ -1609,14 +899,8 @@
         <option value="out">− Deduct / Payment</option>
       </select>
     </div>
-    <div class="field">
-      <label>Amount (Rs.)</label>
-      <input type="number" id="qeAmount" class="input input-mono" placeholder="0" />
-    </div>
-    <div class="field">
-      <label>Tag</label>
-      <input type="text" id="qeTag" class="input" placeholder="e.g. Payment" />
-    </div>
+    <div class="field"><label>Amount (Rs.)</label><input type="number" id="qeAmount" class="input input-mono" placeholder="0" /></div>
+    <div class="field"><label>Tag</label><input type="text" id="qeTag" class="input" placeholder="e.g. Payment" /></div>
   </div>
   <div class="field" style="margin-top:10px;">
     <label>Description</label>
@@ -1625,7 +909,6 @@
   <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitQuickEntry()">Save Entry</button>
 </div>
 
-<!-- Add New Account Modal -->
 <div class="modal" id="newAccountModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
     <h3 id="newAccModalTitle" style="font-size:17px; font-weight:800;">Add Account</h3>
@@ -1637,14 +920,8 @@
     <input type="text" id="newAccName" class="input" placeholder="Enter name..." />
   </div>
   <div class="form-grid">
-    <div class="field">
-      <label>Opening Balance (Rs.)</label>
-      <input type="number" id="newAccBal" class="input input-mono" placeholder="0" />
-    </div>
-    <div class="field">
-      <label>Date</label>
-      <input type="date" id="newAccDate" class="input" />
-    </div>
+    <div class="field"><label>Opening Balance (Rs.)</label><input type="number" id="newAccBal" class="input input-mono" placeholder="0" /></div>
+    <div class="field"><label>Date</label><input type="date" id="newAccDate" class="input" /></div>
   </div>
   <div class="field" style="margin-top:10px;">
     <label>Note</label>
@@ -1653,7 +930,6 @@
   <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitNewAccount()">Create Account</button>
 </div>
 
-<!-- Log Daily Closing Modal -->
 <div class="modal" id="closingModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
     <h3 style="font-size:17px; font-weight:800;">Log Daily Closing</h3>
@@ -1682,7 +958,6 @@
   <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitClosing()">Save Daily Closing</button>
 </div>
 
-<!-- Smart Universal JSON Slip & Backup Importer Modal -->
 <div class="modal" id="slipImportModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
     <h3 style="font-size:17px; font-weight:800;">Universal Nightly Slip & Backup Importer</h3>
@@ -1698,14 +973,13 @@
     </label>
     <button type="button" class="btn btn-sm" onclick="insertSampleSlipTemplate()">📋 Load Nightly Template</button>
   </div>
-  <textarea id="slipImportText" class="input input-mono" rows="8" style="font-size:12px; min-height:150px;" placeholder='Paste nightly slip JSON here...' oninput="previewSlipImport()"></textarea>
+  <textarea id="slipImportText" class="input input-mono" rows="8" style="font-size:12px; min-height:150px;" placeholder="Paste nightly slip JSON here..." oninput="previewSlipImport()"></textarea>
   <div id="slipImportPreview" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:12.5px; color:var(--text-muted);">
     Waiting for JSON input...
   </div>
   <button class="btn btn-primary" id="applySlipImportBtn" style="width:100%; margin-top:12px;" disabled onclick="applySlipImport()">Confirm, Post & Sync to Google Drive</button>
 </div>
 
-<!-- Cloud & Security Settings Modal -->
 <div class="modal" id="settingsModal">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
     <h3 style="font-size:17px; font-weight:800;">Cloud Sync & Access Settings</h3>
@@ -1721,18 +995,18 @@
   </div>
 
   <div style="border-top:1px solid var(--border); padding-top:14px;">
-    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Change Access PINs (This Device)</div>
+    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Change Access Passwords (This Device)</div>
     <div class="form-grid">
       <div class="field">
-        <label>New Admin PIN</label>
-        <input type="text" id="newAdminPass" class="input" placeholder="Default: fdp2026" />
+        <label>New Admin Password</label>
+        <input type="password" id="newAdminPass" class="input" placeholder="Enter new admin password" />
       </div>
       <div class="field">
-        <label>New Viewer PIN</label>
-        <input type="text" id="newViewerPass" class="input" placeholder="Default: haji2026" />
+        <label>New Viewer Password</label>
+        <input type="password" id="newViewerPass" class="input" placeholder="Enter new viewer password" />
       </div>
     </div>
-    <button class="btn btn-sm" style="width:100%; margin-top:10px;" onclick="updatePasswords()">Update PINs</button>
+    <button class="btn btn-sm" style="width:100%; margin-top:10px;" onclick="updatePasswords()">Update Passwords</button>
   </div>
 </div>
 
@@ -1751,7 +1025,7 @@ const INITIAL_DATA = {
     "branch": "Zarrar Shaheed Road Branch",
     "company": "S.A. Medicines",
     "version": "V12-Reconciled",
-    "lastReconciled": "15-12-026 (Through 14-Dec-2026 Closing)"
+    "lastReconciled": "15-12-2026 (Through 14-Dec-2026 Closing)"
   },
   "stockInHand": 7407935,
   "accounts": [
@@ -1761,7 +1035,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Bank (Gross & -2%)",
-      "note": "Reconciled through 14-Dec (15-12-026 sheet: Rs. 1,464,398 Gross)",
+      "note": "Reconciled through 14-Dec",
       "txs": [
         { "id": "h0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 736156, "netAmount": 736156, "tag": "Opening" },
         { "id": "h1", "date": "2026-12-01", "desc": "Daily Closing HBL (Gross: 61,667 | After 2% Fee: 60,434 | Fee: -1,233)", "type": "in", "amount": 61667, "netAmount": 60434, "tag": "Closing" },
@@ -1786,7 +1060,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Mobile Wallet",
-      "note": "Matches 15-12-026 sheet balance (Rs. 68,013)",
+      "note": "Reconciled through 14-Dec",
       "txs": [
         { "id": "j0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 128555, "tag": "Opening" },
         { "id": "j1", "date": "2026-12-01", "desc": "Daily Closing JazzCash POS (01-12-26)", "type": "in", "amount": 51631, "tag": "Closing" },
@@ -1819,7 +1093,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Cash",
-      "note": "14-Dec Purchase Closing Bal (19,101) + Evening Cash Till (140,257) = Rs. 159,358",
+      "note": "Reconciled through 14-Dec",
       "txs": [
         { "id": "pc08", "date": "2026-12-08", "desc": "08-Dec Closing Cash Pool (110,829 + 42,450)", "type": "in", "amount": 153279, "tag": "Sales Cash" },
         { "id": "pc09u", "date": "2026-12-09", "desc": "08-Dec Cash Pool Used in 09/12/26 Purchase Summary", "type": "out", "amount": 153279, "tag": "Purchase" },
@@ -1829,13 +1103,13 @@ const INITIAL_DATA = {
         { "id": "pc11u", "date": "2026-12-11", "desc": "10-Dec Cash Used in 11/12/26 Purchase Summary", "type": "out", "amount": 149453, "tag": "Purchase" },
         { "id": "pc11a", "date": "2026-12-11", "desc": "11-Dec Daily Sales Closing Cash Till (95,080 + 46,572)", "type": "in", "amount": 141652, "tag": "Sales Cash" },
         { "id": "pc11b", "date": "2026-12-11", "desc": "11-Dec Purchase Drawer Closing Balance (174,147 − 171,873)", "type": "in", "amount": 2274, "tag": "Drawer Bal" },
-        { "id": "tx_12dec_cash_deploy", "date": "2026-12-12", "desc": "11-Dec Cash Pool Deployed into 12-Dec Cash Purchases (Rs. 301,939 total cash purch)", "type": "out", "amount": 143926, "tag": "Purchase Pool" },
+        { "id": "tx_12dec_cash_deploy", "date": "2026-12-12", "desc": "11-Dec Cash Pool Deployed into 12-Dec Cash Purchases", "type": "out", "amount": 143926, "tag": "Purchase Pool" },
         { "id": "tx_12dec_cash_till", "date": "2026-12-12", "desc": "12-Dec Evening Physical Cash Till", "type": "in", "amount": 92731, "tag": "Closing" },
         { "id": "tx_12dec_cash_cp", "date": "2026-12-12", "desc": "12-Dec Closing Balance (C.P.)", "type": "in", "amount": 26827, "tag": "Closing" },
         { "id": "tx_13dec_cash_till", "date": "2026-12-13", "desc": "13-Dec Evening Physical Cash Till", "type": "in", "amount": 148227, "tag": "Closing" },
-        { "id": "tx_14dec_cash_deploy", "date": "2026-12-14", "desc": "12-Dec (119,558) + 13-Dec (148,227) Cash Pool Used in 14-Dec Purchases", "type": "out", "amount": 267785, "tag": "Purchase Pool" },
+        { "id": "tx_14dec_cash_deploy", "date": "2026-12-14", "desc": "12-Dec + 13-Dec Cash Pool Used in 14-Dec Purchases", "type": "out", "amount": 267785, "tag": "Purchase Pool" },
         { "id": "tx_14dec_cash_till", "date": "2026-12-14", "desc": "14-Dec Evening Cash Till (77,410 + 62,847)", "type": "in", "amount": 140257, "tag": "Closing" },
-        { "id": "tx_14dec_cash_cp", "date": "2026-12-14", "desc": "14-Dec Purchase Summary Closing Balance (365,555 − 346,454)", "type": "in", "amount": 19101, "tag": "Drawer Bal" }
+        { "id": "tx_14dec_cash_cp", "date": "2026-12-14", "desc": "14-Dec Purchase Summary Closing Balance", "type": "in", "amount": 19101, "tag": "Drawer Bal" }
       ]
     },
     {
@@ -1844,7 +1118,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "wallet",
       "badge": "Expense",
-      "note": "Exact match to 12-12-026 sheet (Rs. 3,817); Rs. 105,720 prior expenses settled with Haji Sahab",
+      "note": "Reconciled pool",
       "txs": [
         { "id": "ex1", "date": "2026-12-01", "desc": "Printer Repairing (01-12-26 Daily Slip)", "type": "in", "amount": 1700, "tag": "Repair" },
         { "id": "ex2", "date": "2026-12-06", "desc": "Shopping Bags Expense (06-12-26 Daily Slip)", "type": "in", "amount": 700, "tag": "Supplies" },
@@ -1859,7 +1133,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "chaman",
       "badge": "Recoverable",
-      "note": "Auto-linked with Daily Closings (Matches 15-12-026 sheet: Rs. 6,971)",
+      "note": "Auto-linked with Daily Closings",
       "txs": [
         { "id": "ch0", "date": "2026-11-30", "desc": "Opening Reconciled Balance (Pre-Dec-01)", "type": "in", "amount": 24183, "tag": "Opening" },
         { "id": "ch1", "date": "2026-12-01", "desc": "Daily Closing Chaman (01-12-26)", "type": "in", "amount": 1008, "tag": "Closing" },
@@ -1869,7 +1143,7 @@ const INITIAL_DATA = {
         { "id": "ch5", "date": "2026-12-05", "desc": "Daily Closing Chaman (05-12-26)", "type": "in", "amount": 220, "tag": "Closing" },
         { "id": "ch6", "date": "2026-12-06", "desc": "Daily Closing Chaman (06-12-26)", "type": "in", "amount": 1209, "tag": "Closing" },
         { "id": "ch7", "date": "2026-12-07", "desc": "Daily Closing Chaman (07-12-26)", "type": "in", "amount": 659, "tag": "Closing" },
-        { "id": "ch8", "date": "2026-12-07", "desc": "Payment Settled by Chaman (Verified Net Rem: Rs. 2,088)", "type": "out", "amount": 26260, "tag": "Settled" },
+        { "id": "ch8", "date": "2026-12-07", "desc": "Payment Settled by Chaman", "type": "out", "amount": 26260, "tag": "Settled" },
         { "id": "ch9", "date": "2026-12-08", "desc": "Daily Closing Chaman (08-12-26 Slip)", "type": "in", "amount": 380, "tag": "Closing" },
         { "id": "ch10", "date": "2026-12-09", "desc": "Daily Closing Chaman (09-12-26 Slip)", "type": "in", "amount": 588, "tag": "Closing" },
         { "id": "ch11", "date": "2026-12-10", "desc": "Daily Closing Chaman (10-12-26 Slip)", "type": "in", "amount": 640, "tag": "Closing" },
@@ -1885,7 +1159,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 02, 03, 04, 07, 08, 09, 11 & 12-Dec daily slips (Rs. 21,034)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "az1", "date": "2026-12-02", "desc": "Daily Slip Advance (02-12-26)", "type": "in", "amount": 1774, "tag": "Advance" },
         { "id": "az2", "date": "2026-12-03", "desc": "Daily Slip Advance (03-12-26)", "type": "in", "amount": 930, "tag": "Advance" },
@@ -1903,10 +1177,8 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "07-Dec daily slip advance",
-      "txs": [
-        { "id": "zn1", "date": "2026-12-07", "desc": "Daily Slip Advance (07-12-26)", "type": "in", "amount": 3000, "tag": "Advance" }
-      ]
+      "note": "Daily slip advance",
+      "txs": [{ "id": "zn1", "date": "2026-12-07", "desc": "Daily Slip Advance (07-12-26)", "type": "in", "amount": 3000, "tag": "Advance" }]
     },
     {
       "id": "staff_abr",
@@ -1914,7 +1186,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 02, 04, 06, 07, 09, 10 & 12-Dec daily slips (Rs. 3,825)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "ab1", "date": "2026-12-02", "desc": "Daily Slip Advance (02-12-26)", "type": "in", "amount": 220, "tag": "Advance" },
         { "id": "ab2", "date": "2026-12-04", "desc": "Daily Slip Advance (04-12-26)", "type": "in", "amount": 2000, "tag": "Advance" },
@@ -1931,7 +1203,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 08-Dec & 10-Dec daily slips (Rs. 1,050)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "hs1", "date": "2026-12-08", "desc": "Daily Slip Advance (08-12-26)", "type": "in", "amount": 620, "tag": "Advance" },
         { "id": "hs2", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 430, "tag": "Advance" }
@@ -1943,7 +1215,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "05-Dec (490) + 13-Dec (233) advances (Rs. 723)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "sl1", "date": "2026-12-05", "desc": "Daily Slip Advance (05-12-26)", "type": "in", "amount": 490, "tag": "Advance" },
         { "id": "tx_1797243864529", "date": "2026-12-13", "desc": "Addition (2026-12-13)", "type": "in", "amount": 233, "tag": "Addition" }
@@ -1955,7 +1227,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "Itemized across 06, 08, 11, 12 & 14-Dec daily slips (Rs. 3,040)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "bl1", "date": "2026-12-06", "desc": "Daily Slip Advance (06-12-26)", "type": "in", "amount": 190, "tag": "Advance" },
         { "id": "bl2", "date": "2026-12-08", "desc": "Daily Slip Advance (08-12-26)", "type": "in", "amount": 130, "tag": "Advance" },
@@ -1970,10 +1242,8 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "10-Dec daily slip shop till advance (Rs. 660)",
-      "txs": [
-        { "id": "hbt1", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 660, "tag": "Advance" }
-      ]
+      "note": "Daily slip advance",
+      "txs": [{ "id": "hbt1", "date": "2026-12-10", "desc": "Daily Slip Advance (10-12-26)", "type": "in", "amount": 660, "tag": "Advance" }]
     },
     {
       "id": "staff_hasib",
@@ -1981,7 +1251,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Staff",
-      "note": "11-Dec (280) + 14-Dec (1,250) daily slip advances (13-Dec 1,060 logged under memo)",
+      "note": "Daily slip advances",
       "txs": [
         { "id": "hsb1", "date": "2026-12-11", "desc": "Daily Slip Advance (11-12-26)", "type": "in", "amount": 280, "tag": "Advance" },
         { "id": "tx_14dec_hasib", "date": "2026-12-14", "desc": "14-Dec Closing Slip Advance", "type": "in", "amount": 1250, "tag": "Closing" }
@@ -1993,7 +1263,7 @@ const INITIAL_DATA = {
       "category": "asset",
       "group": "staff",
       "badge": "Owner Memo",
-      "note": "Rs. 20,000 paid directly by Haji Sahab (excluded from shop cash till)",
+      "note": "Excluded from shop cash till",
       "txs": [
         { "id": "hb1", "date": "2026-12-07", "desc": "Memo: Rs. 20,000 paid directly by Haji Sahab (excluded from shop till)", "type": "in", "amount": 0, "tag": "Memo" },
         { "id": "tx_1797243834713", "date": "2026-12-13", "desc": "Addition (2026-12-13)", "type": "in", "amount": 1060, "tag": "Addition" }
@@ -2005,14 +1275,14 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "owner",
       "badge": "Owner",
-      "note": "Reconciled through 14-Dec (Matches 15-12-026 sheet: Rs. 4,181,512)",
+      "note": "Reconciled through 14-Dec",
       "txs": [
         { "id": "ow1", "date": "2026-11-29", "desc": "Verified Owner Total (29-Nov-2026)", "type": "in", "amount": 3659981, "tag": "Verified" },
         { "id": "ow2", "date": "2026-12-03", "desc": "Cash Injected on 03/12/26 Purchase Slip", "type": "in", "amount": 162107, "tag": "Addition" },
-        { "id": "ow3", "date": "2026-12-05", "desc": "Cash Injected on 05/12/26 Purchase Slip (Subtotal: 4,001,514)", "type": "in", "amount": 179426, "tag": "Addition" },
+        { "id": "ow3", "date": "2026-12-05", "desc": "Cash Injected on 05/12/26 Purchase Slip", "type": "in", "amount": 179426, "tag": "Addition" },
         { "id": "ow4", "date": "2026-12-07", "desc": "Settled Expenses Deduction (07-Dec-2026)", "type": "out", "amount": 105720, "tag": "Expense Adj." },
         { "id": "ow5", "date": "2026-12-10", "desc": "Cash Injected on 10/12/26 Purchase Slip", "type": "in", "amount": 151987, "tag": "Addition" },
-        { "id": "tx_12dec_haji", "date": "2026-12-12", "desc": "12-Dec Cash Received from Haji Sahab (Purchase Pool Support)", "type": "in", "amount": 133731, "tag": "Cash Injection" }
+        { "id": "tx_12dec_haji", "date": "2026-12-12", "desc": "12-Dec Cash Received from Haji Sahab", "type": "in", "amount": 133731, "tag": "Cash Injection" }
       ]
     },
     {
@@ -2021,22 +1291,22 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "Reconciled through 14-Dec incl. #10769 / #1180440 (+35,791) = Rs. 714,926",
+      "note": "Reconciled through 14-Dec",
       "txs": [
-        { "id": "rs0", "date": "2026-11-15", "desc": "Previous Balance Settled (Rs. 690,986 closed on 15-Nov-2026)", "type": "in", "amount": 0, "tag": "Settled" },
+        { "id": "rs0", "date": "2026-11-15", "desc": "Previous Balance Settled", "type": "in", "amount": 0, "tag": "Settled" },
         { "id": "rs1", "date": "2026-11-17", "desc": "Milk Credit Invoice (17-11-2026)", "type": "in", "amount": 82839, "tag": "Nov Credit" },
-        { "id": "rs2", "date": "2026-11-20", "desc": "Milk Credit Invoices (20-11-2026: 45,091 + 16,525)", "type": "in", "amount": 61616, "tag": "Nov Credit" },
+        { "id": "rs2", "date": "2026-11-20", "desc": "Milk Credit Invoices (20-11-2026)", "type": "in", "amount": 61616, "tag": "Nov Credit" },
         { "id": "rs3", "date": "2026-11-25", "desc": "Milk Credit Invoice (25-11-2026)", "type": "in", "amount": 83668, "tag": "Nov Credit" },
         { "id": "rs4", "date": "2026-11-27", "desc": "Milk Credit Invoice (27-11-2026)", "type": "in", "amount": 14491, "tag": "Nov Credit" },
-        { "id": "rs5", "date": "2026-11-30", "desc": "Milk Credit Invoice (30-11-2026 | Nov Subtotal: 296,700)", "type": "in", "amount": 54086, "tag": "Nov Credit" },
-        { "id": "rs6", "date": "2026-12-01", "desc": "Milk Credit Invoice (01-12-2026 Purchase Slip)", "type": "in", "amount": 28256, "tag": "Dec Credit" },
-        { "id": "rs7", "date": "2026-12-02", "desc": "Milk Credit Invoice #1616708 (02-12-2026 Purchase Slip)", "type": "in", "amount": 16237, "tag": "Dec Credit" },
-        { "id": "rs8", "date": "2026-12-04", "desc": "Milk Credit Invoice #1165565 (04-12-2026 Purchase Slip)", "type": "in", "amount": 42736, "tag": "Dec Credit" },
-        { "id": "rs9", "date": "2026-12-07", "desc": "Milk Credit Invoice #1170279 (07-12-2026 Purchase Slip)", "type": "in", "amount": 88562, "tag": "Dec Credit" },
+        { "id": "rs5", "date": "2026-11-30", "desc": "Milk Credit Invoice (30-11-2026)", "type": "in", "amount": 54086, "tag": "Nov Credit" },
+        { "id": "rs6", "date": "2026-12-01", "desc": "Milk Credit Invoice (01-12-2026)", "type": "in", "amount": 28256, "tag": "Dec Credit" },
+        { "id": "rs7", "date": "2026-12-02", "desc": "Milk Credit Invoice #1616708", "type": "in", "amount": 16237, "tag": "Dec Credit" },
+        { "id": "rs8", "date": "2026-12-04", "desc": "Milk Credit Invoice #1165565", "type": "in", "amount": 42736, "tag": "Dec Credit" },
+        { "id": "rs9", "date": "2026-12-07", "desc": "Milk Credit Invoice #1170279", "type": "in", "amount": 88562, "tag": "Dec Credit" },
         { "id": "rs10", "date": "2026-12-08", "desc": "Valuation Sheet Rounding Reconciliation (+Rs. 3)", "type": "in", "amount": 3, "tag": "Reconciled" },
-        { "id": "rs11", "date": "2026-12-09", "desc": "Milk Credit Invoice #1172957 (09/12/26 Purchase Slip #10692)", "type": "in", "amount": 51946, "tag": "Dec Credit" },
-        { "id": "rs12", "date": "2026-12-10", "desc": "Milk Credit Invoice #1171219 (10/12/26 Purchase Slip #10718)", "type": "in", "amount": 50193, "tag": "Dec Credit" },
-        { "id": "tx_12dec_risen", "date": "2026-12-12", "desc": "12-Dec Credit Purchase Invoice #10740 (Shehr Risen Milk)", "type": "in", "amount": 14681, "tag": "Invoice #10740" },
+        { "id": "rs11", "date": "2026-12-09", "desc": "Milk Credit Invoice #1172957", "type": "in", "amount": 51946, "tag": "Dec Credit" },
+        { "id": "rs12", "date": "2026-12-10", "desc": "Milk Credit Invoice #1171219", "type": "in", "amount": 50193, "tag": "Dec Credit" },
+        { "id": "tx_12dec_risen", "date": "2026-12-12", "desc": "12-Dec Credit Purchase Invoice #10740", "type": "in", "amount": 14681, "tag": "Invoice #10740" },
         { "id": "tx_1797243652676_cred_risen", "date": "2026-12-13", "desc": "Slip Import Credit Purchase (2026-12-13)", "type": "in", "amount": 89821, "tag": "Slip Import" },
         { "id": "tx_1797328974919_cred_risen", "date": "2026-12-14", "desc": "Slip Import Credit Purchase (2026-12-14)", "type": "in", "amount": 35791, "tag": "Slip Import" }
       ]
@@ -2047,13 +1317,13 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "125,864 − 30,000 cleared (14-Dec Purchase Summary) = Rs. 95,864",
+      "note": "Reconciled through 14-Dec",
       "txs": [
         { "id": "sd1", "date": "2026-11-30", "desc": "Previous Credit Balance Payable", "type": "in", "amount": 119182, "tag": "Opening" },
-        { "id": "sd2", "date": "2026-12-01", "desc": "Credit Invoice Added (01-12-2026 Purchase Slip)", "type": "in", "amount": 22676, "tag": "Dec Credit" },
-        { "id": "sd3", "date": "2026-12-01", "desc": "Cash Payment Cleared (01-12-2026 Purchase Slip)", "type": "out", "amount": 50000, "tag": "Payment" },
-        { "id": "sd4", "date": "2026-12-06", "desc": "Credit Invoice #361226 Added (06-12-2026 Purchase Slip)", "type": "in", "amount": 34006, "tag": "Dec Credit" },
-        { "id": "tx_14dec_sadaan_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared (Purchase Summary)", "type": "out", "amount": 30000, "tag": "Payment" }
+        { "id": "sd2", "date": "2026-12-01", "desc": "Credit Invoice Added (01-12-2026)", "type": "in", "amount": 22676, "tag": "Dec Credit" },
+        { "id": "sd3", "date": "2026-12-01", "desc": "Cash Payment Cleared (01-12-2026)", "type": "out", "amount": 50000, "tag": "Payment" },
+        { "id": "sd4", "date": "2026-12-06", "desc": "Credit Invoice #361226 Added", "type": "in", "amount": 34006, "tag": "Dec Credit" },
+        { "id": "tx_14dec_sadaan_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared", "type": "out", "amount": 30000, "tag": "Payment" }
       ]
     },
     {
@@ -2062,15 +1332,15 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "67,770 + 40,493 (13-Dec) − 67,770 cleared (14-Dec) = Rs. 40,493",
+      "note": "Reconciled through 14-Dec",
       "txs": [
-        { "id": "ws1", "date": "2026-12-03", "desc": "Local Purchase Credit #2122026 (03-12-2026 Slip)", "type": "in", "amount": 30411, "tag": "Dec Credit" },
-        { "id": "ws2", "date": "2026-12-06", "desc": "Local Purchase Credit #61226 (06-12-2026 Slip)", "type": "in", "amount": 35378, "tag": "Dec Credit" },
-        { "id": "ws3", "date": "2026-12-07", "desc": "Credit Payment Cleared to Wasi Bhai (07-12-2026 Slip)", "type": "out", "amount": 65789, "tag": "Payment" },
-        { "id": "ws4", "date": "2026-12-07", "desc": "Local Purchase Credit #7122026 (07-12-2026 Slip)", "type": "in", "amount": 1000, "tag": "Dec Credit" },
-        { "id": "ws5", "date": "2026-12-09", "desc": "Local Purchase Credit #9122026 — LP Wan Bhai (09/12/26 Slip #10691)", "type": "in", "amount": 66770, "tag": "Dec Credit" },
+        { "id": "ws1", "date": "2026-12-03", "desc": "Local Purchase Credit #2122026", "type": "in", "amount": 30411, "tag": "Dec Credit" },
+        { "id": "ws2", "date": "2026-12-06", "desc": "Local Purchase Credit #61226", "type": "in", "amount": 35378, "tag": "Dec Credit" },
+        { "id": "ws3", "date": "2026-12-07", "desc": "Credit Payment Cleared", "type": "out", "amount": 65789, "tag": "Payment" },
+        { "id": "ws4", "date": "2026-12-07", "desc": "Local Purchase Credit #7122026", "type": "in", "amount": 1000, "tag": "Dec Credit" },
+        { "id": "ws5", "date": "2026-12-09", "desc": "Local Purchase Credit #9122026", "type": "in", "amount": 66770, "tag": "Dec Credit" },
         { "id": "tx_13dec_wasi_cred", "date": "2026-12-13", "desc": "13-Dec Local Purchase Credit Added", "type": "in", "amount": 40493, "tag": "Dec Credit" },
-        { "id": "tx_14dec_wasi_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared (Purchase Summary)", "type": "out", "amount": 67770, "tag": "Payment" }
+        { "id": "tx_14dec_wasi_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared", "type": "out", "amount": 67770, "tag": "Payment" }
       ]
     },
     {
@@ -2079,12 +1349,12 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "credit",
       "badge": "Credit Payable",
-      "note": "46,572 cleared in full on 14-Dec Purchase Summary = Rs. 0",
+      "note": "Cleared in full on 14-Dec",
       "txs": [
-        { "id": "ssg1", "date": "2026-12-04", "desc": "Credit Invoice #03122026 (04-12-2026 Purchase Slip)", "type": "in", "amount": 34337, "tag": "Dec Credit" },
-        { "id": "ssg2", "date": "2026-12-06", "desc": "Credit Payment Cleared (06-12-2026 Purchase Slip)", "type": "out", "amount": 34337, "tag": "Payment" },
-        { "id": "ssg3", "date": "2026-12-10", "desc": "Credit Invoice #10122026 (10/12/26 Purchase Slip #10714)", "type": "in", "amount": 46572, "tag": "Dec Credit" },
-        { "id": "tx_14dec_syed_surg_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared in Full (Purchase Summary)", "type": "out", "amount": 46572, "tag": "Payment" }
+        { "id": "ssg1", "date": "2026-12-04", "desc": "Credit Invoice #03122026", "type": "in", "amount": 34337, "tag": "Dec Credit" },
+        { "id": "ssg2", "date": "2026-12-06", "desc": "Credit Payment Cleared", "type": "out", "amount": 34337, "tag": "Payment" },
+        { "id": "ssg3", "date": "2026-12-10", "desc": "Credit Invoice #10122026", "type": "in", "amount": 46572, "tag": "Dec Credit" },
+        { "id": "tx_14dec_syed_surg_pay", "date": "2026-12-14", "desc": "14-Dec Credit Payment Cleared in Full", "type": "out", "amount": 46572, "tag": "Payment" }
       ]
     },
     {
@@ -2093,30 +1363,28 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "Sale-Base",
-      "note": "24-Nov entry (46,730) — erroneous 27-Nov 34,461 erased; exact match to 09-12-026 sheet",
-      "txs": [
-        { "id": "sbs1", "date": "2026-11-24", "desc": "Sale-Base Stock Received (24-11-2026)", "type": "in", "amount": 46730, "tag": "Sale-Base" }
-      ]
+      "note": "24-Nov entry",
+      "txs": [{ "id": "sbs1", "date": "2026-11-24", "desc": "Sale-Base Stock Received (24-11-2026)", "type": "in", "amount": 46730, "tag": "Sale-Base" }]
     },
     {
       "id": "sb_older_pool",
       "name": "Earlier Sale-Base Running Pool (Up to 16-Oct)",
       "category": "liability",
       "group": "salebase",
-      "badge": "On Hold (Sort Tomorrow)",
-      "note": "Running pool (47,564 − 1,298 Sale-Base clear on 14-Dec = Rs. 46,266)",
+      "badge": "On Hold",
+      "note": "Running pool",
       "txs": [
         { "id": "sbp1", "date": "2026-08-25", "desc": "Brought Forward Running Pool (Mar–Aug 2026)", "type": "in", "amount": 125068, "tag": "Day Book" },
         { "id": "sbp2", "date": "2026-09-09", "desc": "Paid Invoice (09-09-2026)", "type": "out", "amount": 5130, "tag": "Paid" },
-        { "id": "sbp3", "date": "2026-09-21", "desc": "Farhat Ali / Sami (863 + 222)", "type": "in", "amount": 1085, "tag": "Receipt" },
+        { "id": "sbp3", "date": "2026-09-21", "desc": "Farhat Ali / Sami", "type": "in", "amount": 1085, "tag": "Receipt" },
         { "id": "sbp4", "date": "2026-09-24", "desc": "Sirona Health", "type": "in", "amount": 1236, "tag": "Receipt" },
-        { "id": "sbp5", "date": "2026-09-28", "desc": "M&P Payment / Deduction (Running M&P note: 91,934)", "type": "out", "amount": 30325, "tag": "Paid" },
-        { "id": "sbp6", "date": "2026-09-30", "desc": "M&P (+261) & AB (+9,089)", "type": "in", "amount": 9350, "tag": "Receipt" },
+        { "id": "sbp5", "date": "2026-09-28", "desc": "M&P Payment / Deduction", "type": "out", "amount": 30325, "tag": "Paid" },
+        { "id": "sbp6", "date": "2026-09-30", "desc": "M&P & AB", "type": "in", "amount": 9350, "tag": "Receipt" },
         { "id": "sbp7", "date": "2026-10-07", "desc": "Ilm Din (07-10-2026)", "type": "in", "amount": 3000, "tag": "Receipt" },
         { "id": "sbp8", "date": "2026-10-13", "desc": "Paid (13-10-2026)", "type": "out", "amount": 2586, "tag": "Paid" },
-        { "id": "sbp9", "date": "2026-10-15", "desc": "Day Book Deduction (-16,954)", "type": "out", "amount": 16954, "tag": "Paid" },
-        { "id": "sbp10", "date": "2026-10-16", "desc": "Syed & Sons Settlement (-37,180 -> Pool Bal: 47,564)", "type": "out", "amount": 37180, "tag": "Paid" },
-        { "id": "tx_14dec_sb_clear", "date": "2026-12-14", "desc": "14-Dec Sale-Base Clear (Purchase Summary)", "type": "out", "amount": 1298, "tag": "Paid" }
+        { "id": "sbp9", "date": "2026-10-15", "desc": "Day Book Deduction", "type": "out", "amount": 16954, "tag": "Paid" },
+        { "id": "sbp10", "date": "2026-10-16", "desc": "Syed & Sons Settlement", "type": "out", "amount": 37180, "tag": "Paid" },
+        { "id": "tx_14dec_sb_clear", "date": "2026-12-14", "desc": "14-Dec Sale-Base Clear", "type": "out", "amount": 1298, "tag": "Paid" }
       ]
     },
     {
@@ -2125,10 +1393,8 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "Sale-Base",
-      "note": "19-Nov-2026 entry (9,226)",
-      "txs": [
-        { "id": "sbmp1", "date": "2026-11-19", "desc": "Sale-Base Stock Received (19-11-2026)", "type": "in", "amount": 9226, "tag": "Sale-Base" }
-      ]
+      "note": "19-Nov-2026 entry",
+      "txs": [{ "id": "sbmp1", "date": "2026-11-19", "desc": "Sale-Base Stock Received (19-11-2026)", "type": "in", "amount": 9226, "tag": "Sale-Base" }]
     },
     {
       "id": "sb_spectrum",
@@ -2136,10 +1402,8 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "Sale-Base",
-      "note": "24-Oct-2026 entry (3,600)",
-      "txs": [
-        { "id": "sbsp1", "date": "2026-10-24", "desc": "Sale-Base Stock Received (24-10-2026)", "type": "in", "amount": 3600, "tag": "Sale-Base" }
-      ]
+      "note": "24-Oct-2026 entry",
+      "txs": [{ "id": "sbsp1", "date": "2026-10-24", "desc": "Sale-Base Stock Received (24-10-2026)", "type": "in", "amount": 3600, "tag": "Sale-Base" }]
     },
     {
       "id": "sb_ilmdin",
@@ -2147,10 +1411,8 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "Sale-Base",
-      "note": "18-Nov-2026 entry (3,000)",
-      "txs": [
-        { "id": "sbid1", "date": "2026-11-18", "desc": "Sale-Base Stock Received (18-11-2026)", "type": "in", "amount": 3000, "tag": "Sale-Base" }
-      ]
+      "note": "18-Nov-2026 entry",
+      "txs": [{ "id": "sbid1", "date": "2026-11-18", "desc": "Sale-Base Stock Received (18-11-2026)", "type": "in", "amount": 3000, "tag": "Sale-Base" }]
     },
     {
       "id": "sb_biopharma",
@@ -2158,10 +1420,8 @@ const INITIAL_DATA = {
       "category": "liability",
       "group": "salebase",
       "badge": "Sale-Base",
-      "note": "19-Oct-2026 entry (1,751)",
-      "txs": [
-        { "id": "sbbp1", "date": "2026-10-19", "desc": "Sale-Base Stock Received (19-10-2026)", "type": "in", "amount": 1751, "tag": "Sale-Base" }
-      ]
+      "note": "19-Oct-2026 entry",
+      "txs": [{ "id": "sbbp1", "date": "2026-10-19", "desc": "Sale-Base Stock Received (19-10-2026)", "type": "in", "amount": 1751, "tag": "Sale-Base" }]
     }
   ],
   "dailyClosings": [
@@ -2197,28 +1457,14 @@ const VIEW_TITLES = {
   closings: "Daily Closing Register"
 };
 
-function safeStorageGet(k) {
-  try { return localStorage.getItem(k); } catch (e) { return null; }
-}
-function safeStorageSet(k, v) {
-  try { localStorage.setItem(k, v); } catch (e) {}
-}
-function safeStorageRemove(k) {
-  try { localStorage.removeItem(k); } catch (e) {}
-}
-function safeSessionGet(k) {
-  try { return sessionStorage.getItem(k); } catch (e) { return null; }
-}
-function safeSessionSet(k, v) {
-  try { sessionStorage.setItem(k, v); } catch (e) {}
-}
-function safeSessionRemove(k) {
-  try { sessionStorage.removeItem(k); } catch (e) {}
-}
+function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function safeStorageRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function safeSessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function safeSessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+function safeSessionRemove(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
 
-function getGasUrl() {
-  return safeStorageGet(GAS_URL_KEY) || DEFAULT_GAS_URL;
-}
+function getGasUrl() { return safeStorageGet(GAS_URL_KEY) || DEFAULT_GAS_URL; }
 
 function loadState() {
   try {
@@ -2232,40 +1478,37 @@ function loadState() {
 }
 
 function saveState() {
+  if (currentRole !== "admin") return;
   safeStorageSet(STORAGE_KEY, JSON.stringify(state));
-  if (currentRole === "admin") {
-    pushToCloud(true);
-  }
+  pushToCloud(true);
 }
 
-/* Synchronous + Hash-compatible PIN unlock (works over HTTPS, HTTP, and local file://) */
 function togglePinVisibility() {
   const inp = document.getElementById("passInput");
   inp.type = inp.type === "password" ? "text" : "password";
   inp.focus();
 }
 
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str)));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function verifyPinRole(rawInput) {
-  const clean = String(rawInput || "").trim().toLowerCase();
+  const clean = String(rawInput || "").trim();
   if (!clean) return null;
 
-  const customAdmin = (safeStorageGet("fdp_admin_pin") || "fdp2026").toLowerCase();
-  const customViewer = (safeStorageGet("fdp_viewer_pin") || "haji2026").toLowerCase();
+  const customAdminHash = safeStorageGet("fdp_admin_hash");
+  const customViewerHash = safeStorageGet("fdp_viewer_hash");
 
-  if (clean === customAdmin) return "admin";
-  if (clean === customViewer) return "viewer";
-
-  // Backward compatibility if user previously saved a custom SHA-256 hash in localStorage
-  if (window.crypto && window.crypto.subtle) {
-    try {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(rawInput || "").trim()));
-      const h = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-      const adminH = safeStorageGet("fdp_admin_hash");
-      const viewerH = safeStorageGet("fdp_viewer_hash");
-      if (adminH && h === adminH) return "admin";
-      if (viewerH && h === viewerH) return "viewer";
-    } catch (e) {}
+  if (window.crypto && window.crypto.subtle && (customAdminHash || customViewerHash)) {
+    const h = await sha256Hex(clean);
+    if (customAdminHash && h === customAdminHash) return "admin";
+    if (customViewerHash && h === customViewerHash) return "viewer";
   }
+
+  if (!customAdminHash && clean === "admin@FDPP") return "admin";
+  if (!customViewerHash && clean === "fdpp2020") return "viewer";
   return null;
 }
 
@@ -2276,7 +1519,7 @@ async function handleLoginSubmit(e) {
 
   if (!role) {
     const err = document.getElementById("loginError");
-    err.textContent = "Incorrect PIN. Use Admin PIN (fdp2026) or Viewer PIN (haji2026).";
+    err.textContent = "Incorrect password. Try again.";
     err.style.display = "block";
     return false;
   }
@@ -2324,17 +1567,16 @@ function toggleTheme() {
 
 function resetDefaultData() {
   if (currentRole !== "admin") return;
-  if (!confirm("Reset all ledgers to the 15-12-2026 reconciled baseline?")) return;
+  if (!confirm("Reset all ledgers to the baseline data?")) return;
   state = JSON.parse(JSON.stringify(INITIAL_DATA));
   saveState();
   renderAll();
-  showToast("Reset to 15-12-2026 reconciled baseline");
+  showToast("Reset to baseline data");
 }
 
 function fmt(n) {
   const num = Math.round(Number(n) || 0);
-  const sign = num < 0 ? "-" : "";
-  return sign + "Rs. " + Math.abs(num).toLocaleString("en-PK");
+  return (num < 0 ? "-" : "") + "Rs. " + Math.abs(num).toLocaleString("en-PK");
 }
 
 function fmtShort(n) {
@@ -2357,10 +1599,7 @@ function getHblNetBalance(acc) {
 
 function todayISO() {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
 function showToast(msg) {
@@ -2368,18 +1607,14 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
 function escapeHtml(str) {
   return String(str == null ? "" : str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-/* Google Drive Cloud Sync */
 function setSyncStatus(text, isOk = true) {
   const pill = document.getElementById("syncStatusPill");
   if (!pill) return;
@@ -2388,6 +1623,7 @@ function setSyncStatus(text, isOk = true) {
 }
 
 async function pushToCloud(silent = false) {
+  if (currentRole !== "admin") return;
   const url = getGasUrl();
   if (!url) return;
   setSyncStatus("⏳ Backing up to Drive...", false);
@@ -2403,12 +1639,12 @@ async function pushToCloud(silent = false) {
       setSyncStatus(`☁ Synced (${data.dateFolder} • ${timeOnly})`, true);
       if (!silent) showToast(`Backed up to Drive/${data.dateFolder}`);
     } else {
-      setSyncStatus("☁ Saved to Drive", true);
-      if (!silent) showToast("Backup sent to Google Drive");
+      throw new Error((data && data.message) || "Unexpected Drive response");
     }
   } catch (e) {
+    console.error("Drive push error:", e);
     setSyncStatus("⚠ Offline (Local Saved)", false);
-    if (!silent) showToast("Cloud sync offline — saved locally");
+    if (!silent) showToast("Drive backup error: " + (e.message || "Check Apps Script URL & access"));
   }
 }
 
@@ -2418,7 +1654,13 @@ async function pullFromCloud(silent = false) {
   setSyncStatus("⏳ Checking Drive...", false);
   try {
     const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
-    const rawData = await res.json();
+    const text = await res.text();
+    let rawData;
+    try {
+      rawData = JSON.parse(text);
+    } catch (parseErr) {
+      throw new Error("Apps Script did not return JSON (check 'Anyone' access or /exec URL)");
+    }
     const data = rawData && rawData.payload ? rawData.payload : (rawData && rawData.data ? rawData.data : rawData);
     if (data && Array.isArray(data.accounts) && data.accounts.length > 0) {
       state = data;
@@ -2427,27 +1669,20 @@ async function pullFromCloud(silent = false) {
       setSyncStatus("☁ Synced with Drive", true);
       if (!silent) showToast("Loaded latest ledger from Google Drive");
     } else {
-      setSyncStatus("☁ Drive Ready (15-12-2026 Baseline)", true);
-      if (!silent && currentRole === "admin") {
-        pushToCloud(false);
-      } else if (!silent) {
-        showToast("Connected to Drive (15-12-2026 baseline active)");
-      }
+      setSyncStatus("☁ Drive Ready (Empty)", true);
+      if (!silent) showToast("Connected to Drive (no backup saved yet)");
     }
   } catch (e) {
+    console.error("Drive pull error:", e);
     setSyncStatus("⚠ Offline Mode (Local Active)", false);
-    if (!silent) showToast("Offline — showing local reconciled baseline");
+    if (!silent) showToast("Drive error: " + (e.message || "Check network & Apps Script URL"));
   }
 }
 
-/* Auto-refresh when returning to browser tab */
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && currentRole) {
-    pullFromCloud(true);
-  }
+  if (document.visibilityState === "visible" && currentRole) pullFromCloud(true);
 });
 
-/* Navigation */
 function openSidebar() {
   document.getElementById("sidebar").classList.add("open");
   document.getElementById("backdrop").classList.add("open");
@@ -2457,23 +1692,15 @@ function closeSidebar() {
   document.getElementById("sidebar").classList.remove("open");
   const anyOpen = ["accountDrawer", "quickEntryModal", "newAccountModal", "closingModal", "slipImportModal", "settingsModal"]
     .some(id => document.getElementById(id).classList.contains("open"));
-  if (!anyOpen) {
-    document.getElementById("backdrop").classList.remove("open");
-  }
+  if (!anyOpen) document.getElementById("backdrop").classList.remove("open");
 }
 
 function goView(viewId) {
   document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
   const target = document.getElementById("view-" + viewId);
   if (target) target.classList.add("active");
-
-  document.querySelectorAll(".nav-item").forEach(n => {
-    n.classList.toggle("active", n.dataset.view === viewId);
-  });
-  document.querySelectorAll(".mb-btn").forEach(b => {
-    if (b.dataset.view) b.classList.toggle("active", b.dataset.view === viewId);
-  });
-
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === viewId));
+  document.querySelectorAll(".mb-btn").forEach(b => { if (b.dataset.view) b.classList.toggle("active", b.dataset.view === viewId); });
   document.getElementById("headerTitle").textContent = VIEW_TITLES[viewId] || "Overview";
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2483,9 +1710,10 @@ function makeAccountRow(acc) {
   const isViewer = currentRole === "viewer";
   const bal = getBalance(acc);
   const txs = acc.txs || [];
-  const latestDate = txs.length ? txs[txs.length - 1].date : "2026-12-14";
+  const latestDate = txs.length ? txs[txs.length - 1].date : "—";
   const valClass = acc.category === "asset" ? "c-green" : (acc.group === "owner" ? "c-blue" : "c-red");
-  const badgeClass = acc.badge.includes("Memo") ? "badge-purple"
+  const badgeText = acc.badge || "";
+  const badgeClass = badgeText.includes("Memo") ? "badge-purple"
     : acc.category === "asset" ? "badge-green"
     : acc.group === "owner" ? "badge-blue"
     : acc.group === "salebase" ? "badge-purple"
@@ -2493,12 +1721,11 @@ function makeAccountRow(acc) {
 
   const dualHblHtml = acc.id === "hbl" ? (() => {
     const netBal = getHblNetBalance(acc);
-    const feeTot = bal - netBal;
-    return `<div style="font-size:11.5px; font-weight:700; color:var(--accent); margin-top:2px;">After 2% Fee: ${fmt(netBal)} <span style="color:var(--text-muted); font-weight:600;">(−${fmt(feeTot)})</span></div>`;
+    return `<div style="font-size:11.5px; font-weight:700; color:var(--accent); margin-top:2px;">After 2% Fee: ${fmt(netBal)}</div>`;
   })() : "";
 
   const noteHtml = isViewer
-    ? `<div class="acc-note">${txs.length} entries • Latest activity: ${escapeHtml(latestDate)}</div>`
+    ? `<div class="acc-note">${txs.length} entries • Latest: ${escapeHtml(latestDate)}</div>`
     : `<div class="acc-note">${escapeHtml(acc.note || "")}</div>`;
 
   return `
@@ -2506,7 +1733,7 @@ function makeAccountRow(acc) {
       <div class="acc-info">
         <div class="acc-name-line">
           <span class="acc-name">${escapeHtml(acc.name)}</span>
-          <span class="badge ${badgeClass}">${escapeHtml(acc.badge)}</span>
+          ${badgeText ? `<span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>` : ""}
         </div>
         ${noteHtml}
       </div>
@@ -2524,7 +1751,6 @@ function makeAccountRow(acc) {
 function renderOverview() {
   document.getElementById("stockInput").value = state.stockInHand || "";
   const stock = Number(state.stockInHand) || 0;
-
   const sumGroup = grp => state.accounts.filter(a => a.group === grp).reduce((s, a) => s + getBalance(a), 0);
   const walletTot = sumGroup("wallet");
   const chamanTot = sumGroup("chaman");
@@ -2553,79 +1779,46 @@ function renderOverview() {
     ? `Includes Rs. ${stock.toLocaleString()} Stock in Hand • Tap any category below to inspect`
     : "Enter physical Stock in Hand on the right to see true Net Equity";
 
-  const walletChips = state.accounts.filter(a => a.group === "wallet")
-    .map(a => {
-      if (a.id === "hbl") {
-        const g = getBalance(a);
-        const n = getHblNetBalance(a);
-        return `<span class="mini-chip">HBL (No 2%): ${fmt(g)}</span><span class="mini-chip" style="border-color:var(--accent); color:var(--accent);">HBL (-2%): ${fmt(n)}</span>`;
-      }
-      return `<span class="mini-chip">${a.name.replace(" Account", "").replace(" (01–11 Dec Pool)", "").replace(" (Closing Pool)", "")}: ${fmt(getBalance(a))}</span>`;
-    }).join("");
+  const walletChips = state.accounts.filter(a => a.group === "wallet").map(a => {
+    if (a.id === "hbl") {
+      return `<span class="mini-chip">HBL (No 2%): ${fmt(getBalance(a))}</span><span class="mini-chip" style="border-color:var(--accent); color:var(--accent);">HBL (-2%): ${fmt(getHblNetBalance(a))}</span>`;
+    }
+    return `<span class="mini-chip">${escapeHtml(a.name.replace(" Account", "").replace(" (01–11 Dec Pool)", "").replace(" (Closing Pool)", ""))}: ${fmt(getBalance(a))}</span>`;
+  }).join("");
 
   document.getElementById("overviewAssetGroups").innerHTML = `
     <div class="group-box" onclick="goView('wallets')">
-      <div class="group-top">
-        <div class="group-name"><span>🏦</span><span>Cash, Bank & Active Expenses</span></div>
-        <div class="group-amt c-green">${fmt(walletTot)} ›</div>
-      </div>
+      <div class="group-top"><div class="group-name"><span>🏦</span><span>Cash, Bank & Active Expenses</span></div><div class="group-amt c-green">${fmt(walletTot)} ›</div></div>
       <div class="group-chips">${walletChips}</div>
     </div>
-
     <div class="group-box" onclick="goView('staff')">
-      <div class="group-top">
-        <div class="group-name"><span>👥</span><span>Chaman & Staff Recoverables</span></div>
-        <div class="group-amt c-green">${fmt(recovTot)} ›</div>
-      </div>
-      <div class="group-chips">
-        <span class="mini-chip">Chaman: ${fmt(chamanTot)}</span>
-        <span class="mini-chip">Staff Advances (${activeStaffCount}): ${fmt(staffTot)}</span>
-      </div>
+      <div class="group-top"><div class="group-name"><span>👥</span><span>Chaman & Staff Recoverables</span></div><div class="group-amt c-green">${fmt(recovTot)} ›</div></div>
+      <div class="group-chips"><span class="mini-chip">Chaman: ${fmt(chamanTot)}</span><span class="mini-chip">Staff Advances (${activeStaffCount}): ${fmt(staffTot)}</span></div>
     </div>
-
     <div class="group-box" onclick="document.getElementById('stockInput').focus()">
-      <div class="group-top">
-        <div class="group-name"><span>📋</span><span>Stock in Hand (Inventory)</span></div>
-        <div class="group-amt ${stock > 0 ? 'c-green' : 'c-muted'}">${fmt(stock)}</div>
-      </div>
-      <div class="group-chips">
-        <span class="mini-chip">${stock > 0 ? "Included in Total Assets" : "Tap above to enter physical stock value"}</span>
-      </div>
+      <div class="group-top"><div class="group-name"><span>📋</span><span>Stock in Hand (Inventory)</span></div><div class="group-amt ${stock > 0 ? 'c-green' : 'c-muted'}">${fmt(stock)}</div></div>
+      <div class="group-chips"><span class="mini-chip">${stock > 0 ? "Included in Total Assets" : "Physical stock value"}</span></div>
     </div>
   `;
 
   const creditChips = state.accounts.filter(a => a.group === "credit")
-    .map(a => `<span class="mini-chip">${a.name.split("—")[0].trim()}: ${fmt(getBalance(a))}</span>`).join("");
+    .map(a => `<span class="mini-chip">${escapeHtml(a.name.split("—")[0].trim())}: ${fmt(getBalance(a))}</span>`).join("");
 
   const sbAccs = state.accounts.filter(a => a.group === "salebase");
-  const topSbChips = sbAccs.slice(0, 3)
-    .map(a => `<span class="mini-chip">${a.name.replace(" (Sale-Base)", "")}: ${fmt(getBalance(a))}</span>`).join("") +
+  const topSbChips = sbAccs.slice(0, 3).map(a => `<span class="mini-chip">${escapeHtml(a.name.replace(" (Sale-Base)", ""))}: ${fmt(getBalance(a))}</span>`).join("") +
     (sbAccs.length > 3 ? `<span class="mini-chip">+${sbAccs.length - 3} more</span>` : "");
 
   document.getElementById("overviewLiabilityGroups").innerHTML = `
     <div class="group-box" onclick="goView('owner')">
-      <div class="group-top">
-        <div class="group-name"><span>👤</span><span>Haji Sahab (Owner Capital)</span></div>
-        <div class="group-amt c-blue">${fmt(ownerTot)} ›</div>
-      </div>
-      <div class="group-chips">
-        <span class="mini-chip">29-Nov Base + Dec Additions (Reconciled Rs. 4,181,512)</span>
-      </div>
+      <div class="group-top"><div class="group-name"><span>👤</span><span>Haji Sahab (Owner Capital)</span></div><div class="group-amt c-blue">${fmt(ownerTot)} ›</div></div>
+      <div class="group-chips"><span class="mini-chip">Reconciled Balance: ${fmt(ownerTot)}</span></div>
     </div>
-
     <div class="group-box" onclick="goView('credit')">
-      <div class="group-top">
-        <div class="group-name"><span>🧾</span><span>Credit Suppliers (Payable)</span></div>
-        <div class="group-amt c-red">${fmt(creditTot)} ›</div>
-      </div>
+      <div class="group-top"><div class="group-name"><span>🧾</span><span>Credit Suppliers (Payable)</span></div><div class="group-amt c-red">${fmt(creditTot)} ›</div></div>
       <div class="group-chips">${creditChips}</div>
     </div>
-
     <div class="group-box" onclick="goView('salebase')">
-      <div class="group-top">
-        <div class="group-name"><span>📦</span><span>Sale-Base Stock (Payable)</span></div>
-        <div class="group-amt c-purple">${fmt(sbTot)} ›</div>
-      </div>
+      <div class="group-top"><div class="group-name"><span>📦</span><span>Sale-Base Stock (Payable)</span></div><div class="group-amt c-purple">${fmt(sbTot)} ›</div></div>
       <div class="group-chips">${topSbChips}</div>
     </div>
   `;
@@ -2644,10 +1837,7 @@ function updateStock(val) {
 function renderSectionList(group, listId, subId) {
   const list = state.accounts.filter(a => a.group === group);
   document.getElementById(listId).innerHTML = list.map(makeAccountRow).join("");
-  if (subId) {
-    const sum = list.reduce((s, a) => s + getBalance(a), 0);
-    document.getElementById(subId).textContent = fmt(sum);
-  }
+  if (subId) document.getElementById(subId).textContent = fmt(list.reduce((s, a) => s + getBalance(a), 0));
 }
 
 function renderSaleBase() {
@@ -2656,8 +1846,7 @@ function renderSaleBase() {
   document.getElementById("list-salebase").innerHTML = list.length
     ? list.map(makeAccountRow).join("")
     : `<div class="c-muted" style="padding:10px;">No matching sale-base company.</div>`;
-  const sum = state.accounts.filter(a => a.group === "salebase").reduce((s, a) => s + getBalance(a), 0);
-  document.getElementById("sub-salebase").textContent = fmt(sum);
+  document.getElementById("sub-salebase").textContent = fmt(state.accounts.filter(a => a.group === "salebase").reduce((s, a) => s + getBalance(a), 0));
 }
 
 function renderClosings() {
@@ -2668,75 +1857,23 @@ function renderClosings() {
     const hblGross = (Number(r.hbl1) || 0) + (Number(r.hbl2) || 0);
     const hblNet = Math.round(hblGross * 0.98);
     const till = (Number(r.sale) || 0) - hblGross - (Number(r.jc) || 0) - (Number(r.chaman) || 0) - (Number(r.staff) || 0) - (Number(r.exp) || 0) - (Number(r.cp) || 0) - (Number(r.purch) || 0);
+    sums.sale += Number(r.sale) || 0; sums.hblGross += hblGross; sums.hblNet += hblNet;
+    sums.jc += Number(r.jc) || 0; sums.chaman += Number(r.chaman) || 0; sums.staff += Number(r.staff) || 0;
+    sums.exp += Number(r.exp) || 0; sums.cp += Number(r.cp) || 0; sums.purch += Number(r.purch) || 0; sums.till += till;
 
-    sums.sale += Number(r.sale) || 0;
-    sums.hblGross += hblGross;
-    sums.hblNet += hblNet;
-    sums.jc += Number(r.jc) || 0;
-    sums.chaman += Number(r.chaman) || 0;
-    sums.staff += Number(r.staff) || 0;
-    sums.exp += Number(r.exp) || 0;
-    sums.cp += Number(r.cp) || 0;
-    sums.purch += Number(r.purch) || 0;
-    sums.till += till;
-
-    return `
-      <tr>
-        <td>${escapeHtml(r.date)}</td>
-        <td>${(Number(r.sale) || 0).toLocaleString()}</td>
-        <td>${hblGross.toLocaleString()}</td>
-        <td class="c-blue">${hblNet.toLocaleString()}</td>
-        <td>${(Number(r.jc) || 0).toLocaleString()}</td>
-        <td>${(Number(r.chaman) || 0).toLocaleString()}</td>
-        <td>${(Number(r.staff) || 0).toLocaleString()}</td>
-        <td>${(Number(r.exp) || 0).toLocaleString()}</td>
-        <td>${(Number(r.cp) || 0).toLocaleString()}</td>
-        <td class="c-red">${(Number(r.purch) || 0).toLocaleString()}</td>
-        <td class="c-green" style="font-weight:800;">${till.toLocaleString()}</td>
-      </tr>
-    `;
+    return `<tr><td>${escapeHtml(r.date)}</td><td>${(Number(r.sale)||0).toLocaleString()}</td><td>${hblGross.toLocaleString()}</td><td class="c-blue">${hblNet.toLocaleString()}</td><td>${(Number(r.jc)||0).toLocaleString()}</td><td>${(Number(r.chaman)||0).toLocaleString()}</td><td>${(Number(r.staff)||0).toLocaleString()}</td><td>${(Number(r.exp)||0).toLocaleString()}</td><td>${(Number(r.cp)||0).toLocaleString()}</td><td class="c-red">${(Number(r.purch)||0).toLocaleString()}</td><td class="c-green" style="font-weight:800;">${till.toLocaleString()}</td></tr>`;
   }).join("");
 
-  const totalRow = `
-    <tr class="total-row">
-      <td>TOTAL (${rows.length}d)</td>
-      <td>${sums.sale.toLocaleString()}</td>
-      <td>${sums.hblGross.toLocaleString()}</td>
-      <td>${sums.hblNet.toLocaleString()}</td>
-      <td>${sums.jc.toLocaleString()}</td>
-      <td>${sums.chaman.toLocaleString()}</td>
-      <td>${sums.staff.toLocaleString()}</td>
-      <td>${sums.exp.toLocaleString()}</td>
-      <td>${sums.cp.toLocaleString()}</td>
-      <td>${sums.purch.toLocaleString()}</td>
-      <td>${sums.till.toLocaleString()}</td>
-    </tr>
-  `;
+  const totalRow = `<tr class="total-row"><td>TOTAL (${rows.length}d)</td><td>${sums.sale.toLocaleString()}</td><td>${sums.hblGross.toLocaleString()}</td><td>${sums.hblNet.toLocaleString()}</td><td>${sums.jc.toLocaleString()}</td><td>${sums.chaman.toLocaleString()}</td><td>${sums.staff.toLocaleString()}</td><td>${sums.exp.toLocaleString()}</td><td>${sums.cp.toLocaleString()}</td><td>${sums.purch.toLocaleString()}</td><td>${sums.till.toLocaleString()}</td></tr>`;
   document.getElementById("closingsTbody").innerHTML = tableRows + totalRow;
 
   document.getElementById("closingsMobileList").innerHTML = [...rows].reverse().map(r => {
     const hblGross = (Number(r.hbl1) || 0) + (Number(r.hbl2) || 0);
     const till = (Number(r.sale) || 0) - hblGross - (Number(r.jc) || 0) - (Number(r.chaman) || 0) - (Number(r.staff) || 0) - (Number(r.exp) || 0) - (Number(r.cp) || 0) - (Number(r.purch) || 0);
-    return `
-      <div class="closing-m-card">
-        <div class="closing-m-top">
-          <strong style="font-size:14px;">${escapeHtml(r.date)}</strong>
-          <span class="badge badge-green">Cash Till: ${fmt(till)}</span>
-        </div>
-        <div class="closing-m-grid">
-          <div class="closing-m-cell"><span>Total Sale</span><strong>${(Number(r.sale)||0).toLocaleString()}</strong></div>
-          <div class="closing-m-cell"><span>HBL Gross</span><strong>${hblGross.toLocaleString()}</strong></div>
-          <div class="closing-m-cell"><span>JazzCash</span><strong>${(Number(r.jc)||0).toLocaleString()}</strong></div>
-          <div class="closing-m-cell"><span>Chaman</span><strong>${(Number(r.chaman)||0).toLocaleString()}</strong></div>
-          <div class="closing-m-cell"><span>Staff / Exp</span><strong>${((Number(r.staff)||0)+(Number(r.exp)||0)).toLocaleString()}</strong></div>
-          <div class="closing-m-cell"><span>C.P. / Purch</span><strong>${((Number(r.cp)||0)+(Number(r.purch)||0)).toLocaleString()}</strong></div>
-        </div>
-      </div>
-    `;
+    return `<div class="closing-m-card"><div class="closing-m-top"><strong style="font-size:14px;">${escapeHtml(r.date)}</strong><span class="badge badge-green">Cash Till: ${fmt(till)}</span></div><div class="closing-m-grid"><div class="closing-m-cell"><span>Total Sale</span><strong>${(Number(r.sale)||0).toLocaleString()}</strong></div><div class="closing-m-cell"><span>HBL Gross</span><strong>${hblGross.toLocaleString()}</strong></div><div class="closing-m-cell"><span>JazzCash</span><strong>${(Number(r.jc)||0).toLocaleString()}</strong></div><div class="closing-m-cell"><span>Chaman</span><strong>${(Number(r.chaman)||0).toLocaleString()}</strong></div><div class="closing-m-cell"><span>Staff / Exp</span><strong>${((Number(r.staff)||0)+(Number(r.exp)||0)).toLocaleString()}</strong></div><div class="closing-m-cell"><span>C.P. / Purch</span><strong>${((Number(r.cp)||0)+(Number(r.purch)||0)).toLocaleString()}</strong></div></div></div>`;
   }).join("");
 }
 
-/* Overlays */
 function closeAllOverlays() {
   document.getElementById("backdrop").classList.remove("open");
   document.getElementById("sidebar").classList.remove("open");
@@ -2749,23 +1886,18 @@ function openAccountDrawer(accId) {
   const acc = state.accounts.find(a => a.id === accId);
   if (!acc) return;
   activeAccountId = accId;
-
   document.getElementById("drawerTitle").textContent = acc.name;
-  document.getElementById("drawerBadge").textContent = acc.badge;
+  document.getElementById("drawerBadge").textContent = acc.badge || "";
   document.getElementById("drawerNote").textContent = acc.note || "";
   if (acc.id === "hbl") {
-    const g = getBalance(acc);
-    const n = getHblNetBalance(acc);
+    const g = getBalance(acc), n = getHblNetBalance(acc);
     document.getElementById("drawerBalance").innerHTML = `${fmt(g)} <span style="font-size:12px; font-weight:600; color:var(--text-muted);">(Without 2%)</span><div style="font-size:14px; font-weight:700; color:var(--accent); margin-top:2px;">With 2% Deducted: ${fmt(n)} (Fee: −${fmt(g - n)})</div>`;
   } else {
     document.getElementById("drawerBalance").textContent = fmt(getBalance(acc));
   }
   document.getElementById("drawerBalance").className = acc.category === "asset" ? "c-green" : (acc.group === "owner" ? "c-blue" : "c-red");
-
   document.getElementById("txDate").value = todayISO();
-  document.getElementById("txAmount").value = "";
-  document.getElementById("txTag").value = "";
-  document.getElementById("txDesc").value = "";
+  document.getElementById("txAmount").value = ""; document.getElementById("txTag").value = ""; document.getElementById("txDesc").value = "";
 
   const txs = [...(acc.txs || [])].reverse();
   document.getElementById("drawerTxList").innerHTML = txs.map(t => `
@@ -2775,9 +1907,7 @@ function openAccountDrawer(accId) {
         <div class="tx-date">${escapeHtml(t.date)} ${t.tag ? "• " + escapeHtml(t.tag) : ""}</div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <span style="font-family:var(--mono); font-weight:800; font-size:13.5px;" class="${t.type === "in" ? "c-green" : "c-red"}">
-          ${t.type === "in" ? "+" : "−"}${fmt(t.amount)}
-        </span>
+        <span style="font-family:var(--mono); font-weight:800; font-size:13.5px;" class="${t.type === "in" ? "c-green" : "c-red"}">${t.type === "in" ? "+" : "−"}${fmt(t.amount)}</span>
         <button class="btn btn-sm btn-danger admin-only" style="min-height:28px; padding:2px 8px;" onclick="deleteTx('${acc.id}', '${t.id}')">✕</button>
       </div>
     </div>
@@ -2797,13 +1927,10 @@ function submitDrawerTx() {
   const type = document.getElementById("txType").value;
   const tag = document.getElementById("txTag").value.trim() || (type === "in" ? "Addition" : "Payment");
   const desc = document.getElementById("txDesc").value.trim() || `${tag} (${date})`;
-
   const entry = { id: "tx_" + Date.now(), date, desc, type, amount, tag };
   if (acc.id === "hbl") entry.netAmount = Math.round(amount * 0.98);
   acc.txs.push(entry);
-  saveState();
-  renderAll();
-  openAccountDrawer(acc.id);
+  saveState(); renderAll(); openAccountDrawer(acc.id);
   showToast(`Saved ${fmt(amount)} to ${acc.name}`);
 }
 
@@ -2812,9 +1939,7 @@ function deleteTx(accId, txId) {
   const acc = state.accounts.find(a => a.id === accId);
   if (!acc || !confirm("Delete this entry?")) return;
   acc.txs = acc.txs.filter(t => t.id !== txId);
-  saveState();
-  renderAll();
-  openAccountDrawer(accId);
+  saveState(); renderAll(); openAccountDrawer(accId);
   showToast("Entry deleted");
 }
 
@@ -2824,10 +1949,7 @@ function openQuickEntry(preselectId) {
   sel.innerHTML = state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${fmt(getBalance(a))})</option>`).join("");
   if (preselectId) sel.value = preselectId;
   document.getElementById("qeDate").value = todayISO();
-  document.getElementById("qeAmount").value = "";
-  document.getElementById("qeTag").value = "";
-  document.getElementById("qeDesc").value = "";
-
+  document.getElementById("qeAmount").value = ""; document.getElementById("qeTag").value = ""; document.getElementById("qeDesc").value = "";
   document.getElementById("backdrop").classList.add("open");
   document.getElementById("quickEntryModal").classList.add("open");
 }
@@ -2842,13 +1964,10 @@ function submitQuickEntry() {
   const type = document.getElementById("qeType").value;
   const tag = document.getElementById("qeTag").value.trim() || (type === "in" ? "Addition" : "Payment");
   const desc = document.getElementById("qeDesc").value.trim() || `${tag} (${date})`;
-
   const entry = { id: "tx_" + Date.now(), date, desc, type, amount, tag };
   if (acc.id === "hbl") entry.netAmount = Math.round(amount * 0.98);
   acc.txs.push(entry);
-  saveState();
-  renderAll();
-  closeAllOverlays();
+  saveState(); renderAll(); closeAllOverlays();
   showToast(`Saved ${fmt(amount)} to ${acc.name}`);
 }
 
@@ -2857,11 +1976,8 @@ function openNewAccountModal(group) {
   document.getElementById("newAccGroup").value = group;
   const titles = { credit: "Add Credit Supplier", salebase: "Add Sale-Base Company", staff: "Add Staff Member" };
   document.getElementById("newAccModalTitle").textContent = titles[group] || "Add Account";
-  document.getElementById("newAccName").value = "";
-  document.getElementById("newAccBal").value = "";
-  document.getElementById("newAccDate").value = todayISO();
-  document.getElementById("newAccNote").value = "";
-
+  document.getElementById("newAccName").value = ""; document.getElementById("newAccBal").value = "";
+  document.getElementById("newAccDate").value = todayISO(); document.getElementById("newAccNote").value = "";
   document.getElementById("backdrop").classList.add("open");
   document.getElementById("newAccountModal").classList.add("open");
 }
@@ -2876,21 +1992,12 @@ function submitNewAccount() {
   const note = document.getElementById("newAccNote").value.trim();
   const isAsset = group === "staff";
   const badge = group === "credit" ? "Credit Payable" : (group === "salebase" ? "Sale-Base" : "Staff");
-
   state.accounts.push({
-    id: "acc_" + Date.now(),
-    name,
-    category: isAsset ? "asset" : "liability",
-    group,
-    badge,
+    id: "acc_" + Date.now(), name, category: isAsset ? "asset" : "liability", group, badge,
     note: note || `${badge} account`,
     txs: bal > 0 ? [{ id: "tx_" + Date.now(), date, desc: "Opening Balance", type: "in", amount: bal, tag: "Opening" }] : []
   });
-
-  saveState();
-  renderAll();
-  closeAllOverlays();
-  showToast(`Added ${name}`);
+  saveState(); renderAll(); closeAllOverlays(); showToast(`Added ${name}`);
 }
 
 function openClosingModal() {
@@ -2906,8 +2013,7 @@ function previewClosingTill() {
   const g = id => Number(document.getElementById(id).value) || 0;
   const till = g("dcSale") - (g("dcHbl1") + g("dcHbl2")) - g("dcJc") - g("dcChaman") - g("dcStaff") - g("dcExp") - g("dcCp") - g("dcPurch");
   const el = document.getElementById("dcTillPreview");
-  el.textContent = fmt(till);
-  el.className = till >= 0 ? "c-green" : "c-red";
+  el.textContent = fmt(till); el.className = till >= 0 ? "c-green" : "c-red";
 }
 
 function submitClosing() {
@@ -2918,45 +2024,23 @@ function submitClosing() {
   if (!sale) return showToast("Enter Total Sale");
   const hbl1 = g("dcHbl1"), hbl2 = g("dcHbl2"), jc = g("dcJc"), chaman = g("dcChaman"), staff = g("dcStaff"), exp = g("dcExp"), cp = g("dcCp"), purch = g("dcPurch");
   const autoSync = document.getElementById("dcAutoSync").checked;
-
   state.dailyClosings.push({ id: "dc_" + Date.now(), date, sale, hbl1, hbl2, jc, chaman, staff, exp, cp, purch, synced: autoSync });
 
   if (autoSync) {
-    const hblGross = hbl1 + hbl2;
-    const hblNet = Math.round(hblGross * 0.98);
-    const postTo = (id, amt, desc) => {
-      if (amt > 0) {
-        const acc = state.accounts.find(a => a.id === id);
-        if (acc) acc.txs.push({ id: "tx_" + Date.now() + "_" + id, date, desc, type: "in", amount: amt, tag: "Closing" });
-      }
-    };
+    const hblGross = hbl1 + hbl2, hblNet = Math.round(hblGross * 0.98);
+    const postTo = (id, amt, desc) => { if (amt > 0) { const acc = state.accounts.find(a => a.id === id); if (acc) acc.txs.push({ id: "tx_" + Date.now() + "_" + id, date, desc, type: "in", amount: amt, tag: "Closing" }); } };
     if (hblGross > 0) {
       const hblAcc = state.accounts.find(a => a.id === "hbl");
-      if (hblAcc) {
-        const fee = hblGross - hblNet;
-        hblAcc.txs.push({
-          id: "tx_" + Date.now() + "_hbl",
-          date,
-          desc: `Daily Closing HBL (Gross: ${hblGross.toLocaleString()} | After 2% Fee: ${hblNet.toLocaleString()} | Fee: -${fee.toLocaleString()})`,
-          type: "in",
-          amount: hblGross,
-          netAmount: hblNet,
-          tag: "Closing"
-        });
-      }
+      if (hblAcc) hblAcc.txs.push({ id: "tx_" + Date.now() + "_hbl", date, desc: `Daily Closing HBL (Gross: ${hblGross.toLocaleString()} | After 2% Fee: ${hblNet.toLocaleString()})`, type: "in", amount: hblGross, netAmount: hblNet, tag: "Closing" });
     }
     postTo("jazzcash", jc, "Daily Closing JazzCash");
     postTo("chaman", chaman, "Daily Closing Chaman");
     postTo("expenses", exp, "Daily Closing Shop Expenses");
   }
-
-  saveState();
-  renderAll();
-  closeAllOverlays();
+  saveState(); renderAll(); closeAllOverlays();
   showToast(autoSync ? "Closing saved & synced" : "Daily closing logged");
 }
 
-/* Universal Nightly Slip & Backup Importer */
 function openSlipImportModal() {
   if (currentRole !== "admin") return;
   pendingSlipObj = null;
@@ -2969,65 +2053,36 @@ function openSlipImportModal() {
 }
 
 function insertSampleSlipTemplate() {
-  const sample = {
-    date: todayISO(),
-    sale: 310000,
-    hbl1: 32000,
-    hbl2: 21000,
-    jc_in: 42000,
-    jc_out: 85000,
-    chaman_in: 650,
-    chaman_paid: 0,
-    cp: 48000,
-    purch_drawer: 0,
-    prev_cash_used: 0,
-    evening_cash: 159358,
-    purchase_closing_bal: 0,
-    staff_advances: [],
-    expenses: [],
-    credit_in: [],
-    credit_out: [],
-    salebase_in: [],
-    salebase_out: [],
-    haji_in: 0,
-    haji_out: 0
-  };
-  document.getElementById("slipImportText").value = JSON.stringify(sample, null, 2);
+  if (currentRole !== "admin") return;
+  document.getElementById("slipImportText").value = JSON.stringify({
+    date: todayISO(), sale: 0, hbl1: 0, hbl2: 0, jc_in: 0, jc_out: 0,
+    chaman_in: 0, chaman_paid: 0, cp: 0, purch_drawer: 0, evening_cash: 0,
+    purchase_closing_bal: 0, staff_advances: [], expenses: [],
+    credit_in: [], credit_out: [], salebase_in: [], salebase_out: [], haji_in: 0, haji_out: 0
+  }, null, 2);
   previewSlipImport();
 }
 
 function handleSlipFileUpload(evt) {
+  if (currentRole !== "admin") return;
   const file = evt.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => {
-    document.getElementById("slipImportText").value = e.target.result;
-    previewSlipImport();
-  };
-  reader.readAsText(file);
-  evt.target.value = "";
+  reader.onload = e => { document.getElementById("slipImportText").value = e.target.result; previewSlipImport(); };
+  reader.readAsText(file); evt.target.value = "";
 }
 
 function cleanAndParseJSON(raw) {
-  let s = (raw || "").trim();
-  s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-  const firstBrace = s.indexOf("{");
-  const lastBrace = s.lastIndexOf("}");
-  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-    s = s.slice(firstBrace, lastBrace + 1);
-  }
+  let s = (raw || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a !== -1 && b !== -1 && b > a) s = s.slice(a, b + 1);
   return JSON.parse(s);
 }
 
 function findAccountByNameOrId(nameOrId) {
   const key = String(nameOrId || "").trim().toLowerCase();
   if (!key) return null;
-  return state.accounts.find(a =>
-    a.id.toLowerCase() === key ||
-    a.name.toLowerCase() === key ||
-    a.name.toLowerCase().startsWith(key + " ") ||
-    a.name.toLowerCase().includes(key)
-  ) || null;
+  return state.accounts.find(a => a.id.toLowerCase() === key || a.name.toLowerCase() === key || a.name.toLowerCase().startsWith(key + " ") || a.name.toLowerCase().includes(key)) || null;
 }
 
 function getOrCreateSlipAccount(nameOrId, group) {
@@ -3039,11 +2094,7 @@ function getOrCreateSlipAccount(nameOrId, group) {
     acc = {
       id: group + "_" + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString(36),
       name: group === "staff" && !cleanName.includes("(Staff)") ? `${cleanName} (Staff)` : cleanName,
-      category: isAsset ? "asset" : "liability",
-      group,
-      badge,
-      note: `Auto-created from Nightly Slip Import`,
-      txs: []
+      category: isAsset ? "asset" : "liability", group, badge, note: "Auto-created from Slip Import", txs: []
     };
     state.accounts.push(acc);
   }
@@ -3051,53 +2102,20 @@ function getOrCreateSlipAccount(nameOrId, group) {
 }
 
 function previewSlipImport() {
-  const raw = document.getElementById("slipImportText").value;
   const box = document.getElementById("slipImportPreview");
   const btn = document.getElementById("applySlipImportBtn");
   try {
-    const obj = cleanAndParseJSON(raw);
-    pendingSlipObj = obj;
-    btn.disabled = false;
+    const obj = cleanAndParseJSON(document.getElementById("slipImportText").value);
+    pendingSlipObj = obj; btn.disabled = false;
     if (Array.isArray(obj.accounts)) {
       box.innerHTML = `<span class="c-green"><strong>✓ Full Ledger Backup Detected</strong></span><br/>Accounts: ${obj.accounts.length} • Closings: ${(obj.dailyClosings || []).length}d • Stock: ${fmt(obj.stockInHand || 0)}`;
     } else if (obj.date) {
       const hbl = Number(obj.hbl_add ?? obj.hblAdd ?? ((Number(obj.hbl1)||0)+(Number(obj.hbl2)||0)));
-      const jcIn = Number(obj.jc_in ?? obj.jazzcash_delta ?? obj.jc ?? 0);
-      const jcOut = Number(obj.jc_out ?? 0);
-      const jcNet = jcIn - jcOut;
-      const isReplace = (state.dailyClosings || []).some(d => d.date === obj.date);
-      const lines = [];
-      if (isReplace) {
-        lines.push(`<div class="audit-line"><span class="c-amber"><strong>Idempotent Replace</strong></span><span>Existing slip entries for <strong>${escapeHtml(obj.date)}</strong> will be cleanly replaced</span></div>`);
-      }
-      lines.push(`<div class="audit-line"><span>Date / Total Sale</span><span><strong>${escapeHtml(obj.date)}</strong> • ${fmt(obj.sale || 0)}</span></div>`);
-      lines.push(`<div class="audit-line"><span>HBL (Gross / Net -2%)</span><span>${fmt(hbl)} / ${fmt(Math.round(hbl * 0.98))}</span></div>`);
-      lines.push(`<div class="audit-line"><span>JazzCash Net</span><span>${jcNet >= 0 ? "+" : ""}${fmt(jcNet)}</span></div>`);
-      if (obj.evening_cash !== undefined || obj.evening_physical_cash !== undefined) {
-        const ec = Number(obj.evening_cash ?? obj.evening_physical_cash ?? 0);
-        lines.push(`<div class="audit-line"><span>Evening Cash Pool</span><span>${fmt(ec)}</span></div>`);
-      }
-      (obj.staff_advances || []).forEach(s => {
-        const nm = s.name || s.staff || "Staff";
-        const badge = findAccountByNameOrId(nm) ? "" : ` <span class="badge badge-amber">AUTO-CREATE</span>`;
-        lines.push(`<div class="audit-line"><span>Staff: ${escapeHtml(nm)}${badge}</span><span>+${fmt(s.amount || 0)}</span></div>`);
-      });
-      (obj.credit_in || []).forEach(c => {
-        const nm = c.supplier || c.name || "Supplier";
-        const badge = findAccountByNameOrId(nm) ? "" : ` <span class="badge badge-amber">AUTO-CREATE</span>`;
-        lines.push(`<div class="audit-line"><span>Credit (+): ${escapeHtml(nm)}${badge}</span><span>+${fmt(c.amount || 0)}</span></div>`);
-      });
-      (obj.credit_out || []).forEach(c => {
-        const nm = c.supplier || c.name || "Supplier";
-        lines.push(`<div class="audit-line"><span>Supplier Paid (−): ${escapeHtml(nm)}</span><span>−${fmt(c.amount || 0)}</span></div>`);
-      });
-      box.innerHTML = lines.join("");
-    } else {
-      throw new Error("Missing required fields (accounts[] or date).");
-    }
+      const jcNet = Number(obj.jc_in ?? obj.jazzcash_delta ?? obj.jc ?? 0) - Number(obj.jc_out ?? 0);
+      box.innerHTML = `<div class="audit-line"><span>Date / Total Sale</span><span><strong>${escapeHtml(obj.date)}</strong> • ${fmt(obj.sale || 0)}</span></div><div class="audit-line"><span>HBL (Gross / Net -2%)</span><span>${fmt(hbl)} / ${fmt(Math.round(hbl * 0.98))}</span></div><div class="audit-line"><span>JazzCash Net</span><span>${jcNet >= 0 ? "+" : ""}${fmt(jcNet)}</span></div>`;
+    } else throw new Error("Missing required fields (accounts[] or date).");
   } catch (err) {
-    pendingSlipObj = null;
-    btn.disabled = true;
+    pendingSlipObj = null; btn.disabled = true;
     box.innerHTML = `<span class="c-red">Invalid JSON: ${escapeHtml(err.message)}</span>`;
   }
 }
@@ -3107,47 +2125,16 @@ function applySlipImport() {
   if (Array.isArray(pendingSlipObj.accounts)) {
     state = pendingSlipObj;
   } else {
-    const o = pendingSlipObj;
-    const date = o.date;
-
-    // 1. Idempotent same-date protection: remove prior slip-imported entries for this exact date
-    state.accounts.forEach(acc => {
-      acc.txs = (acc.txs || []).filter(t => !(t.date === date && t.tag === "Slip Import"));
-    });
+    const o = pendingSlipObj, date = o.date;
+    state.accounts.forEach(acc => { acc.txs = (acc.txs || []).filter(t => !(t.date === date && t.tag === "Slip Import")); });
     state.dailyClosings = (state.dailyClosings || []).filter(d => d.date !== date);
-
     const hblAdd = Number(o.hbl_add ?? o.hblAdd ?? ((Number(o.hbl1)||0)+(Number(o.hbl2)||0)));
-    const hbl1 = Number(o.hbl1 ?? hblAdd);
-    const hbl2 = Number(o.hbl2 ?? 0);
-    const jcIn = Number(o.jc_in ?? o.jazzcash_delta ?? o.jc ?? 0);
-    const jcOut = Number(o.jc_out ?? 0);
-    const jcNet = jcIn - jcOut;
-    const chamanIn = Number(o.chaman_in ?? o.chaman_add ?? o.chaman ?? 0);
-    const chamanPaid = Number(o.chaman_paid ?? 0);
-    const staffArrTotal = (o.staff_advances || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-    const staffAdd = Number(o.staff_add ?? o.staff ?? staffArrTotal);
-    const expArrTotal = (o.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-    const expAdd = Number(o.exp_add ?? o.exp ?? expArrTotal);
-    const cpVal = Number(o.cp ?? 0);
-    const purchVal = Number(o.purch_drawer ?? o.purch ?? 0);
-    const hajiIn = Number(o.haji_in ?? o.haji_add ?? o.hajiAdd ?? 0);
-    const hajiOut = Number(o.haji_out ?? 0);
-    const creditAdd = Number(o.credit_add ?? o.creditAdd ?? 0);
+    const jcIn = Number(o.jc_in ?? o.jazzcash_delta ?? o.jc ?? 0), jcOut = Number(o.jc_out ?? 0);
+    const chamanIn = Number(o.chaman_in ?? o.chaman_add ?? o.chaman ?? 0), chamanPaid = Number(o.chaman_paid ?? 0);
+    const staffAdd = Number(o.staff_add ?? o.staff ?? (o.staff_advances || []).reduce((s, x) => s + (Number(x.amount) || 0), 0));
+    const expAdd = Number(o.exp_add ?? o.exp ?? (o.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0));
 
-    state.dailyClosings.push({
-      id: "dc_" + Date.now(),
-      date,
-      sale: Number(o.sale) || 0,
-      hbl1,
-      hbl2,
-      jc: jcNet,
-      chaman: chamanIn - chamanPaid,
-      staff: staffAdd,
-      exp: expAdd,
-      cp: cpVal,
-      purch: purchVal,
-      synced: true
-    });
+    state.dailyClosings.push({ id: "dc_" + Date.now(), date, sale: Number(o.sale)||0, hbl1: Number(o.hbl1 ?? hblAdd), hbl2: Number(o.hbl2 ?? 0), jc: jcIn - jcOut, chaman: chamanIn - chamanPaid, staff: staffAdd, exp: expAdd, cp: Number(o.cp)||0, purch: Number(o.purch_drawer ?? o.purch ?? 0), synced: true });
 
     const postTo = (id, amt, desc, type = "in") => {
       if (amt !== 0) {
@@ -3159,98 +2146,36 @@ function applySlipImport() {
         }
       }
     };
-
     postTo("hbl", hblAdd, `Slip Import HBL (${date})`);
-    if (jcIn !== 0) postTo("jazzcash", jcIn, `Slip Import JazzCash In (${date})`, "in");
-    if (jcOut !== 0) postTo("jazzcash", jcOut, `Slip Import JazzCash Out (${date})`, "out");
-    if (chamanIn !== 0) postTo("chaman", chamanIn, `Slip Import Chaman (${date})`, "in");
-    if (chamanPaid !== 0) postTo("chaman", chamanPaid, `Slip Import Chaman Settled (${date})`, "out");
+    if (jcIn) postTo("jazzcash", jcIn, `Slip Import JazzCash In (${date})`, "in");
+    if (jcOut) postTo("jazzcash", jcOut, `Slip Import JazzCash Out (${date})`, "out");
+    if (chamanIn) postTo("chaman", chamanIn, `Slip Import Chaman (${date})`, "in");
+    if (chamanPaid) postTo("chaman", chamanPaid, `Slip Import Chaman Settled (${date})`, "out");
 
-    // Reconcile Cash in Hand Pool if evening_cash is provided
-    const eveningCash = o.evening_cash ?? o.evening_physical_cash ?? o.cashClosing;
-    if (eveningCash !== undefined) {
+    const ec = o.evening_cash ?? o.evening_physical_cash ?? o.cashClosing;
+    if (ec !== undefined) {
       const cashAcc = state.accounts.find(a => a.id === "prev_cash");
       if (cashAcc) {
-        const targetCash = Math.round(Number(eveningCash) || 0) + Math.round(Number(o.purchase_closing_bal) || 0);
-        const curCash = getBalance(cashAcc);
-        const diff = targetCash - curCash;
-        if (diff !== 0) {
-          postTo("prev_cash", diff, `Slip Import Cash Pool Reconciliation (${date})`);
-        }
+        const diff = (Math.round(Number(ec) || 0) + Math.round(Number(o.purchase_closing_bal) || 0)) - getBalance(cashAcc);
+        if (diff !== 0) postTo("prev_cash", diff, `Slip Import Cash Pool Reconciliation (${date})`);
       }
     }
-
-    // Staff advances
-    (o.staff_advances || []).forEach(st => {
-      const nm = st.name || st.staff;
-      const amt = Number(st.amount) || 0;
-      if (nm && amt !== 0) {
-        const acc = getOrCreateSlipAccount(nm, "staff");
-        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: st.note || `Slip Import Advance (${date})`, type: amt > 0 ? "in" : "out", amount: Math.abs(amt), tag: "Slip Import" });
-      }
-    });
-
-    // Shop expenses
-    if ((o.expenses || []).length > 0) {
-      (o.expenses || []).forEach(ex => {
-        const amt = Number(ex.amount) || 0;
-        if (amt !== 0) {
-          postTo("expenses", amt, `${ex.category || "Expense"}: ${ex.note || date}`);
-        }
-      });
-    } else if (expAdd !== 0) {
-      postTo("expenses", expAdd, `Slip Import Expenses (${date})`);
-    }
-
-    // Credit suppliers in/out
-    (o.credit_in || []).forEach(ci => {
-      const nm = ci.supplier || ci.name;
-      const amt = Number(ci.amount) || 0;
-      if (nm && amt !== 0) {
-        const acc = getOrCreateSlipAccount(nm, "credit");
-        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: ci.note || `Credit Invoice ${ci.invoice || date}`, type: "in", amount: Math.abs(amt), tag: "Slip Import" });
-      }
-    });
-    (o.credit_out || []).forEach(co => {
-      const nm = co.supplier || co.name;
-      const amt = Number(co.amount) || 0;
-      if (nm && amt !== 0) {
-        const acc = getOrCreateSlipAccount(nm, "credit");
-        acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: co.note || `Credit Payment (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" });
-      }
-    });
-    if (creditAdd > 0) postTo("cred_risen", creditAdd, `Slip Import Credit Purchase (${date})`);
-
-    // Sale-Base in/out
-    (o.salebase_in || []).forEach(si => {
-      const acc = getOrCreateSlipAccount(si.account || "sb_older_pool", "salebase");
-      const amt = Number(si.amount) || 0;
-      if (amt !== 0) acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: si.note || `Sale-Base In (${date})`, type: "in", amount: Math.abs(amt), tag: "Slip Import" });
-    });
-    (o.salebase_out || []).forEach(so => {
-      const acc = getOrCreateSlipAccount(so.account || "sb_older_pool", "salebase");
-      const amt = Number(so.amount) || 0;
-      if (amt !== 0) acc.txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: so.note || `Sale-Base Out (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" });
-    });
-
-    // Haji Sahab Capital
-    if (hajiIn !== 0) postTo("owner_haji", hajiIn, `Slip Import Haji Sahab Addition (${date})`, "in");
-    if (hajiOut !== 0) postTo("owner_haji", hajiOut, `Slip Import Haji Sahab Deduction (${date})`, "out");
-
-    // Stock in hand
-    const newStock = o.stock ?? o.stock_in_hand ?? o.stockInHand;
-    if (newStock !== undefined && Number(newStock) >= 0) {
-      state.stockInHand = Math.round(Number(newStock));
-    }
+    (o.staff_advances || []).forEach(st => { const nm = st.name || st.staff, amt = Number(st.amount) || 0; if (nm && amt) getOrCreateSlipAccount(nm, "staff").txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: st.note || `Slip Import Advance (${date})`, type: amt > 0 ? "in" : "out", amount: Math.abs(amt), tag: "Slip Import" }); });
+    if ((o.expenses || []).length) o.expenses.forEach(ex => { if (ex.amount) postTo("expenses", Number(ex.amount), `${ex.category || "Expense"}: ${ex.note || date}`); });
+    else if (expAdd) postTo("expenses", expAdd, `Slip Import Expenses (${date})`);
+    (o.credit_in || []).forEach(ci => { const nm = ci.supplier || ci.name, amt = Number(ci.amount) || 0; if (nm && amt) getOrCreateSlipAccount(nm, "credit").txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: ci.note || `Credit Invoice ${ci.invoice || date}`, type: "in", amount: Math.abs(amt), tag: "Slip Import" }); });
+    (o.credit_out || []).forEach(co => { const nm = co.supplier || co.name, amt = Number(co.amount) || 0; if (nm && amt) getOrCreateSlipAccount(nm, "credit").txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: co.note || `Credit Payment (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" }); });
+    if (Number(o.credit_add ?? o.creditAdd ?? 0) > 0) postTo("cred_risen", Number(o.credit_add ?? o.creditAdd), `Slip Import Credit Purchase (${date})`);
+    (o.salebase_in || []).forEach(si => { const amt = Number(si.amount) || 0; if (amt) getOrCreateSlipAccount(si.account || "sb_older_pool", "salebase").txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: si.note || `Sale-Base In (${date})`, type: "in", amount: Math.abs(amt), tag: "Slip Import" }); });
+    (o.salebase_out || []).forEach(so => { const amt = Number(so.amount) || 0; if (amt) getOrCreateSlipAccount(so.account || "sb_older_pool", "salebase").txs.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), date, desc: so.note || `Sale-Base Out (${date})`, type: "out", amount: Math.abs(amt), tag: "Slip Import" }); });
+    if (Number(o.haji_in ?? o.haji_add ?? 0)) postTo("owner_haji", Number(o.haji_in ?? o.haji_add), `Slip Import Haji Sahab Addition (${date})`, "in");
+    if (Number(o.haji_out ?? 0)) postTo("owner_haji", Number(o.haji_out), `Slip Import Haji Sahab Deduction (${date})`, "out");
+    const ns = o.stock ?? o.stock_in_hand ?? o.stockInHand;
+    if (ns !== undefined && Number(ns) >= 0) state.stockInHand = Math.round(Number(ns));
   }
-
-  saveState();
-  renderAll();
-  closeAllOverlays();
-  showToast("Imported & synced to Google Drive!");
+  saveState(); renderAll(); closeAllOverlays(); showToast("Imported & synced to Google Drive!");
 }
 
-/* Settings Modal */
 function openSettingsModal() {
   if (currentRole !== "admin") return;
   closeSidebar();
@@ -3262,29 +2187,26 @@ function openSettingsModal() {
 }
 
 function saveGasUrl() {
+  if (currentRole !== "admin") return;
   const url = document.getElementById("gasUrlInput").value.trim();
   if (url) safeStorageSet(GAS_URL_KEY, url);
   else safeStorageRemove(GAS_URL_KEY);
   showToast("Google Drive Web App URL saved");
 }
 
-function updatePasswords() {
+async function updatePasswords() {
+  if (currentRole !== "admin") return;
   const a = document.getElementById("newAdminPass").value.trim();
   const v = document.getElementById("newViewerPass").value.trim();
-  if (a) {
-    safeStorageSet("fdp_admin_pin", a);
-    safeStorageRemove("fdp_admin_hash");
-  }
-  if (v) {
-    safeStorageSet("fdp_viewer_pin", v);
-    safeStorageRemove("fdp_viewer_hash");
-  }
+  if (a) { safeStorageSet("fdp_admin_hash", await sha256Hex(a)); safeStorageRemove("fdp_admin_pin"); }
+  if (v) { safeStorageSet("fdp_viewer_hash", await sha256Hex(v)); safeStorageRemove("fdp_viewer_pin"); }
   document.getElementById("newAdminPass").value = "";
   document.getElementById("newViewerPass").value = "";
-  showToast("Access PINs updated");
+  showToast("Passwords updated");
 }
 
 function exportJSON() {
+  if (currentRole !== "admin") return showToast("Export is restricted to Admin mode");
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -3304,16 +2226,9 @@ function renderAll() {
   renderClosings();
 }
 
-// Initialize on load
 (function init() {
-  const hint = document.getElementById("jsReadyHint");
-  if (hint) {
-    hint.style.color = "#94a3b8";
-    hint.textContent = "System ready • Enter Admin or Viewer PIN to unlock";
-  }
   initTheme();
   renderAll();
-
   const savedSessionRole = safeSessionGet(ROLE_SESSION_KEY);
   if (savedSessionRole === "admin" || savedSessionRole === "viewer") {
     currentRole = savedSessionRole;
